@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- social:start -->
+<meta name="description" content="Session 2 of 6. Write the table descriptions an AI agent reads before it writes SQL: what one row is, which table to use, what not to use and why, units, personal columns, agreed metrics and example questions.">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Learn with Phoebe">
+<meta property="og:title" content="The catalog is the agent's menu - learn agent-ready platform with phoebe">
+<meta property="og:description" content="Session 2 of 6. Write the table descriptions an AI agent reads before it writes SQL: what one row is, which table to use, what not to use and why, units, personal columns, agreed metrics and example questions.">
+<meta property="og:url" content="https://phoebefu6.github.io/learn-agent-ready-platform-with-phoebe/courses/a2-the-catalog-is-the-menu.html">
+<meta property="og:image" content="https://phoebefu6.github.io/learn-agent-ready-platform-with-phoebe/assets/og-cover.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="The catalog is the agent's menu - learn agent-ready platform with phoebe">
+<meta name="twitter:description" content="Session 2 of 6. Write the table descriptions an AI agent reads before it writes SQL: what one row is, which table to use, what not to use and why, units, personal columns, agreed metrics and example questions.">
+<meta name="twitter:image" content="https://phoebefu6.github.io/learn-agent-ready-platform-with-phoebe/assets/og-cover.png">
+<!-- social:end -->
+<title>Session 2 · The catalog is the agent's menu - learn agent-ready platform with phoebe</title>
+<link rel="stylesheet" href="../assets/style.css?v=1">
+</head>
+<body>
+
+<div class="toolbar">
+  <div class="wrap">
+    <span class="crumb"><a href="../index.html">learn-agent-ready-platform-with-phoebe</a> / Session 2 of 6</span>
+    <button class="btn" id="toggle-all" type="button">Expand all</button>
+    <button class="btn primary" id="zoom-toggle" type="button">Projector zoom: off</button>
+  </div>
+</div>
+
+<header class="masthead">
+  <div class="wrap">
+    <div class="eyebrow">Agent-Ready Data Platform · Session 2 of 6</div>
+    <h1>The catalog is <span class="accent">the agent's menu</span></h1>
+    <p class="sub">The agent knows your tables only through the catalog. If the catalog has names and nothing else, the agent guesses, and its guesses sound sure. Today you write five table cards that tell an agent what each table means, and you check them by letting a partner answer questions from the cards alone.</p>
+    <div class="chip-row">
+      <span class="chip level">🟡 Intermediate</span>
+      <span class="chip audience">Data and platform engineers, and their leads</span>
+      <span class="chip audience">No AWS account needed</span>
+      <span class="chip time">45 min</span>
+    </div>
+    <div class="agenda">
+      <span class="a1" style="flex:1.6">0-3 · Welcome</span>
+      <span class="a2" style="flex:4">3-18 · What the agent reads, what a card holds, who keeps it</span>
+      <span class="a3" style="flex:5">18-40 · Build-along: five table cards</span>
+      <span class="a4" style="flex:1.6">40-45 · Q&amp;A</span>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="section" id="intro">
+    <div class="section-kicker">
+      <span class="klabel">Part 0</span>
+      <h2>Where this session sits</h2>
+    </div>
+    <p class="lede">In <a href="a1-what-an-agent-needs.html">session 1</a> you drew the path of a question and marked four doors. This session opens the first door: what the agent reads. On AWS that is the <strong>Glue Data Catalog</strong>, the list of tables in the lake and what they mean. Athena, the service that runs SQL on files in S3, reads the same list. The agent reaches it through MCP, the open protocol that connects an AI agent to tools; a tool is one action the agent may call. The example is still <strong>Ironbark Freight, a constructed freight company</strong>: the company, its lake, its 30 test questions and all results are made up. The AWS rules and quotes are real, read on 18 December 2026.</p>
+
+    <div class="legend">
+      <span class="pill">🎫 Clear all three quiz questions to stamp your passport</span>
+      <span class="pill">Live = presented in the 45 minutes</span>
+      <span class="pill">Self-study = the full depth, after class</span>
+      <span class="pill">🔍 Every diagram zooms</span>
+    </div>
+
+    <div class="callout win">
+      <p><strong>★ What you walk out with.</strong> Five table cards written for an agent: what one row is, when to use the table and when not, units, personal columns, one agreed metric, and example questions with the right table.</p>
+    </div>
+  </section>
+
+  <section class="section" id="part-1">
+    <div class="section-kicker">
+      <span class="klabel">Part 1 · covers what the agent reads</span>
+      <h2>The agent reads the catalog, and nothing else</h2>
+      <span class="tag concept">5 min live</span>
+    </div>
+    <p class="lede">Before the agent writes one line of SQL, it asks which tables exist and what they mean. The answer comes from three places in the Glue Data Catalog. Whatever you leave empty there, the agent fills in by guessing.</p>
+
+    <figure class="zoomable">
+      <svg viewBox="0 0 880 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="An agent, drawn as a screen with a question, reads one catalog card. The card has three places to write: the table description, up to 2048 characters; a comment for each column, up to 255 characters; and parameters, which are key and value pairs. Below: with names only, the agent reads a list of words.">
+        <defs>
+          <filter id="a2aSk" x="-3%" y="-3%" width="106%" height="106%"><feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="7" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.4" xChannelSelector="R" yChannelSelector="G"/></filter>
+          <marker id="a2aAr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#12302C" stroke-width="1.6" stroke-linecap="round"/></marker>
+        </defs>
+        <style>
+          .a2aB { font: 800 12px Inter, sans-serif; fill: #4B3A8C; }
+          .a2aH { font: 800 12px Inter, sans-serif; fill: #12302C; }
+          .a2aI { font: 400 11px Inter, sans-serif; fill: #12302C; }
+          .a2aN { font: 400 12px Inter, sans-serif; fill: #475E5A; }
+          .a2aS { font: 400 11px Inter, sans-serif; fill: #475E5A; }
+        </style>
+        <g filter="url(#a2aSk)" fill="none" stroke="#12302C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M46 22 L198 22 Q208 22 208 32 L208 52 Q208 62 198 62 L74 62 L56 76 L58 62 L46 62 Q36 62 36 52 L36 32 Q36 22 46 22 Z" fill="#FFFFFF"/>
+          <rect x="40" y="80" width="120" height="80" rx="8" fill="#CFEAE6"/><path d="M40 98 L160 98"/><circle cx="51" cy="89" r="2"/><circle cx="60" cy="89" r="2"/>
+          <path d="M268 120 L168 120" marker-end="url(#a2aAr)"/>
+          <path d="M276 40 L400 40 L416 56 L416 210 L276 210 Z" fill="#D8D0F6"/><path d="M400 40 L400 56 L416 56"/><path d="M288 70 L404 70" stroke="#475E5A" stroke-width="1.4"/><path d="M288 83 L390 83" stroke="#475E5A" stroke-width="1.4"/><path d="M288 96 L404 96" stroke="#475E5A" stroke-width="1.4"/><path d="M288 109 L390 109" stroke="#475E5A" stroke-width="1.4"/><path d="M288 122 L404 122" stroke="#475E5A" stroke-width="1.4"/><path d="M288 135 L390 135" stroke="#475E5A" stroke-width="1.4"/><path d="M288 148 L404 148" stroke="#475E5A" stroke-width="1.4"/><path d="M288 161 L390 161" stroke="#475E5A" stroke-width="1.4"/><path d="M288 174 L404 174" stroke="#475E5A" stroke-width="1.4"/>
+          <path d="M422 56 L446 56" fill="none" stroke-dasharray="6 5"/>
+          <path d="M422 122 L446 122" fill="none" stroke-dasharray="6 5"/>
+          <path d="M422 188 L446 188" fill="none" stroke-dasharray="6 5"/>
+          <path d="M30 252 L850 252" fill="none" stroke-dasharray="6 5"/>
+        </g>
+        <text class="a2aI" x="48" y="46.0">Which table has shipments?</text>
+        <text class="a2aH" x="100" y="190" text-anchor="middle">The agent</text>
+        <text class="a2aS" x="100" y="208" text-anchor="middle">reads before it writes SQL</text>
+        <text class="a2aB" x="346" y="234" text-anchor="middle">One catalog card</text>
+        <text class="a2aB" x="456" y="52">Table Description</text>
+        <text class="a2aS" x="456" y="70">"A description of the table." Up to 2048 characters</text>
+        <text class="a2aH" x="456" y="118">Column Comment, one for each column</text>
+        <text class="a2aS" x="456" y="136">"A free-form text comment." Up to 255 characters</text>
+        <text class="a2aH" x="456" y="184">Parameters</text>
+        <text class="a2aS" x="456" y="202">"These key-value pairs define properties associated</text>
+        <text class="a2aS" x="456" y="218">with the table."</text>
+        <text class="a2aN" x="30" y="280">Names only: the agent reads shipments, shipments_old, routes, drivers... and guesses the rest. Quotes: AWS Glue API, 2026.</text>
+      </svg>
+      <figcaption>🔍 Click to zoom - the card is all the agent knows about a table</figcaption>
+    </figure>
+
+    <details class="card" open>
+      <summary><span class="mode live">Live</span>Three places to write<span class="mini">3 min</span><span class="caret">▶</span></summary>
+      <div class="body">
+        <table class="clean">
+          <thead><tr><th>Field in Glue</th><th>What AWS says</th><th>Size</th><th>Use it for</th></tr></thead>
+          <tbody>
+            <tr><td>Table Description</td><td>"A description of the table."</td><td>up to 2048 characters</td><td>What one row is, when to use the table, when not</td></tr>
+            <tr><td>Column Comment</td><td>"A free-form text comment."</td><td>up to 255 characters</td><td>Meaning, unit, time zone, allowed values</td></tr>
+            <tr><td>Parameters</td><td>"These key-value pairs define properties associated with the table."</td><td>key and value</td><td>Flags a program can read, such as an owner or do-not-use</td></tr>
+          </tbody>
+        </table><p>2048 characters is about 300 words. That is plenty for one table. A column comment of 255 characters fits one or two plain sentences. Write in the words your staff use, because the agent has to match their question to your card.</p>
+      </div>
+    </details>
+    <details class="card">
+      <summary><span class="mode live">Live</span>A name alone is not enough<span class="mini">3 min</span><span class="caret">▶</span></summary>
+      <div class="body">
+        <p>You saw in <a href="a1-what-an-agent-needs.html">session 1</a> how the agent picked <code>shipments_old</code>, because its name looked as good as <code>shipments</code>. The same thing happens inside tables. A column called <code>status</code> could hold any words. A column called <code>revenue</code> could be with or without tax, in any currency.</p><p>People in your team know these things from habit. The agent has no habits. It has only the card. If the card is empty, the agent makes the most likely guess, and the answer comes back in a calm, complete sentence.</p>
+      </div>
+    </details>
+    <details class="card">
+      <summary><span class="mode self">Self-study</span>Where the agent finds the card<span class="mini">2 min</span><span class="caret">▶</span></summary>
+      <div class="body">
+        <p>The agent does not open the Glue console. A tool reads the catalog and hands the text to the agent. In the starter, the tool <code>list_tables</code> returns each table with one line about it, and <code>describe_table</code> returns the columns and their meaning. Session 3 designs these tools.</p><p>So the card has two readers: the people on your team, and every agent that uses your lake. Write it once, in the catalog, and both read the same words.</p>
+      </div>
+    </details>
+
+    <div class="callout example">
+      <span class="ex-pill">Real world</span>
+      <p><strong>The open complaints.</strong> At constructed Ironbark Freight, the customer team asked the agent how many complaints were open. The catalog had the name <code>complaints</code> and nothing more. The agent counted every row and gave the total, in a calm sentence. The number was far too high. Nobody had written down that a complaint is open while its <code>closed</code> date is empty. The platform engineer wrote that one sentence into the table description. The next answer was right, and it took the agent one query, not three.</p>
+    </div>
+  </section>
+
+  <section class="section" id="part-2">
+    <div class="section-kicker">
+      <span class="klabel">Part 2 · covers a good card</span>
+      <h2>What a good card holds</h2>
+      <span class="tag concept">5 min live</span>
+    </div>
+    <p class="lede">A good card answers the questions that a new analyst would ask in the first week. What is one row? Which table do I use for this? What must I never use? What unit is this in? Each answer you write is one guess the agent does not have to make.</p>
+
+    <figure class="zoomable">
+      <svg viewBox="0 0 880 330" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Left: a table card with eight fields: one row is, use it for, do not use and why, units and time zone, personal columns, agreed metric, example questions, owner and last review. Right: results with names only, out of 30 questions: 10 right, 19 confident and wrong, 1 not answered. Two dashed boxes for the other two levels, left for the exercise.">
+        <defs>
+          <filter id="a2bSk" x="-3%" y="-3%" width="106%" height="106%"><feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="8" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.4" xChannelSelector="R" yChannelSelector="G"/></filter>
+          <marker id="a2bAr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#12302C" stroke-width="1.6" stroke-linecap="round"/></marker>
+        </defs>
+        <style>
+          .a2bH { font: 800 12px Inter, sans-serif; fill: #12302C; }
+          .a2bI { font: 400 11px Inter, sans-serif; fill: #12302C; }
+          .a2bL { font: 600 12px Inter, sans-serif; fill: #12302C; }
+          .a2bN { font: 400 12px Inter, sans-serif; fill: #475E5A; }
+          .a2bR { font: 800 11px Inter, sans-serif; fill: #991B1B; }
+          .a2bS { font: 400 11px Inter, sans-serif; fill: #475E5A; }
+        </style>
+        <g filter="url(#a2bSk)" fill="none" stroke="#12302C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="30" y="30" width="410" height="262" rx="14" fill="#FFFFFF"/>
+          <rect x="44" y="42" width="186" height="52" rx="10" fill="#FFFFFF"/>
+          <rect x="238" y="42" width="186" height="52" rx="10" fill="#FFFFFF"/>
+          <rect x="44" y="102" width="186" height="52" rx="10" fill="#D8D0F6"/>
+          <rect x="238" y="102" width="186" height="52" rx="10" fill="#FFFFFF"/>
+          <rect x="44" y="162" width="186" height="52" rx="10" fill="#FFFFFF"/>
+          <rect x="238" y="162" width="186" height="52" rx="10" fill="#FFFFFF"/>
+          <rect x="44" y="222" width="186" height="52" rx="10" fill="#FFFFFF"/>
+          <rect x="238" y="222" width="186" height="52" rx="10" fill="#FFFFFF"/>
+          <rect x="610" y="66" width="73" height="20" rx="6" fill="#CFEAE6"/>
+          <rect x="610" y="96" width="139" height="20" rx="6" fill="#FEF2F2"/>
+          <rect x="610" y="126" width="7" height="20" rx="6" fill="#CFEAE6"/>
+          <path d="M480 168 L850 168" fill="none"/>
+          <rect x="480" y="184" width="370" height="46" rx="10" fill="#FFFFFF" stroke-dasharray="6 5"/>
+          <rect x="480" y="240" width="370" height="46" rx="10" fill="#FFFFFF" stroke-dasharray="6 5"/>
+        </g>
+        <text class="a2bH" x="56" y="64.0">One row is</text>
+        <text class="a2bS" x="56" y="80.0">one shipment, since 1 Nov 2026</text>
+        <text class="a2bH" x="250" y="64.0">Use it for</text>
+        <text class="a2bS" x="250" y="80.0">counts, revenue, lateness</text>
+        <text class="a2bH" x="56" y="124.0">Do not use, and why</text>
+        <text class="a2bI" x="56" y="140.0">shipments_old: frozen in 2025</text>
+        <text class="a2bH" x="250" y="124.0">Units and time zone</text>
+        <text class="a2bS" x="250" y="140.0">AUD without tax; local dates</text>
+        <text class="a2bH" x="56" y="184.0">Personal columns</text>
+        <text class="a2bS" x="56" y="200.0">drivers.phone is hidden</text>
+        <text class="a2bH" x="250" y="184.0">Agreed metric</text>
+        <text class="a2bS" x="250" y="200.0">on_time_rate, its definition</text>
+        <text class="a2bH" x="56" y="244.0">Example questions</text>
+        <text class="a2bS" x="56" y="260.0">a question, then the table</text>
+        <text class="a2bH" x="250" y="244.0">Owner and last review</text>
+        <text class="a2bS" x="250" y="260.0">who keeps it true, and when</text>
+        <text class="a2bH" x="480" y="50">NAMES ONLY, 30 TEST QUESTIONS</text>
+        <text class="a2bL" x="598" y="81" text-anchor="end">Right</text>
+        <text class="a2bH" x="691" y="81">10</text>
+        <text class="a2bL" x="598" y="111" text-anchor="end">Confident and wrong</text>
+        <text class="a2bR" x="757" y="111">19</text>
+        <text class="a2bL" x="598" y="141" text-anchor="end">Not answered</text>
+        <text class="a2bH" x="625" y="141">1</text>
+        <text class="a2bH" x="492" y="203.0">Described</text>
+        <text class="a2bS" x="492" y="219.0">try it in the exercise below</text>
+        <text class="a2bH" x="492" y="259.0">Described, with example questions</text>
+        <text class="a2bS" x="492" y="275.0">try it in the exercise below</text>
+        <text class="a2bN" x="30" y="318">Constructed. Read-only SQL, checked; personal columns hidden; 10 GB a query. Only the catalog changes.</text>
+      </svg>
+      <figcaption>🔍 Click to zoom - each field is one guess the agent does not make</figcaption>
+    </figure>
+
+    <details class="card">
+      <summary><span class="mode live">Live</span>The fields, with Ironbark's words<span class="mini">3 min</span><span class="caret">▶</span></summary>
+      <div class="body">
+        <table class="clean">
+          <thead><tr><th>Field</th><th>Ironbark's shipments table</th></tr></thead>
+          <tbody>
+            <tr><td>One row is</td><td>"One row for each shipment since 1 November 2026."</td></tr>
+            <tr><td>Use it for</td><td>"The table to use for counts, revenue and lateness."</td></tr>
+            <tr><td>Do not use</td><td>On <code>shipments_old</code>: "DO NOT USE. Frozen copy from the old system, not updated since 2025. Use shipments."</td></tr>
+            <tr><td>Units</td><td><code>revenue_aud</code>: "Freight revenue in Australian dollars, without tax"</td></tr>
+            <tr><td>Time zone</td><td>Not written in the starter. Ironbark's depots are in different time zones, so add it</td></tr>
+            <tr><td>Personal</td><td>In <code>drivers</code>: <code>full_name</code> and <code>phone</code> are marked personal</td></tr>
+            <tr><td>Example</td><td>"How many shipments left Perth depot yesterday?" with the join it needs</td></tr>
+          </tbody>
+        </table><p>The words in quotes come from the starter's <code>catalog.json</code>. Look at the reason after "do not use". The agent can tell a person why it will not use a table, and which one it uses instead.</p>
+      </div>
+    </details>
+    <details class="card">
+      <summary><span class="mode live">Live</span>Write the metric once, with its definition<span class="mini">3 min</span><span class="caret">▶</span></summary>
+      <div class="body">
+        <p>Six of the 30 test questions need a metric, such as the on-time rate. Without a written definition, the agent invents a formula. The invented one often counts shipments that are still on the road, and the result looks like a sensible percentage.</p><p>The starter's catalog holds the agreed definition of <code>on_time_rate</code>: "Delivered shipments with delivered_date on or before promised_date, divided by all delivered shipments." Next to it is the SQL that computes it. On the starter lake, the answer is 88.3%. Write one sentence for each metric your staff ask about, and agree it with the team that reports it.</p>
+      </div>
+    </details>
+    <details class="card">
+      <summary><span class="mode self">Self-study</span>The shape of the starter's catalog<span class="mini">2 min</span><span class="caret">▶</span></summary>
+      <div class="body">
+        <p>Open <code>catalog.json</code> in the starter. It has two parts: tables and metrics. Each table has a description, a meaning for each column, and some example questions. A table may carry a do-not-use flag, and a list of personal columns. Each metric has a definition in words and the SQL that computes it.</p><p>On AWS, the description and the column meanings go into the Glue fields above. Flags such as do-not-use and personal can go into the table parameters, where a tool or a grant can read them.</p>
+      </div>
+    </details>
+
+    <div class="callout example">
+      <span class="ex-pill">Real world</span>
+      <p><strong>The on-time rate that was too low.</strong> At constructed Ironbark Freight, the operations manager asked for last month's on-time rate. The agent wrote its own formula: shipments that arrived by the promised day, divided by all shipments. That included shipments still on the road, which have no delivery date yet. The result was lower than the number in the monthly report, and the operations manager nearly sent it to the depots. The head of data asked for one change: the agreed definition, written in the catalog. After that, the agent read the definition first and gave the same number as the report.</p>
+    </div>
+  </section>
+
+  <section class="section" id="part-3">
+    <div class="section-kicker">
+      <span class="klabel">Part 3 · covers who writes and keeps it</span>
+      <h2>Who writes the card, and who keeps it true</h2>
+      <span class="tag concept">5 min live</span>
+    </div>
+    <p class="lede">A card has an owner, like the table itself. Someone writes it, someone checks it, and someone changes it when the table changes. AI can help with the first step. People disagree on how far it can go.</p>
+
+    <figure class="zoomable">
+      <svg viewBox="0 0 880 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A flow. An AI draft of a description goes to the owner, who accepts, fixes or rejects it. The accepted card is published, and the agent reads it. The table in the lake changes. A bell rings, and the change goes back to the owner, so the card is reviewed with the change.">
+        <defs>
+          <filter id="a2cSk" x="-3%" y="-3%" width="106%" height="106%"><feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="9" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.4" xChannelSelector="R" yChannelSelector="G"/></filter>
+          <marker id="a2cAr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#12302C" stroke-width="1.6" stroke-linecap="round"/></marker>
+        </defs>
+        <style>
+          .a2cB { font: 800 12px Inter, sans-serif; fill: #4B3A8C; }
+          .a2cH { font: 800 12px Inter, sans-serif; fill: #12302C; }
+          .a2cI { font: 400 11px Inter, sans-serif; fill: #12302C; }
+          .a2cN { font: 400 12px Inter, sans-serif; fill: #475E5A; }
+          .a2cS { font: 400 11px Inter, sans-serif; fill: #475E5A; }
+        </style>
+        <g filter="url(#a2cSk)" fill="none" stroke="#12302C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M46 20 L194 20 Q204 20 204 30 L204 50 Q204 60 194 60 L74 60 L56 74 L58 60 L46 60 Q36 60 36 50 L36 30 Q36 20 46 20 Z" fill="#FFFFFF"/>
+          <rect x="40" y="82" width="110" height="74" rx="8" fill="#CFEAE6"/><path d="M40 100 L150 100"/><circle cx="51" cy="91" r="2"/><circle cx="60" cy="91" r="2"/>
+          <path d="M158 118 L212 118" marker-end="url(#a2cAr)"/>
+          <g transform="translate(226 86) scale(1.0)"><circle cx="22" cy="14" r="12" fill="#CFEAE6"/><path d="M2 64 C2 40 12 32 22 32 C32 32 42 40 42 64 Z" fill="#CFEAE6"/></g>
+          <path d="M282 118 L336 118" marker-end="url(#a2cAr)"/>
+          <path d="M350 74 L404 74 L420 90 L420 164 L350 164 Z" fill="#D8D0F6"/><path d="M404 74 L404 90 L420 90"/><path d="M362 104 L408 104" stroke="#475E5A" stroke-width="1.4"/><path d="M362 117 L394 117" stroke="#475E5A" stroke-width="1.4"/><path d="M362 130 L408 130" stroke="#475E5A" stroke-width="1.4"/><path d="M362 143 L394 143" stroke="#475E5A" stroke-width="1.4"/>
+          <path d="M432 118 L484 118" marker-end="url(#a2cAr)"/>
+          <path d="M498 93 L498 145 C498 157 578 157 578 145 L578 93 Z" fill="#CFEAE6"/><ellipse cx="538.0" cy="93" rx="40.0" ry="9" fill="#FFFFFF"/>
+          <path d="M590 118 L640 118" marker-end="url(#a2cAr)"/>
+          <g transform="translate(654 92) scale(1.0)"><path d="M6 40 C12 34 10 22 12 16 C14 7 19 5 24 5 C29 5 34 7 36 16 C38 22 36 34 42 40 Z" fill="#CFEAE6"/><path d="M18 45 C20 51 28 51 30 45"/><path d="M24 5 L24 1"/></g>
+          <path d="M712 118 C800 118 820 240 600 240 L270 240 C252 240 248 232 248 220" fill="none" marker-end="url(#a2cAr)" stroke-dasharray="6 5"/>
+        </g>
+        <text class="a2cI" x="48" y="44.0">Draft: one row for each...</text>
+        <text class="a2cH" x="95" y="186" text-anchor="middle">An AI drafts</text>
+        <text class="a2cS" x="95" y="204" text-anchor="middle">a description</text>
+        <text class="a2cH" x="248" y="186" text-anchor="middle">The owner reads it</text>
+        <text class="a2cS" x="248" y="204" text-anchor="middle">accept, fix or reject</text>
+        <text class="a2cB" x="385" y="186" text-anchor="middle">Published card</text>
+        <text class="a2cS" x="385" y="204" text-anchor="middle">the agent reads this</text>
+        <text class="a2cH" x="538" y="186" text-anchor="middle">Table in the lake</text>
+        <text class="a2cS" x="538" y="204" text-anchor="middle">gets a new column</text>
+        <text class="a2cH" x="678" y="186" text-anchor="middle">Table changed</text>
+        <text class="a2cS" x="678" y="204" text-anchor="middle">review the card</text>
+        <text class="a2cS" x="440" y="264" text-anchor="middle">the card is reviewed in the same change as the table</text>
+        <text class="a2cN" x="30" y="290">Constructed flow. AWS: "this unreviewed automatically generated metadata is not included".</text>
+      </svg>
+      <figcaption>🔍 Click to zoom - a card goes stale the day its table changes</figcaption>
+    </figure>
+
+    <details class="card">
+      <summary><span class="mode live">Live</span>AI drafts: two views<span class="mini">3 min</span><span class="caret">▶</span></summary>
+      <div class="body">
+        <p><strong>People disagree here.</strong> One view: let AI write the descriptions. A research paper reports that "incorporating such generated column descriptions consistently enhances text-to-SQL model performance." AWS has built this into SageMaker Unified Studio: "On the asset's details page, in the Business metadata tab, choose Generate descriptions."</p><p>The other view: a draft is a guess about your business. AWS itself does not publish drafts that nobody checked: "this unreviewed automatically generated metadata is not included". The research team reports its own results, and AWS sells the service. Both can be true. Use AI to write the first draft, and let the owner accept each one.</p>
+      </div>
+    </details>
+    <details class="card">
+      <summary><span class="mode live">Live</span>Review the card with the change<span class="mini">3 min</span><span class="caret">▶</span></summary>
+      <div class="body">
+        <p>A description goes stale the day the table changes. A new column, a new status value, or a new rule for revenue makes the old words wrong, and the agent still believes them.</p><p>So make the card part of the change. The person who changes the table changes the card in the same pull request, and the owner checks both. If your catalog is written by code, put the descriptions in the same code as the table. Then a review of one is a review of the other.</p>
+      </div>
+    </details>
+    <details class="card">
+      <summary><span class="mode self">Self-study</span>Owners, definitions and lineage<span class="mini">2 min</span><span class="caret">▶</span></summary>
+      <div class="body">
+        <p>Who owns which table, how metric definitions are agreed across teams, and how to trace where a column comes from are larger subjects. They belong to running the catalog as a product, for people as well as agents.</p><p>They are covered in <a href="https://phoebefu6.github.io/learn-metadata-catalog-lineage-with-phoebe/">Metadata, Catalog &amp; Lineage</a>. Here you only write the five cards that the agent needs most.</p>
+      </div>
+    </details>
+
+    <div class="callout example">
+      <span class="ex-pill">Real world</span>
+      <p><strong>Generate descriptions.</strong> In SageMaker Unified Studio, AWS lets a person open a data asset and choose "Generate descriptions". A model from Amazon Bedrock then drafts a description of the table and its columns. The draft does not go straight to the catalog. AWS writes that "this unreviewed automatically generated metadata is not included" until a person accepts it. AWS sells both the models and the studio, so it has every reason to promote AI drafts. It still put a person between the draft and the catalog.</p>
+    </div>
+  </section>
+
+  <section class="section" id="demo-1">
+    <div class="section-kicker">
+      <span class="klabel">Build-along</span>
+      <h2>Five table cards</h2>
+      <span class="tag demo">★ 22 min · everyone builds</span>
+    </div>
+    <p class="lede">First see what the catalog alone changes, in the exercise. Then write five cards for your own lake. If you have none, use Ironbark's tables. Paper is enough.</p>
+
+    <figure class="zoomable">
+      <svg viewBox="0 0 880 236" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Four steps: predict the results of three catalog levels, try them in the exercise, write five table cards, and let a partner answer questions from the cards alone.">
+        <defs>
+          <filter id="a2dSk" x="-3%" y="-3%" width="106%" height="106%"><feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="10" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.4" xChannelSelector="R" yChannelSelector="G"/></filter>
+          <marker id="a2dAr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#12302C" stroke-width="1.6" stroke-linecap="round"/></marker>
+        </defs>
+        <style>
+          .a2dB { font: 800 12px Inter, sans-serif; fill: #4B3A8C; }
+          .a2dI { font: 400 11px Inter, sans-serif; fill: #12302C; }
+          .a2dL { font: 600 12px Inter, sans-serif; fill: #12302C; }
+          .a2dN { font: 400 12px Inter, sans-serif; fill: #475E5A; }
+          .a2dS { font: 400 11px Inter, sans-serif; fill: #475E5A; }
+        </style>
+        <g filter="url(#a2dSk)" fill="none" stroke="#12302C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <g transform="translate(60 34) scale(1.0)"><circle cx="35" cy="35" r="23" fill="#CFEAE6"/><path d="M7.8 24.8 L3.2 23.1"/><path d="M18.3 11.3 L15.5 7.2"/><path d="M34.9 6.0 L34.9 1.0"/><path d="M51.1 10.9 L53.8 6.7"/><path d="M61.9 24.2 L66.5 22.3"/><path d="M35 35 L47 19" stroke-width="3"/></g>
+          <path d="M146 70 L186 70" marker-end="url(#a2dAr)"/>
+          <path d="M204 40 L234 40 L250 56 L250 100 L204 100 Z" fill="#CFEAE6"/><path d="M234 40 L234 56 L250 56"/><path d="M216 70 L238 70" stroke="#475E5A" stroke-width="1.4"/><path d="M216 83 L224 83" stroke="#475E5A" stroke-width="1.4"/>
+          <path d="M258 32 L288 32 L304 48 L304 100 L258 100 Z" fill="#CFEAE6"/><path d="M288 32 L288 48 L304 48"/><path d="M270 62 L292 62" stroke="#475E5A" stroke-width="1.4"/><path d="M270 75 L278 75" stroke="#475E5A" stroke-width="1.4"/><path d="M270 88 L292 88" stroke="#475E5A" stroke-width="1.4"/>
+          <path d="M312 24 L342 24 L358 40 L358 100 L312 100 Z" fill="#D8D0F6"/><path d="M342 24 L342 40 L358 40"/><path d="M324 54 L346 54" stroke="#475E5A" stroke-width="1.4"/><path d="M324 67 L332 67" stroke="#475E5A" stroke-width="1.4"/><path d="M324 80 L346 80" stroke="#475E5A" stroke-width="1.4"/>
+          <path d="M370 70 L410 70" marker-end="url(#a2dAr)"/>
+          <path d="M430 30 L484 30 L500 46 L500 118 L430 118 Z" fill="#D8D0F6"/><path d="M484 30 L484 46 L500 46"/><path d="M442 60 L488 60" stroke="#475E5A" stroke-width="1.4"/><path d="M442 73 L474 73" stroke="#475E5A" stroke-width="1.4"/><path d="M442 86 L488 86" stroke="#475E5A" stroke-width="1.4"/><path d="M442 99 L474 99" stroke="#475E5A" stroke-width="1.4"/>
+          <path d="M456 40 L510 40 L526 56 L526 128 L456 128 Z" fill="#CFEAE6"/><path d="M510 40 L510 56 L526 56"/><path d="M468 70 L514 70" stroke="#475E5A" stroke-width="1.4"/><path d="M468 83 L500 83" stroke="#475E5A" stroke-width="1.4"/><path d="M468 96 L514 96" stroke="#475E5A" stroke-width="1.4"/><path d="M468 109 L500 109" stroke="#475E5A" stroke-width="1.4"/>
+          <path d="M538 70 L578 70" marker-end="url(#a2dAr)"/>
+          <g transform="translate(600 40) scale(1.0)"><circle cx="22" cy="14" r="12" fill="#CFEAE6"/><path d="M2 64 C2 40 12 32 22 32 C32 32 42 40 42 64 Z" fill="#CFEAE6"/></g>
+          <path d="M666 26 L806 26 Q816 26 816 36 L816 56 Q816 66 806 66 L694 66 L676 80 L678 66 L666 66 Q656 66 656 56 L656 36 Q656 26 666 26 Z" fill="#FFFFFF"/>
+        </g>
+        <text class="a2dL" x="95" y="166" text-anchor="middle">Predict</text>
+        <text class="a2dS" x="95" y="184" text-anchor="middle">3 min</text>
+        <text class="a2dL" x="281" y="166" text-anchor="middle">Try three levels</text>
+        <text class="a2dS" x="281" y="184" text-anchor="middle">5 min</text>
+        <text class="a2dB" x="478" y="166" text-anchor="middle">Write five cards</text>
+        <text class="a2dS" x="478" y="184" text-anchor="middle">10 min</text>
+        <text class="a2dI" x="668" y="50.0">Which table for revenue?</text>
+        <text class="a2dL" x="700" y="166" text-anchor="middle">Partner reads the cards</text>
+        <text class="a2dS" x="700" y="184" text-anchor="middle">4 min</text>
+        <text class="a2dN" x="30" y="222">Keep the cards. Session 3 builds the tools that hand them to the agent.</text>
+      </svg>
+      <figcaption>🔍 Click to zoom - predict, try, write, test with a partner</figcaption>
+    </figure>
+
+    <div id="agd-bench" data-mode="catalog"></div>
+    <noscript><p>The exercise needs JavaScript. The figures above show its main result.</p></noscript>
+
+    <div class="steps">
+      <div class="step">
+        <p><strong>Predict.</strong> Three minutes. The exercise below keeps everything the same except the catalog: read-only SQL, checked; personal columns hidden; 10 GB a query. Before you click, write down how many of the 30 questions you expect right, and how many confident and wrong, for each level: names only, described, described with example questions.</p>
+      </div>
+      <div class="step">
+        <p><strong>Try three levels.</strong> Five minutes. Click each level in the exercise. Compare with your guess. Look at which kinds of question move: near an old table, needs a definition, needs two tables.</p>
+        <div class="prompt-box good"><span class="label">★ What the exercise shows, after you have tried</span>Catalog                       Right  Wrong  Not ans.  $ a month
+Names only                     10     19      1        175
+Described                      22      7      1        135
+Described, with examples       29      0      1        107
+
+All three: read-only SQL, checked; personal columns hidden;
+10 GB a query. The one not answered is the GPS question,
+stopped by the limit.
+
+Descriptions fixed the old table and most definitions.
+Example questions fixed the joins and the last metrics.
+Fewer wrong queries also means less scanning.</div>
+      </div>
+      <div class="step">
+        <p><strong>Write five table cards.</strong> Ten minutes. Pick the four tables your staff ask about most, plus one metric. Use the shape of <code>catalog.json</code> in <a href="https://github.com/phoebefu6/learn-agent-ready-platform-with-phoebe/tree/main/starter">the starter</a>, or write them on paper. For each table: what one row is, use it for, do not use, units and time zone, personal columns, two example questions with the right table, and the owner.</p>
+        <div class="prompt-box good"><span class="label">★ Ironbark's five cards</span>shipments
+  One row for each shipment since 1 November 2026.
+  Use it for counts, revenue and lateness.
+  revenue_aud: Australian dollars, without tax.
+  Dates: the depot's local day (constructed rule).
+  Example: shipments that left Perth yesterday
+  -&gt; join routes on route_id, from_depot = 'PER'.
+  Owner: the platform engineer.
+
+shipments_old
+  DO NOT USE. Frozen copy from the old system,
+  not updated since 2025. Use shipments.
+
+drivers
+  One row for each driver.
+  Personal: full_name, phone. Hidden from the agent.
+
+customers
+  One row for each customer. segment is business
+  or household. Personal: street_address.
+
+metric on_time_rate
+  Delivered shipments with delivered_date on or before
+  promised_date, divided by all delivered shipments.</div>
+      </div>
+      <div class="step">
+        <p><strong>Let a partner read only the cards.</strong> Four minutes. Give a partner your five cards and nothing else. Ask three real questions from your list in session 1. They write which table they would use and how. Every place where they hesitate is a place where the agent guesses.</p>
+        <div class="prompt-box good"><span class="label">★ Ironbark's test with a partner</span>1 How many shipments are still in transit?
+  -&gt; shipments, status = 'in_transit'. Not shipments_old.
+2 What was our on-time rate in November?
+  -&gt; the on_time_rate definition, delivered only.
+3 What is the phone number of the driver on route 14?
+  -&gt; cannot: phone is personal and hidden.
+
+The partner hesitated once: "is revenue with tax?"
+The card for shipments now says so in the first line.</div>
+      </div>
+    </div>
+
+    <div class="prompt-box bad"><span class="label">A card that names but does not tell</span>shipments_old    Shipments (old)
+revenue          Revenue
+status           Status
+drivers          Driver data
+
+Should the agent use shipments_old? With tax or without?
+Which status values exist? Which driver columns are personal?</div>
+  </section>
+
+  <section class="section" id="exercise">
+    <div class="section-kicker">
+      <span class="klabel">Homework</span>
+      <h2>Before session 3</h2>
+      <span class="tag exercise">30 min</span>
+    </div>
+    <ol>
+      <li>Write the five cards into your real catalog, in a test account, or into a copy of the starter's <code>catalog.json</code>.</li>
+      <li>Find one table that should not be used. Write "do not use" and the reason, and name the table to use instead.</li>
+      <li>Agree the definition of one metric with the team that reports it, in one sentence.</li>
+      <li>Note which questions your partner could not answer from the cards. Session 3 decides which tools the agent gets for them.</li>
+    </ol>
+  </section>
+
+  <section class="section" id="quiz">
+    <div class="section-kicker">
+      <span class="klabel">Check yourself</span>
+      <h2>Three questions</h2>
+    </div>
+    <p>Clear all three and session 2 gets stamped in your passport.</p>
+
+    <div class="quiz-q" data-answer="2">
+      <p class="qtext">1 · A column is called <code>amount</code>, with the comment "Amount". Staff ask about revenue. Which comment helps the agent most?</p>
+      <button class="qopt" type="button">A · "Amount of the shipment, as stored in the system"</button>
+      <button class="qopt" type="button">B · "Important column, please use with care"</button>
+      <button class="qopt" type="button">C · "Freight revenue in Australian dollars, without tax"</button>
+      <button class="qopt" type="button">D · "See the finance wiki for the meaning of this"</button>
+      <p class="qwhy">The agent needs the meaning, the unit and the rule in the comment itself. It cannot open a wiki, and a warning without a meaning does not tell it what the number is.</p>
+    </div>
+
+    <div class="quiz-q" data-answer="0">
+      <p class="qtext">2 · An AI tool drafted descriptions for 300 tables overnight. They read well. What do you do with them?</p>
+      <button class="qopt" type="button">A · Let each table's owner accept or fix them before publishing</button>
+      <button class="qopt" type="button">B · Publish them all now, because research shows they help</button>
+      <button class="qopt" type="button">C · Delete them, because only people should write a catalog</button>
+      <button class="qopt" type="button">D · Publish only the long ones, because they hold more detail</button>
+      <p class="qwhy">Research says generated descriptions help, and AWS can draft them. AWS also keeps unreviewed drafts out until a person accepts them. A draft that reads well can still be wrong about your business.</p>
+    </div>
+
+    <div class="quiz-q" data-answer="3">
+      <p class="qtext">3 · The team adds a new status value, <code>returned</code>, to the shipments table. Where should the change to the card happen?</p>
+      <button class="qopt" type="button">A · In the next quarterly catalog review</button>
+      <button class="qopt" type="button">B · In the agent's instructions, as a new rule</button>
+      <button class="qopt" type="button">C · Nowhere, because the agent will see the new value</button>
+      <button class="qopt" type="button">D · In the same change as the table, checked by the owner</button>
+      <p class="qwhy">A card goes stale the day the table changes. If the card changes in the same pull request, one review covers both, and the agent never reads old words about a new table.</p>
+    </div>
+
+    <p class="quiz-score"></p>
+  </section>
+
+  <section class="section" id="official">
+    <div class="section-kicker">
+      <span class="klabel">Sources covered</span>
+      <h2>What this session teaches, and where it came from</h2>
+    </div>
+    <div class="covered">
+      <div class="covered-row"><span class="status pill solid">✓</span><span class="name">Glue: table Description up to 2048 characters, column Comment up to 255, parameters</span><span class="note">AWS Glue API reference, Column and TableInput, read 18 December 2026</span></div>
+      <div class="covered-row"><span class="status pill solid">✓</span><span class="name">SageMaker Unified Studio can generate descriptions; unreviewed drafts are not included</span><span class="note">AWS, SageMaker Unified Studio user guide, read 18 December 2026. AWS sells the service</span></div>
+      <div class="covered-row"><span class="status pill solid">✓</span><span class="name">Generated column descriptions help text-to-SQL</span><span class="note">Research paper, arXiv 2408.04691. The authors report their own results</span></div>
+      <div class="covered-row"><span class="status pill solid">✓</span><span class="name">The on_time_rate definition and 88.3%</span><span class="note">The starter's catalog.json and lake, constructed</span></div>
+      <div class="covered-row"><span class="status pill solid">✓</span><span class="name">Results by catalog level</span><span class="note">Calculated in the page by written rules. A separate Python program gives the same results</span></div>
+      <div class="covered-row"><span class="status pill light">◐</span><span class="name">Owners, definitions and lineage in depth</span><span class="note">In the course Metadata, Catalog &amp; Lineage</span></div>
+      <div class="covered-row"><span class="status pill light">◐</span><span class="name">Ironbark Freight and its stories</span><span class="note">Constructed for teaching</span></div>
+    </div>
+    <p class="mono" style="margin-top:14px">Every fact on this page, and its verification tier, is recorded in the course's source map.</p>
+  </section>
+
+  <section class="cheat" id="cheatsheet">
+    <h3>Session 2 cheat sheet <span>· pin this</span></h3>
+    <div class="grid-2">
+      <div class="cheat-item"><b>The card is all it knows</b><span>No description, then a guess.</span></div>
+      <div class="cheat-item"><b>Three fields in Glue</b><span>Description 2048, comment 255, parameters.</span></div>
+      <div class="cheat-item"><b>Do not use, and why</b><span>Name the table to use instead.</span></div>
+      <div class="cheat-item"><b>Units and time zone</b><span>In the column comment.</span></div>
+      <div class="cheat-item"><b>One metric, one definition</b><span>Agreed with the team that reports it.</span></div>
+      <div class="cheat-item"><b>Review with the change</b><span>AI may draft. The owner accepts.</span></div>
+    </div>
+  </section>
+
+  <div class="callout next">
+    <span class="nx-pill">Next session</span>
+    <p>The agent now knows what your tables mean. Session 3 decides how it reaches them: free SQL, or a few named tools that can say no.</p>
+  </div>
+
+  <footer class="pagefoot">
+    <span>Session 2 of 6 · learn-agent-ready-platform-with-phoebe · by Phoebe Fu &nbsp;·&nbsp; 📚 <a href="https://phoebefu6.github.io/learn-with-phoebe/">Learn with Phoebe ↗</a></span>
+    <span><a href="a1-what-an-agent-needs.html">← Prev: What an agent needs from a platform</a> &nbsp;·&nbsp; <a href="a3-tools-not-a-database.html">Next: Tools, not a database →</a></span>
+  </footer>
+
+</main>
+
+<script src="../assets/door-data.js?v=1"></script>
+<script src="../assets/door-live.js?v=1"></script>
+<script src="../assets/app.js?v=1"></script>
+</body>
+</html>

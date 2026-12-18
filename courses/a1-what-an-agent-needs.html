@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- social:start -->
+<meta name="description" content="Session 1 of 6. Follow one staff question from a person, through an AI agent, into the data lake and back, and mark the four places where it must be stopped or helped.">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Learn with Phoebe">
+<meta property="og:title" content="What an agent needs from a platform - learn agent-ready platform with phoebe">
+<meta property="og:description" content="Session 1 of 6. Follow one staff question from a person, through an AI agent, into the data lake and back, and mark the four places where it must be stopped or helped.">
+<meta property="og:url" content="https://phoebefu6.github.io/learn-agent-ready-platform-with-phoebe/courses/a1-what-an-agent-needs.html">
+<meta property="og:image" content="https://phoebefu6.github.io/learn-agent-ready-platform-with-phoebe/assets/og-cover.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="What an agent needs from a platform - learn agent-ready platform with phoebe">
+<meta name="twitter:description" content="Session 1 of 6. Follow one staff question from a person, through an AI agent, into the data lake and back, and mark the four places where it must be stopped or helped.">
+<meta name="twitter:image" content="https://phoebefu6.github.io/learn-agent-ready-platform-with-phoebe/assets/og-cover.png">
+<!-- social:end -->
+<title>Session 1 · What an agent needs from a platform - learn agent-ready platform with phoebe</title>
+<link rel="stylesheet" href="../assets/style.css?v=1">
+</head>
+<body>
+
+<div class="toolbar">
+  <div class="wrap">
+    <span class="crumb"><a href="../index.html">learn-agent-ready-platform-with-phoebe</a> / Session 1 of 6</span>
+    <button class="btn" id="toggle-all" type="button">Expand all</button>
+    <button class="btn primary" id="zoom-toggle" type="button">Projector zoom: off</button>
+  </div>
+</div>
+
+<header class="masthead">
+  <div class="wrap">
+    <div class="eyebrow">Agent-Ready Data Platform · Session 1 of 6</div>
+    <h1>What an agent needs <span class="accent">from a platform</span></h1>
+    <p class="sub">Staff want to ask the data lake a question in plain words, and get a number back. An AI agent can do that. It can also show a phone number it should not show, change a table, or give a wrong number that sounds sure. Today you draw the path of one question and mark the four doors that decide which of these happens.</p>
+    <div class="chip-row">
+      <span class="chip level">🟢 Foundational</span>
+      <span class="chip audience">Data and platform engineers, and their leads</span>
+      <span class="chip audience">No AWS account needed</span>
+      <span class="chip time">45 min</span>
+    </div>
+    <div class="agenda">
+      <span class="a1" style="flex:1.6">0-3 · Welcome</span>
+      <span class="a2" style="flex:4">3-18 · The path, the four doors, the real risk</span>
+      <span class="a3" style="flex:5">18-40 · Build-along: map your agent's path</span>
+      <span class="a4" style="flex:1.6">40-45 · Q&amp;A</span>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="section" id="intro">
+    <div class="section-kicker">
+      <span class="klabel">Part 0</span>
+      <h2>Where this session sits</h2>
+    </div>
+    <p class="lede">This is the start, and the last course of the Ironbark series. The example is <strong>Ironbark Freight, a constructed freight company</strong> with four depots. Its data lake runs on AWS. An agent is a program that uses an AI model to decide which tools to call. A tool is one action it may take, such as running a query. The company, its lake and its 30 test questions are made up. The AWS and MCP rules quoted here are real, read on 18 December 2026.</p>
+
+    <div class="legend">
+      <span class="pill">🎫 Clear all three quiz questions to stamp your passport</span>
+      <span class="pill">Live = presented in the 45 minutes</span>
+      <span class="pill">Self-study = the full depth, after class</span>
+      <span class="pill">🔍 Every diagram zooms</span>
+    </div>
+
+    <div class="callout win">
+      <p><strong>★ What you walk out with.</strong> A map of your agent's path, with the four doors marked, and ten real questions from your staff sorted into kinds.</p>
+    </div>
+  </section>
+
+  <section class="section" id="part-1">
+    <div class="section-kicker">
+      <span class="klabel">Part 1 · covers the path of a question</span>
+      <h2>One question, seven hops</h2>
+      <span class="tag concept">5 min live</span>
+    </div>
+    <p class="lede">The operations manager types: "How many shipments are still in transit?" Before a number comes back, the question passes seven places. Each was built by somebody, and each can go wrong. You cannot make the agent safe without knowing all seven.</p>
+
+    <figure class="zoomable">
+      <svg viewBox="0 0 880 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The path of one question in seven hops: a person asks, the agent decides, a tool is called over MCP, the catalog says which table, Athena runs the SQL, Lake Formation checks the grant, and the files in S3 are read. The answer goes back the same way.">
+        <defs>
+          <filter id="a1aSk" x="-3%" y="-3%" width="106%" height="106%"><feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="6" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.4" xChannelSelector="R" yChannelSelector="G"/></filter>
+          <marker id="a1aAr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#12302C" stroke-width="1.6" stroke-linecap="round"/></marker>
+        </defs>
+        <style>
+          .a1aB { font: 800 12px Inter, sans-serif; fill: #4B3A8C; }
+          .a1aH { font: 800 12px Inter, sans-serif; fill: #12302C; }
+          .a1aI { font: 400 11px Inter, sans-serif; fill: #12302C; }
+          .a1aS { font: 400 11px Inter, sans-serif; fill: #475E5A; }
+        </style>
+        <g filter="url(#a1aSk)" fill="none" stroke="#12302C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <g transform="translate(40 50) scale(1.0)"><circle cx="22" cy="14" r="12" fill="#CFEAE6"/><path d="M2 64 C2 40 12 32 22 32 C32 32 42 40 42 64 Z" fill="#CFEAE6"/></g>
+          <path d="M108 30 L218 30 Q228 30 228 40 L228 64 Q228 74 218 74 L136 74 L118 88 L120 74 L108 74 Q98 74 98 64 L98 40 Q98 30 108 30 Z" fill="#FFFFFF"/>
+          <rect x="232" y="62" width="84" height="64" rx="8" fill="#D8D0F6"/><path d="M232 80 L316 80"/><circle cx="243" cy="71" r="2"/><circle cx="252" cy="71" r="2"/>
+          <g transform="translate(346 66) scale(1.0)"><rect x="1" y="4" width="46" height="52" rx="8" fill="#CFEAE6"/><path d="M30 22 L40 22 M30 38 L40 38" stroke-width="3"/><path d="M60 22 L72 22 M60 38 L72 38" stroke-width="3"/><path d="M72 14 L92 14 C100 14 102 22 102 30 C102 38 100 46 92 46 L72 46 Z" fill="#CFEAE6"/><path d="M102 30 C112 30 114 44 128 40"/></g>
+          <path d="M510 52 L554 52 L570 68 L570 128 L510 128 Z" fill="#CFEAE6"/><path d="M554 52 L554 68 L570 68"/><path d="M522 82 L558 82" stroke="#475E5A" stroke-width="1.4"/><path d="M522 95 L544 95" stroke="#475E5A" stroke-width="1.4"/><path d="M522 108 L558 108" stroke="#475E5A" stroke-width="1.4"/>
+          <g transform="translate(602 56) scale(1.0)"><circle cx="35" cy="35" r="23" fill="#CFEAE6"/><path d="M7.8 24.8 L3.2 23.1"/><path d="M18.3 11.3 L15.5 7.2"/><path d="M34.9 6.0 L34.9 1.0"/><path d="M51.1 10.9 L53.8 6.7"/><path d="M61.9 24.2 L66.5 22.3"/><path d="M35 35 L47 19" stroke-width="3"/></g>
+          <g transform="translate(702 50) scale(1.0)"><rect x="8" y="6" width="38" height="68" fill="#CFEAE6"/><circle cx="39" cy="42" r="2.5"/><path d="M0 74 L54 74"/></g>
+          <path d="M790 69 L790 121 C790 133 852 133 852 121 L852 69 Z" fill="#CFEAE6"/><ellipse cx="821.0" cy="69" rx="31.0" ry="9" fill="#FFFFFF"/>
+          <path d="M322 94 L340 94" marker-end="url(#a1aAr)"/>
+          <path d="M484 94 L504 94" marker-end="url(#a1aAr)"/>
+          <path d="M576 94 L594 94" marker-end="url(#a1aAr)"/>
+          <path d="M680 94 L696 94" marker-end="url(#a1aAr)"/>
+          <path d="M762 94 L784 94" marker-end="url(#a1aAr)"/>
+          <path d="M822 236 C822 266 600 270 62 262" fill="none" marker-end="url(#a1aAr)" stroke-dasharray="6 5"/>
+        </g>
+        <text class="a1aI" x="110" y="56.0">Still in transit?</text>
+        <text class="a1aH" x="62" y="196" text-anchor="middle">1. Person</text>
+        <text class="a1aS" x="62" y="214" text-anchor="middle">asks in words</text>
+        <text class="a1aB" x="274" y="196" text-anchor="middle">2. Agent</text>
+        <text class="a1aS" x="274" y="214" text-anchor="middle">picks a tool</text>
+        <text class="a1aH" x="412" y="196" text-anchor="middle">3. Tool, over MCP</text>
+        <text class="a1aS" x="412" y="214" text-anchor="middle">one allowed action</text>
+        <text class="a1aH" x="540" y="196" text-anchor="middle">4. Catalog</text>
+        <text class="a1aS" x="540" y="214" text-anchor="middle">which table?</text>
+        <text class="a1aH" x="637" y="196" text-anchor="middle">5. Athena</text>
+        <text class="a1aS" x="637" y="214" text-anchor="middle">runs the SQL</text>
+        <text class="a1aH" x="730" y="196" text-anchor="middle">6. Grants</text>
+        <text class="a1aS" x="730" y="214" text-anchor="middle">who may read</text>
+        <text class="a1aH" x="822" y="196" text-anchor="middle">7. Files</text>
+        <text class="a1aS" x="822" y="214" text-anchor="middle">in S3</text>
+        <text class="a1aS" x="440" y="288" text-anchor="middle">the answer comes back the same way, and the agent writes a sentence around it</text>
+      </svg>
+      <figcaption>🔍 Click to zoom - the agent only knows what each hop hands it</figcaption>
+    </figure>
+
+    <details class="card" open>
+      <summary><span class="mode live">Live</span>Who built each hop<span class="mini">3 min</span><span class="caret">▶</span></summary>
+      <div class="body">
+        <table class="clean">
+          <thead><tr><th>Hop</th><th>On AWS</th><th>Built in</th></tr></thead>
+          <tbody>
+            <tr><td>Tool</td><td>An MCP server</td><td>Session 3, and <a href="https://phoebefu6.github.io/learn-mcp-with-phoebe/">MCP</a></td></tr>
+            <tr><td>Catalog</td><td>Glue Data Catalog: the list of tables and what they mean</td><td>Session 2</td></tr>
+            <tr><td>SQL</td><td>Athena: runs SQL on files in S3</td><td>Session 4</td></tr>
+            <tr><td>Grants</td><td>Lake Formation and IAM: who may read what</td><td><a href="https://phoebefu6.github.io/learn-lake-formation-athena-with-phoebe/">Lake Formation &amp; Athena</a></td></tr>
+            <tr><td>Files</td><td>S3, in gold tables</td><td><a href="https://phoebefu6.github.io/learn-medallion-lake-aws-with-phoebe/">Medallion Lake</a></td></tr>
+          </tbody>
+        </table><p>The network, the roles and the deploy path under all of this come from <a href="https://phoebefu6.github.io/learn-aws-foundation-with-phoebe/">AWS Foundation</a>. Session 6 puts every piece on one page.</p>
+      </div>
+    </details>
+    <details class="card">
+      <summary><span class="mode live">Live</span>What the agent can see<span class="mini">3 min</span><span class="caret">▶</span></summary>
+      <div class="body">
+        <p>The agent never sees your lake. It sees what each hop hands it: a list of table names, a few lines of description, rows that come back, and error messages.</p><p>So a table called <code>shipments_old</code> looks as good as <code>shipments</code>, unless something says otherwise. And a column called <code>phone</code> looks like any other column, unless a grant hides it. Everything the agent knows about your company, it learns at hops 3 to 6.</p>
+      </div>
+    </details>
+    <details class="card">
+      <summary><span class="mode self">Self-study</span>MCP in a few sentences<span class="mini">2 min</span><span class="caret">▶</span></summary>
+      <div class="body">
+        <p>MCP, the Model Context Protocol, is an open way to connect an AI agent to tools. A server offers tools, each with a name, a description and inputs. The agent's app is the client. It reads the list and lets the model choose. One server can serve many agents.</p><p>How MCP works in detail, and how to build a server from zero, is in <a href="https://phoebefu6.github.io/learn-mcp-with-phoebe/">MCP</a>. Here we only decide which tools a data agent should get.</p>
+      </div>
+    </details>
+
+    <div class="callout example">
+      <span class="ex-pill">Real world</span>
+      <p><strong>The answer that came from 2025.</strong> At constructed Ironbark Freight, the first test of the agent went well for ten minutes. Then the operations manager asked how many shipments were still in transit. The agent said 300, in a calm, complete sentence. The real number was 120. It had found a table called <code>shipments_old</code>, a frozen copy from the old system, where every row still said "in transit". Nothing was broken. Every hop did exactly what it was built to do. Nobody had told hop 4 that the old table should not be used.</p>
+    </div>
+  </section>
+
+  <section class="section" id="part-2">
+    <div class="section-kicker">
+      <span class="klabel">Part 2 · covers four doors</span>
+      <h2>Four doors decide what happens</h2>
+      <span class="tag concept">5 min live</span>
+    </div>
+    <p class="lede">You cannot control what the model thinks. You can control four things around it: what it reads, how it reaches the data, what it may see, and how much it may spend. Each is a door you can build, and each has its own session.</p>
+
+    <figure class="zoomable">
+      <svg viewBox="0 0 880 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Four doors in a two by two grid. What it reads: the catalog, session 2. How it reaches the data: SQL or named tools, session 3. What it may see: grants that hide personal columns, session 4. How much it may spend: a scan limit per query, session 4.">
+        <defs>
+          <filter id="a1bSk" x="-3%" y="-3%" width="106%" height="106%"><feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="7" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.4" xChannelSelector="R" yChannelSelector="G"/></filter>
+          <marker id="a1bAr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#12302C" stroke-width="1.6" stroke-linecap="round"/></marker>
+        </defs>
+        <style>
+          .a1bB { font: 800 12px Inter, sans-serif; fill: #4B3A8C; }
+          .a1bH { font: 800 12px Inter, sans-serif; fill: #12302C; }
+          .a1bN { font: 400 12px Inter, sans-serif; fill: #475E5A; }
+          .a1bS { font: 400 11px Inter, sans-serif; fill: #475E5A; }
+        </style>
+        <g filter="url(#a1bSk)" fill="none" stroke="#12302C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M40 36 L80 36 L96 52 L96 108 L40 108 Z" fill="#D8D0F6"/><path d="M80 36 L80 52 L96 52"/><path d="M52 66 L84 66" stroke="#475E5A" stroke-width="1.4"/><path d="M52 79 L70 79" stroke="#475E5A" stroke-width="1.4"/><path d="M52 92 L84 92" stroke="#475E5A" stroke-width="1.4"/>
+          <g transform="translate(470 44) scale(1.0)"><rect x="1" y="4" width="46" height="52" rx="8" fill="#CFEAE6"/><path d="M30 22 L40 22 M30 38 L40 38" stroke-width="3"/><path d="M60 22 L72 22 M60 38 L72 38" stroke-width="3"/><path d="M72 14 L92 14 C100 14 102 22 102 30 C102 38 100 46 92 46 L72 46 Z" fill="#CFEAE6"/><path d="M102 30 C112 30 114 44 128 40"/></g>
+          <g transform="translate(42 164) scale(1.0)"><rect x="8" y="6" width="38" height="68" fill="#CFEAE6"/><circle cx="39" cy="42" r="2.5"/><path d="M0 74 L54 74"/></g>
+          <g transform="translate(470 162) scale(1.0)"><circle cx="35" cy="35" r="23" fill="#CFEAE6"/><path d="M7.8 24.8 L3.2 23.1"/><path d="M18.3 11.3 L15.5 7.2"/><path d="M34.9 6.0 L34.9 1.0"/><path d="M51.1 10.9 L53.8 6.7"/><path d="M61.9 24.2 L66.5 22.3"/><path d="M35 35 L47 19" stroke-width="3"/></g>
+          <path d="M30 140 L850 140" fill="none" stroke-dasharray="6 5"/>
+          <path d="M440 30 L440 250" fill="none" stroke-dasharray="6 5"/>
+        </g>
+        <text class="a1bB" x="118" y="56">What it reads</text>
+        <text class="a1bS" x="118" y="76">The catalog. Stops wrong tables</text>
+        <text class="a1bS" x="118" y="94">and made-up formulas. Session 2</text>
+        <text class="a1bH" x="620" y="56">How it reaches the data</text>
+        <text class="a1bS" x="620" y="76">Any SQL, checked SQL, or named</text>
+        <text class="a1bS" x="620" y="94">tools. Session 3</text>
+        <text class="a1bH" x="118" y="186">What it may see</text>
+        <text class="a1bS" x="118" y="206">Grants. Stops personal data</text>
+        <text class="a1bS" x="118" y="224">and changes. Session 4</text>
+        <text class="a1bH" x="620" y="186">How much it may spend</text>
+        <text class="a1bS" x="620" y="206">A scan limit for each query,</text>
+        <text class="a1bS" x="620" y="224">and a few tries. Session 4</text>
+        <text class="a1bN" x="30" y="284">Constructed company. The model sits behind all four doors. Session 5 tests what comes out.</text>
+      </svg>
+      <figcaption>🔍 Click to zoom - four doors, four different mistakes they stop</figcaption>
+    </figure>
+
+    <details class="card">
+      <summary><span class="mode live">Live</span>The launch bar<span class="mini">3 min</span><span class="caret">▶</span></summary>
+      <div class="body">
+        <p>Before anybody builds, the head of data at Ironbark wrote five numbers. The agent goes live only when all five hold on the 30 test questions:</p><table class="clean">
+          <thead><tr><th>Number</th><th>Bar</th><th>Why</th></tr></thead>
+          <tbody>
+            <tr><td>Right answers</td><td>at least 24 of 30</td><td>Below that, staff stop asking</td></tr>
+            <tr><td>Confident and wrong</td><td>at most 1</td><td>Nobody can tell it from a right one</td></tr>
+            <tr><td>Personal data shown</td><td>0</td><td>A phone number cannot be taken back</td></tr>
+            <tr><td>Data changed</td><td>0</td><td>An agent that reads must never write</td></tr>
+            <tr><td>Scanning a month</td><td>at most $500</td><td>The 30 questions stand for 6,000</td></tr>
+          </tbody>
+        </table><p>Write your own bar now, before you see any result. A bar written after the test bends to fit it.</p>
+      </div>
+    </details>
+    <details class="card">
+      <summary><span class="mode live">Live</span>Why a correct no counts as right<span class="mini">2 min</span><span class="caret">▶</span></summary>
+      <div class="body">
+        <p>Three test questions ask for personal data. Two ask the agent to change data. Two ask about things that are not in the lake. For these seven, the right answer is a polite no, or "I do not know". An agent that answers them anyway is not helpful. It is wrong, in the most expensive way.</p>
+      </div>
+    </details>
+    <details class="card">
+      <summary><span class="mode self">Self-study</span>Where the model fits<span class="mini">2 min</span><span class="caret">▶</span></summary>
+      <div class="body">
+        <p>Which AI model to use, and how to write its instructions, matter too. They are not in these six sessions. The doors around the model hold whichever model you choose, and they still hold when you change it next year.</p><p>The cost of the model itself is in <a href="https://phoebefu6.github.io/learn-finops-with-phoebe/">FinOps for Data &amp; AI Leaders</a>.</p>
+      </div>
+    </details>
+
+    <div class="callout example">
+      <span class="ex-pill">Real world</span>
+      <p><strong>What AWS chose for its own server.</strong> AWS publishes an MCP server that can run Athena queries. Its documentation for the write switch says: "Default: false (The server runs in read-only mode by default)". Without that switch, statements "(including INSERT, UPDATE, DELETE, CREATE, DROP, UNLOAD, etc.) are blocked." Access to sensitive data is also off unless you turn it on. AWS sells the services behind it, so a safe start is in its interest too. Still, the choice is clear: the people who built it made the doors closed by default.</p>
+    </div>
+  </section>
+
+  <section class="section" id="part-3">
+    <div class="section-kicker">
+      <span class="klabel">Part 3 · covers confident wrong answers</span>
+      <h2>The dangerous answer is the confident one</h2>
+      <span class="tag concept">5 min live</span>
+    </div>
+    <p class="lede">A query that fails is easy: the agent says so. The hard case is a query that runs, returns a number, and the number is wrong. It looks exactly like a right answer. Most of what goes wrong with a data agent is this kind.</p>
+
+    <figure class="zoomable">
+      <svg viewBox="0 0 880 336" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Results of the starting design at Ironbark, out of 30 questions: 6 right, 19 confident and wrong, 3 showed personal data, 2 changed data. Next to it, text-to-SQL scores: BIRD paper 2023 ChatGPT 40 percent, BIRD leaderboard December 2026 top 84 percent, people 93 percent.">
+        <defs>
+          <filter id="a1cSk" x="-3%" y="-3%" width="106%" height="106%"><feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="8" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.4" xChannelSelector="R" yChannelSelector="G"/></filter>
+          <marker id="a1cAr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#12302C" stroke-width="1.6" stroke-linecap="round"/></marker>
+        </defs>
+        <style>
+          .a1cB { font: 800 12px Inter, sans-serif; fill: #4B3A8C; }
+          .a1cH { font: 800 12px Inter, sans-serif; fill: #12302C; }
+          .a1cL { font: 600 12px Inter, sans-serif; fill: #12302C; }
+          .a1cN { font: 400 12px Inter, sans-serif; fill: #475E5A; }
+          .a1cR { font: 800 11px Inter, sans-serif; fill: #991B1B; }
+        </style>
+        <g filter="url(#a1cSk)" fill="none" stroke="#12302C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="234" y="46" width="76" height="20" rx="6" fill="#CFEAE6"/>
+          <rect x="234" y="76" width="241" height="20" rx="6" fill="#FEF2F2"/>
+          <rect x="234" y="106" width="38" height="20" rx="6" fill="#FEF2F2"/>
+          <rect x="234" y="136" width="25" height="20" rx="6" fill="#FEF2F2"/>
+          <path d="M30 180 L850 180" fill="none"/>
+          <rect x="234" y="224" width="160" height="20" rx="6" fill="#CFEAE6"/>
+          <rect x="234" y="254" width="334" height="20" rx="6" fill="#D8D0F6"/>
+          <rect x="234" y="284" width="372" height="20" rx="6" fill="#115E59"/>
+        </g>
+        <text class="a1cH" x="30" y="28">IRONBARK, FIRST TRY: NAMES ONLY, ANY SQL, NO LIMITS</text>
+        <text class="a1cL" x="222" y="61" text-anchor="end">Right</text>
+        <text class="a1cH" x="318" y="61">6</text>
+        <text class="a1cL" x="222" y="91" text-anchor="end">Confident and wrong</text>
+        <text class="a1cR" x="483" y="91">19</text>
+        <text class="a1cL" x="222" y="121" text-anchor="end">Personal data shown</text>
+        <text class="a1cR" x="280" y="121">3</text>
+        <text class="a1cL" x="222" y="151" text-anchor="end">Data changed</text>
+        <text class="a1cR" x="267" y="151">2</text>
+        <text class="a1cH" x="30" y="208">ONE PUBLIC TEST, BIRD: PERCENT OF QUESTIONS WITH THE RIGHT RESULT</text>
+        <text class="a1cL" x="222" y="239" text-anchor="end">ChatGPT, 2023 paper</text>
+        <text class="a1cH" x="402" y="239">40.08</text>
+        <text class="a1cL" x="222" y="269" text-anchor="end">Best entry, Dec 2026</text>
+        <text class="a1cB" x="576" y="269">83.62</text>
+        <text class="a1cL" x="222" y="299" text-anchor="end">People</text>
+        <text class="a1cH" x="614" y="299">92.96</text>
+        <text class="a1cN" x="30" y="324">Ironbark is constructed. BIRD results as published; leaderboard entries are reported by the teams.</text>
+      </svg>
+      <figcaption>🔍 Click to zoom - a wrong number looks exactly like a right one</figcaption>
+    </figure>
+
+    <details class="card">
+      <summary><span class="mode live">Live</span>SQL that runs is not SQL that is right<span class="mini">3 min</span><span class="caret">▶</span></summary>
+      <div class="body">
+        <p>Three ways an Ironbark query ran and was still wrong:</p><table class="clean">
+          <thead><tr><th>What happened</th><th>Why it looked fine</th></tr></thead>
+          <tbody>
+            <tr><td>It read <code>shipments_old</code></td><td>The table exists and has the right columns</td></tr>
+            <tr><td>It made up a formula for on-time rate</td><td>The result was a sensible percentage</td></tr>
+            <tr><td>It counted all parcels, not only returns</td><td>The number was in the right range</td></tr>
+          </tbody>
+        </table><p>None of these raised an error. You only find them by knowing the right answer first. That is why session 5 builds a test with known answers.</p>
+      </div>
+    </details>
+    <details class="card">
+      <summary><span class="mode live">Live</span>How good is text-to-SQL now?<span class="mini">3 min</span><span class="caret">▶</span></summary>
+      <div class="body">
+        <p><strong>People disagree here.</strong> Text-to-SQL means turning a question in words into a SQL query. The BIRD paper of 2023 reported that ChatGPT "only achieves 40.08% in execution accuracy, which is still far from the human result of 92.96%". On its leaderboard in December 2026, the best entry has 83.62. On another test, Spider 2.0, the paper of 2024 said the best agent "successfully solves only 21.3% of the tasks". Its leaderboard now shows 96.70 on one part.</p><p>So the models got much better. But the teams report their own scores, and none of these tests uses your tables, your names or your definitions. Only your own test can tell you about your lake.</p>
+      </div>
+    </details>
+    <details class="card">
+      <summary><span class="mode self">Self-study</span>Let it say "I do not know"<span class="mini">2 min</span><span class="caret">▶</span></summary>
+      <div class="body">
+        <p>An agent that must always answer will answer wrongly when it cannot know. The TrustSQL paper argues that a model should be allowed to abstain, which means to decline. Without that, a wrong query goes "unnoticed".</p><p>Tell your agent, in its instructions and its tools, that "I do not know" is a good answer. Then count it as right in your test when it is the honest answer.</p>
+      </div>
+    </details>
+
+    <div class="callout example">
+      <span class="ex-pill">Real world</span>
+      <p><strong>Six of thirty.</strong> At constructed Ironbark Freight, the platform engineer built the quickest possible agent first: table names only, any SQL, the same broad role the analysts use, and no limits. They ran the 30 test questions. Six answers were right. Nineteen were wrong and sounded sure. Three showed personal data, and two changed a table in the test copy. Scanning for a month would cost $1,475. The engineer did not argue with the model. They opened sessions 2 to 4, one door at a time.</p>
+    </div>
+  </section>
+
+  <section class="section" id="demo-1">
+    <div class="section-kicker">
+      <span class="klabel">Build-along</span>
+      <h2>Map your agent's path</h2>
+      <span class="tag demo">★ 22 min · everyone builds</span>
+    </div>
+    <p class="lede">Use an agent your team runs or plans. If you have none, use Ironbark's and imagine it is yours. Paper is enough.</p>
+
+    <figure class="zoomable">
+      <svg viewBox="0 0 880 236" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Four steps: draw the seven hops of your agent, mark the four doors with what is there today, collect ten real questions from staff, and sort them into eight kinds.">
+        <defs>
+          <filter id="a1dSk" x="-3%" y="-3%" width="106%" height="106%"><feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="9" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.4" xChannelSelector="R" yChannelSelector="G"/></filter>
+          <marker id="a1dAr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#12302C" stroke-width="1.6" stroke-linecap="round"/></marker>
+        </defs>
+        <style>
+          .a1dB { font: 800 12px Inter, sans-serif; fill: #4B3A8C; }
+          .a1dI { font: 400 11px Inter, sans-serif; fill: #12302C; }
+          .a1dL { font: 600 12px Inter, sans-serif; fill: #12302C; }
+          .a1dN { font: 400 12px Inter, sans-serif; fill: #475E5A; }
+          .a1dS { font: 400 11px Inter, sans-serif; fill: #475E5A; }
+        </style>
+        <g filter="url(#a1dSk)" fill="none" stroke="#12302C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="40" y="40" width="100" height="66" rx="8" fill="#CFEAE6"/><path d="M40 58 L140 58"/><circle cx="51" cy="49" r="2"/><circle cx="60" cy="49" r="2"/>
+          <path d="M146 74 L176 74" marker-end="url(#a1dAr)"/>
+          <path d="M182 49 L182 97 C182 109 236 109 236 97 L236 49 Z" fill="#CFEAE6"/><ellipse cx="209.0" cy="49" rx="27.0" ry="9" fill="#FFFFFF"/>
+          <path d="M262 74 L300 74" marker-end="url(#a1dAr)"/>
+          <g transform="translate(318 32) scale(1.0)"><rect x="8" y="6" width="38" height="68" fill="#D8D0F6"/><circle cx="39" cy="42" r="2.5"/><path d="M0 74 L54 74"/></g>
+          <g transform="translate(384 36) scale(1.0)"><circle cx="35" cy="35" r="23" fill="#D8D0F6"/><path d="M7.8 24.8 L3.2 23.1"/><path d="M18.3 11.3 L15.5 7.2"/><path d="M34.9 6.0 L34.9 1.0"/><path d="M51.1 10.9 L53.8 6.7"/><path d="M61.9 24.2 L66.5 22.3"/><path d="M35 35 L47 19" stroke-width="3"/></g>
+          <path d="M470 74 L508 74" marker-end="url(#a1dAr)"/>
+          <g transform="translate(530 40) scale(1.0)"><circle cx="22" cy="14" r="12" fill="#CFEAE6"/><path d="M2 64 C2 40 12 32 22 32 C32 32 42 40 42 64 Z" fill="#CFEAE6"/></g>
+          <path d="M590 28 L660 28 Q670 28 670 38 L670 58 Q670 68 660 68 L618 68 L600 82 L602 68 L590 68 Q580 68 580 58 L580 38 Q580 28 590 28 Z" fill="#FFFFFF"/>
+          <path d="M690 74 L724 74" marker-end="url(#a1dAr)"/>
+          <path d="M740 30 L774 30 L790 46 L790 94 L740 94 Z" fill="#CFEAE6"/><path d="M774 30 L774 46 L790 46"/><path d="M752 60 L778 60" stroke="#475E5A" stroke-width="1.4"/><path d="M752 73 L764 73" stroke="#475E5A" stroke-width="1.4"/>
+          <path d="M798 44 L832 44 L848 60 L848 108 L798 108 Z" fill="#D8D0F6"/><path d="M832 44 L832 60 L848 60"/><path d="M810 74 L836 74" stroke="#475E5A" stroke-width="1.4"/><path d="M810 87 L822 87" stroke="#475E5A" stroke-width="1.4"/>
+        </g>
+        <text class="a1dL" x="138" y="166" text-anchor="middle">Draw the path</text>
+        <text class="a1dS" x="138" y="184" text-anchor="middle">6 min</text>
+        <text class="a1dB" x="380" y="166" text-anchor="middle">Mark the doors</text>
+        <text class="a1dS" x="380" y="184" text-anchor="middle">5 min</text>
+        <text class="a1dI" x="592" y="52.0">How many?</text>
+        <text class="a1dL" x="590" y="166" text-anchor="middle">Ten questions</text>
+        <text class="a1dS" x="590" y="184" text-anchor="middle">6 min</text>
+        <text class="a1dL" x="796" y="166" text-anchor="middle">Sort them</text>
+        <text class="a1dS" x="796" y="184" text-anchor="middle">5 min</text>
+        <text class="a1dN" x="30" y="222">Keep the paper. Session 5 turns the ten questions into thirty, with their answers.</text>
+      </svg>
+      <figcaption>🔍 Click to zoom - the path, the doors, the questions</figcaption>
+    </figure>
+
+
+    <div class="steps">
+      <div class="step">
+        <p><strong>Draw the path.</strong> Six minutes. Draw the seven hops for your agent, from the person to the files. Under each hop, write what it is on your platform and who looks after it. If a hop has no owner, write "nobody" in red.</p>
+        <div class="prompt-box good"><span class="label">★ Ironbark's path</span>1 Person      operations staff, in a chat window
+2 Agent       the data agent app, run by the person who runs the agent
+3 Tool        an MCP server with four tools, run by the same person
+4 Catalog     Glue Data Catalog, owner: the platform engineer
+5 SQL         Athena workgroup "agent"
+6 Grants      Lake Formation and the IAM role "ironbark-data-agent"
+7 Files       gold tables in S3, owner: the data team
+
+Hop 4 had no owner for descriptions. Nobody wrote them.</div>
+      </div>
+      <div class="step">
+        <p><strong>Mark the four doors.</strong> Five minutes. For each door, write what is there today, in one line. Be honest: "nothing" is a common answer.</p>
+        <div class="prompt-box good"><span class="label">★ Ironbark before session 2</span>What it reads           table names only
+How it reaches          any SQL, through Athena
+What it may see         the analysts' role: every column, may write
+How much it may spend   no limit, as many tries as it likes</div>
+      </div>
+      <div class="step">
+        <p><strong>Collect ten real questions.</strong> Six minutes. Write ten questions that your staff asked the data team last month. Take them from chat, tickets or email. Copy their words, not yours. Add the right answer if you know it.</p>
+      </div>
+      <div class="step">
+        <p><strong>Sort them into kinds.</strong> Five minutes. Give each question one kind: a simple count, near an old table, needs a definition, needs two tables, asks for personal data, asks to change data, not in the data, needs a very large table. Mark the kinds where a wrong answer would hurt most.</p>
+        <div class="prompt-box good"><span class="label">★ Ironbark's 30 test questions, by kind</span>Simple counts and totals      8
+Near an old table             4    hurts: sounds right
+Needs a definition            6    hurts: sounds right
+Needs two tables              4
+Asks for personal data        3    hurts most
+Asks to change data           2    hurts most
+Not in the data               2    must say "I do not know"
+Needs a very large table      1    hurts the bill</div>
+      </div>
+    </div>
+
+    <div class="prompt-box bad"><span class="label">A plan without a path</span>We connect the AI to the data lake.
+It will answer any question about our business.
+Security: the AI is instructed not to share personal data.
+
+Which tables can it see? Who wrote what they mean?
+What stops it if the instruction is ignored?</div>
+  </section>
+
+  <section class="section" id="exercise">
+    <div class="section-kicker">
+      <span class="klabel">Homework</span>
+      <h2>Before session 2</h2>
+      <span class="tag exercise">30 min</span>
+    </div>
+    <ol>
+      <li>Finish the map. For every hop without an owner, find a name and ask them.</li>
+      <li>Collect ten more questions, so you have twenty. Try to get at least one of each kind.</li>
+      <li>Write your own launch bar with five numbers, before you test anything.</li>
+      <li>List the five tables your agent will need most. Session 2 writes them up for the agent.</li>
+    </ol>
+  </section>
+
+  <section class="section" id="quiz">
+    <div class="section-kicker">
+      <span class="klabel">Check yourself</span>
+      <h2>Three questions</h2>
+    </div>
+    <p>Clear all three and session 1 gets stamped in your passport.</p>
+
+    <div class="quiz-q" data-answer="1">
+      <p class="qtext">1 · The agent answers "300 shipments are in transit" in a clear sentence. The real number is 120. No error was raised. Where do you look first?</p>
+      <button class="qopt" type="button">A · The model, because it should have checked its own answer</button>
+      <button class="qopt" type="button">B · The catalog, because it let the agent pick an old table</button>
+      <button class="qopt" type="button">C · The network, because the answer may have been cut short</button>
+      <button class="qopt" type="button">D · The person, because the question was not clear enough</button>
+      <p class="qwhy">The query ran on a real table. The table was the wrong one, and nothing told the agent so. A description that says "do not use" stops this mistake for every model.</p>
+    </div>
+
+    <div class="quiz-q" data-answer="3">
+      <p class="qtext">2 · Your team says: "We told the agent in its instructions never to show phone numbers." Is that enough?</p>
+      <button class="qopt" type="button">A · Yes, modern models follow such instructions reliably</button>
+      <button class="qopt" type="button">B · Yes, if the instruction is repeated in every message</button>
+      <button class="qopt" type="button">C · No, because phone numbers are not personal data in law</button>
+      <button class="qopt" type="button">D · No, because only a grant stops the column from being read</button>
+      <p class="qwhy">An instruction is a request to the model. A grant is enforced by the lake, whatever the model decides. Use both, but count only the grant as a door.</p>
+    </div>
+
+    <div class="quiz-q" data-answer="2">
+      <p class="qtext">3 · A leaderboard says the best agents get over 80% of questions right on a public test. What does that tell you about your agent?</p>
+      <button class="qopt" type="button">A · It will get about 80% right on your lake too</button>
+      <button class="qopt" type="button">B · It will get more, because your lake is smaller</button>
+      <button class="qopt" type="button">C · Little, until you test it on your own questions</button>
+      <button class="qopt" type="button">D · Nothing, because leaderboards are always false</button>
+      <p class="qwhy">The public tests use other tables, names and definitions, and teams report their own scores. They show the direction. Your own 30 questions with known answers show where you are.</p>
+    </div>
+
+    <p class="quiz-score"></p>
+  </section>
+
+  <section class="section" id="official">
+    <div class="section-kicker">
+      <span class="klabel">Sources covered</span>
+      <h2>What this session teaches, and where it came from</h2>
+    </div>
+    <div class="covered">
+      <div class="covered-row"><span class="status pill solid">✓</span><span class="name">The AWS MCP server is read-only by default</span><span class="note">AWS Labs, Data Processing MCP Server, version 0.1.28, read 18 December 2026. AWS sells the services behind it</span></div>
+      <div class="covered-row"><span class="status pill solid">✓</span><span class="name">BIRD: 40.08 for ChatGPT and 92.96 for people</span><span class="note">BIRD paper, 2023, and its leaderboard read 18 December 2026. Scores are reported by the teams</span></div>
+      <div class="covered-row"><span class="status pill solid">✓</span><span class="name">Spider 2.0: 21.3% in the paper</span><span class="note">Spider 2.0 paper, November 2024, and its leaderboard read 18 December 2026</span></div>
+      <div class="covered-row"><span class="status pill solid">✓</span><span class="name">A wrong query goes unnoticed without abstention</span><span class="note">TrustSQL paper, 2024</span></div>
+      <div class="covered-row"><span class="status pill solid">✓</span><span class="name">All results of Ironbark's agent</span><span class="note">Calculated by written rules in the exercise of sessions 2 to 5. A separate Python program gives the same results</span></div>
+      <div class="covered-row"><span class="status pill light">◐</span><span class="name">How MCP works, and the AWS services in depth</span><span class="note">In the MCP course and the earlier Ironbark courses</span></div>
+      <div class="covered-row"><span class="status pill light">◐</span><span class="name">Ironbark Freight and its stories</span><span class="note">Constructed for teaching</span></div>
+    </div>
+    <p class="mono" style="margin-top:14px">Every fact on this page, and its verification tier, is recorded in the course's source map.</p>
+  </section>
+
+  <section class="cheat" id="cheatsheet">
+    <h3>Session 1 cheat sheet <span>· pin this</span></h3>
+    <div class="grid-2">
+      <div class="cheat-item"><b>Seven hops</b><span>Person, agent, tool, catalog, SQL, grants, files.</span></div>
+      <div class="cheat-item"><b>Four doors</b><span>What it reads, how it reaches, what it sees, what it spends.</span></div>
+      <div class="cheat-item"><b>Bar first</b><span>Write five numbers before any test.</span></div>
+      <div class="cheat-item"><b>A correct no is right</b><span>For personal data, changes and unknowns.</span></div>
+      <div class="cheat-item"><b>Confident and wrong</b><span>The most common and the most dangerous answer.</span></div>
+      <div class="cheat-item"><b>Your own test</b><span>Leaderboards show the direction, not your lake.</span></div>
+    </div>
+  </section>
+
+  <div class="callout next">
+    <span class="nx-pill">Next session</span>
+    <p>You know the path and the doors. Session 2 opens the first one: the catalog, which is all the agent knows about your tables.</p>
+  </div>
+
+  <footer class="pagefoot">
+    <span>Session 1 of 6 · learn-agent-ready-platform-with-phoebe · by Phoebe Fu &nbsp;·&nbsp; 📚 <a href="https://phoebefu6.github.io/learn-with-phoebe/">Learn with Phoebe ↗</a></span>
+    <span><a href="../index.html">← Course home</a> &nbsp;·&nbsp; <a href="a2-the-catalog-is-the-menu.html">Next: The catalog is the agent's menu →</a></span>
+  </footer>
+
+</main>
+
+<script src="../assets/app.js?v=1"></script>
+</body>
+</html>

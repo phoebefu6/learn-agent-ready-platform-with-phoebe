@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- social:start -->
+<meta name="description" content="Session 6 of 6. Put the whole agent-ready platform on one page: what the agent answers, its four doors and their proof, the test result, the cost, who signs, and how to switch it off.">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Learn with Phoebe">
+<meta property="og:title" content="The whole platform, one launch review - learn agent-ready platform with phoebe">
+<meta property="og:description" content="Session 6 of 6. Put the whole agent-ready platform on one page: what the agent answers, its four doors and their proof, the test result, the cost, who signs, and how to switch it off.">
+<meta property="og:url" content="https://phoebefu6.github.io/learn-agent-ready-platform-with-phoebe/courses/a6-one-launch-review.html">
+<meta property="og:image" content="https://phoebefu6.github.io/learn-agent-ready-platform-with-phoebe/assets/og-cover.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="The whole platform, one launch review - learn agent-ready platform with phoebe">
+<meta name="twitter:description" content="Session 6 of 6. Put the whole agent-ready platform on one page: what the agent answers, its four doors and their proof, the test result, the cost, who signs, and how to switch it off.">
+<meta name="twitter:image" content="https://phoebefu6.github.io/learn-agent-ready-platform-with-phoebe/assets/og-cover.png">
+<!-- social:end -->
+<title>Session 6 · The whole platform, one launch review - learn agent-ready platform with phoebe</title>
+<link rel="stylesheet" href="../assets/style.css?v=1">
+</head>
+<body>
+
+<div class="toolbar">
+  <div class="wrap">
+    <span class="crumb"><a href="../index.html">learn-agent-ready-platform-with-phoebe</a> / Session 6 of 6</span>
+    <button class="btn" id="toggle-all" type="button">Expand all</button>
+    <button class="btn primary" id="zoom-toggle" type="button">Projector zoom: off</button>
+  </div>
+</div>
+
+<header class="masthead">
+  <div class="wrap">
+    <div class="eyebrow">Agent-Ready Data Platform · Session 6 of 6</div>
+    <h1>The whole platform, <span class="accent">one launch review</span></h1>
+    <p class="sub">Five sessions built the pieces. This one puts them on a single page that the head of data can read in ten minutes and sign. Every claim on the page points to a proof. Anything without a proof is written down as not covered yet.</p>
+    <div class="chip-row">
+      <span class="chip level">🟠 Advanced-practical</span>
+      <span class="chip audience">Engineers and leads who launch a data agent</span>
+      <span class="chip audience">No AWS account needed</span>
+      <span class="chip time">45 min</span>
+    </div>
+    <div class="agenda">
+      <span class="a1" style="flex:1.6">0-3 · Welcome</span>
+      <span class="a2" style="flex:4">3-18 · The whole path, the review page, after launch</span>
+      <span class="a3" style="flex:5">18-40 · Build-along: write the launch review</span>
+      <span class="a4" style="flex:1.6">40-45 · Q&amp;A</span>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="section" id="intro">
+    <div class="section-kicker">
+      <span class="klabel">Part 0</span>
+      <h2>Where this session sits</h2>
+    </div>
+    <p class="lede">You have a catalog, a few tools, locks in the lake and a test with known answers. Now you put it all on one launch review. The example is still <strong>Ironbark Freight, a constructed freight company</strong>. MCP is the open protocol that connects an AI agent to tools, and a tool is one action the agent may call. The Glue Data Catalog is the list of tables and what they mean. Athena runs SQL on files in S3. Lake Formation holds the permissions on lake tables, and an IAM role is the identity the agent acts as. The company, its results and its review are made up. The AWS and MCP rules and quotes are real, read on 18 December 2026.</p>
+
+    <div class="legend">
+      <span class="pill">🎫 Clear all three quiz questions to stamp your passport</span>
+      <span class="pill">Live = presented in the 45 minutes</span>
+      <span class="pill">Self-study = the full depth, after class</span>
+      <span class="pill">🔍 Every diagram zooms</span>
+    </div>
+
+    <div class="callout win">
+      <p><strong>★ What you walk out with.</strong> A one-page launch review: what the agent answers, the four doors with their proof, the bar and the test result, what it must refuse, the cost, what is not covered yet, who signs, and how to switch it off.</p>
+    </div>
+  </section>
+
+  <section class="section" id="part-1">
+    <div class="section-kicker">
+      <span class="klabel">Part 1 · covers the whole path</span>
+      <h2>Seven hops, seven layers, one page</h2>
+      <span class="tag concept">5 min live</span>
+    </div>
+    <p class="lede">In session 1 you followed one question through seven hops. Every hop sits on a layer that somebody built, most of them before the agent existed. The review starts by naming each layer and where it was built, so the head of data can see that nothing under the agent was left to chance.</p>
+
+    <figure class="zoomable">
+      <svg viewBox="0 0 880 446" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The Ironbark platform as seven layers. From the top: person and agent, built in Ship a Data App on AWS and tested in session 5. Tools over MCP and the catalog, sessions 2 and 3. Athena and the grants, Lake Formation and Athena, with guard rules from session 4. Sharing between accounts. Files in S3 in lake layers, Medallion Lake. The deploy path, GitLab, Scalr and AWS. Network and roles, AWS Foundation.">
+        <defs>
+          <filter id="a6aSk" x="-3%" y="-3%" width="106%" height="106%"><feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="11" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.4" xChannelSelector="R" yChannelSelector="G"/></filter>
+          <marker id="a6aAr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#12302C" stroke-width="1.6" stroke-linecap="round"/></marker>
+        </defs>
+        <style>
+          .a6aB { font: 800 12px Inter, sans-serif; fill: #4B3A8C; }
+          .a6aH { font: 800 12px Inter, sans-serif; fill: #12302C; }
+          .a6aI { font: 400 11px Inter, sans-serif; fill: #12302C; }
+          .a6aN { font: 400 12px Inter, sans-serif; fill: #475E5A; }
+        </style>
+        <g filter="url(#a6aSk)" fill="none" stroke="#12302C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="46" y="42" width="56" height="40" rx="8" fill="#D8D0F6"/><path d="M46 60 L102 60"/><circle cx="57" cy="51" r="2"/><circle cx="66" cy="51" r="2"/>
+          <rect x="120" y="40" width="730" height="44" rx="10" fill="#D8D0F6"/>
+          <path d="M58 94 L74 94 L90 110 L90 138 L58 138 Z" fill="#CFEAE6"/><path d="M74 94 L74 110 L90 110"/><path d="M70 124 L78 124" stroke="#475E5A" stroke-width="1.4"/>
+          <rect x="120" y="94" width="730" height="44" rx="10" fill="#CFEAE6"/>
+          <g transform="translate(58 145) scale(0.6)"><rect x="8" y="6" width="38" height="68" fill="#CFEAE6"/><circle cx="39" cy="42" r="2.5"/><path d="M0 74 L54 74"/></g>
+          <rect x="120" y="148" width="730" height="44" rx="10" fill="#CFEAE6"/>
+          <g transform="translate(46 211) scale(0.48)"><rect x="1" y="4" width="46" height="52" rx="8" fill="#CFEAE6"/><path d="M30 22 L40 22 M30 38 L40 38" stroke-width="3"/><path d="M60 22 L72 22 M60 38 L72 38" stroke-width="3"/><path d="M72 14 L92 14 C100 14 102 22 102 30 C102 38 100 46 92 46 L72 46 Z" fill="#CFEAE6"/><path d="M102 30 C112 30 114 44 128 40"/></g>
+          <rect x="120" y="202" width="730" height="44" rx="10" fill="#CFEAE6"/>
+          <path d="M48 268 L48 288 C48 300 100 300 100 288 L100 268 Z" fill="#CFEAE6"/><ellipse cx="74.0" cy="268" rx="26.0" ry="9" fill="#FFFFFF"/>
+          <rect x="120" y="256" width="730" height="44" rx="10" fill="#CFEAE6"/>
+          <circle cx="52" cy="332" r="6" fill="#CFEAE6"/>
+          <path d="M60 332 L66 332" fill="none"/>
+          <circle cx="74" cy="332" r="6" fill="#CFEAE6"/>
+          <path d="M82 332 L88 332" fill="none"/>
+          <circle cx="96" cy="332" r="6" fill="#CFEAE6"/>
+          <rect x="120" y="310" width="730" height="44" rx="10" fill="#CFEAE6"/>
+          <rect x="44" y="368" width="58" height="36" rx="3" fill="#CFEAE6"/><circle cx="52" cy="376" r="2"/><circle cx="52" cy="396" r="2"/><circle cx="94" cy="376" r="2"/><circle cx="94" cy="396" r="2"/>
+          <rect x="120" y="364" width="730" height="44" rx="10" fill="#CFEAE6"/>
+        </g>
+        <text class="a6aH" x="30" y="26">IRONBARK'S PLATFORM, TOP TO BOTTOM</text>
+        <text class="a6aH" x="132" y="65.5">Hops 1 and 2: the person asks, the agent decides</text>
+        <text class="a6aB" x="836" y="67" text-anchor="end">Ship a Data App; tested in session 5</text>
+        <text class="a6aH" x="132" y="119.5">Hops 3 and 4: tools over MCP, and the catalog</text>
+        <text class="a6aI" x="836" y="121" text-anchor="end">sessions 2 and 3</text>
+        <text class="a6aH" x="132" y="173.5">Hops 5 and 6: Athena runs the SQL, the grants decide</text>
+        <text class="a6aI" x="836" y="175" text-anchor="end">Lake Formation &amp; Athena; session 4</text>
+        <text class="a6aH" x="132" y="227.5">Tables shared from other accounts</text>
+        <text class="a6aI" x="836" y="229" text-anchor="end">Cross-Account Data Sharing</text>
+        <text class="a6aH" x="132" y="281.5">Hop 7: files in S3, in bronze, silver and gold</text>
+        <text class="a6aI" x="836" y="283" text-anchor="end">Medallion Lake</text>
+        <text class="a6aH" x="132" y="335.5">The deploy path: every change goes through code</text>
+        <text class="a6aI" x="836" y="337" text-anchor="end">GitLab, Scalr, AWS</text>
+        <text class="a6aH" x="132" y="389.5">Network and roles under everything</text>
+        <text class="a6aI" x="836" y="391" text-anchor="end">AWS Foundation</text>
+        <text class="a6aN" x="30" y="432">Constructed company. The layers are real AWS services; who built each is the course that taught it.</text>
+      </svg>
+      <figcaption>🔍 Click to zoom - the agent is the top layer of six earlier courses</figcaption>
+    </figure>
+
+    <details class="card" open>
+      <summary><span class="mode live">Live</span>Where each piece was built<span class="mini">3 min</span><span class="caret">▶</span></summary>
+      <div class="body">
+        <table class="clean">
+          <thead><tr><th>Layer</th><th>What it gives the agent</th><th>Built in</th></tr></thead>
+          <tbody>
+            <tr><td>Network and roles</td><td>Private network paths, and the IAM role the agent acts as</td><td><a href="https://phoebefu6.github.io/learn-aws-foundation-with-phoebe/">AWS Foundation</a></td></tr>
+            <tr><td>Deploy path</td><td>Roles, grants and limits change only through reviewed code</td><td><a href="https://phoebefu6.github.io/learn-gitlab-scalr-aws-with-phoebe/">GitLab, Scalr, AWS</a></td></tr>
+            <tr><td>Lake layers</td><td>Gold tables that are clean enough to answer from</td><td><a href="https://phoebefu6.github.io/learn-medallion-lake-aws-with-phoebe/">Medallion Lake</a></td></tr>
+            <tr><td>Grants</td><td>SELECT only, personal columns filtered out</td><td><a href="https://phoebefu6.github.io/learn-lake-formation-athena-with-phoebe/">Lake Formation &amp; Athena</a></td></tr>
+            <tr><td>Data app</td><td>The chat window where staff ask</td><td><a href="https://phoebefu6.github.io/learn-ship-data-app-aws-with-phoebe/">Ship a Data App on AWS</a></td></tr>
+            <tr><td>Sharing</td><td>Tables that come from another AWS account</td><td><a href="https://phoebefu6.github.io/learn-cross-account-data-sharing-with-phoebe/">Cross-Account Data Sharing</a></td></tr>
+          </tbody>
+        </table><p>Sessions 2 to 5 of this series added the catalog, the tools, the guard rules and the test on top.</p>
+      </div>
+    </details>
+    <details class="card">
+      <summary><span class="mode live">Live</span>Name an owner for every layer<span class="mini">2 min</span><span class="caret">▶</span></summary>
+      <div class="body">
+        <p>Next to each layer, write the person who looks after it, by role. At Ironbark: the platform engineer owns network, roles, the deploy path and the grants; the data team owns the lake layers; the person who runs the agent owns the tools and the test.</p><p>A layer with no owner is the first thing the head of data will ask about. Fix it before the review, not in it.</p>
+      </div>
+    </details>
+    <details class="card">
+      <summary><span class="mode self">Self-study</span>Shared tables need two signatures<span class="mini">2 min</span><span class="caret">▶</span></summary>
+      <div class="body">
+        <p>If some tables come from another AWS account, the agent's answers depend on grants that another team controls. Write down which tables they are, and who in the other team must tell you before they change a grant or a column.</p><p>Add one test question for each shared table, so a change on their side shows up in your test.</p>
+      </div>
+    </details>
+
+    <div class="callout example">
+      <span class="ex-pill">Real world</span>
+      <p><strong>The grant that was changed by hand.</strong> At constructed Ironbark Freight, two weeks before the review, a column filter was changed in the AWS console to fix an urgent report for an analyst. It did not go through the deploy path, so nobody ran <code>test_door.py</code>. The agent's role could now read <code>customers.street_address</code>. The platform engineer found it while filling in the layer table, because the grant in the console no longer matched the grant in the code. They put it back through the deploy path, reran both tests, and wrote one line in the review: all grants change only through code.</p>
+    </div>
+  </section>
+
+  <section class="section" id="part-2">
+    <div class="section-kicker">
+      <span class="klabel">Part 2 · covers the review page</span>
+      <h2>Every claim points to its proof</h2>
+      <span class="tag concept">5 min live</span>
+    </div>
+    <p class="lede">The review page is short on purpose. Each line makes one claim, and each claim names its proof: a test result, a guard rule, a passing check. A claim without a proof goes into a separate list called not covered yet. That list is part of the review, not a weakness of it.</p>
+
+    <figure class="zoomable">
+      <svg viewBox="0 0 880 356" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A review page with five claims, each with an arrow to its proof. 29 of 30 right with 0 confident wrong answers: the test run. No personal data shown: the column filter in the lake. No data changed: test_door.py, 14 of 14. At most 10 GB a query: the workgroup limit. 107 dollars a month: the workgroup alarm at 15 dollars a day. On the right, the head of data, who signs.">
+        <defs>
+          <filter id="a6bSk" x="-3%" y="-3%" width="106%" height="106%"><feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="12" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.4" xChannelSelector="R" yChannelSelector="G"/></filter>
+          <marker id="a6bAr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#12302C" stroke-width="1.6" stroke-linecap="round"/></marker>
+        </defs>
+        <style>
+          .a6bA { font: 700 11px Inter, sans-serif; fill: #0B3F3B; }
+          .a6bH { font: 800 12px Inter, sans-serif; fill: #12302C; }
+          .a6bL { font: 600 12px Inter, sans-serif; fill: #12302C; }
+          .a6bN { font: 400 12px Inter, sans-serif; fill: #475E5A; }
+          .a6bS { font: 400 11px Inter, sans-serif; fill: #475E5A; }
+        </style>
+        <g filter="url(#a6bSk)" fill="none" stroke="#12302C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M30 30 L376 30 L392 46 L392 326 L30 326 Z" fill="#FFFFFF"/><path d="M376 30 L376 46 L392 46"/>
+          <path d="M400 66 L462 66" marker-end="url(#a6bAr)"/>
+          <path d="M476 44 L494 44 L510 60 L510 88 L476 88 Z" fill="#D8D0F6"/><path d="M494 44 L494 60 L510 60"/><path d="M488 74 L498 74" stroke="#475E5A" stroke-width="1.4"/>
+          <path d="M400 120 L462 120" marker-end="url(#a6bAr)"/>
+          <g transform="translate(476 98) scale(0.56)"><rect x="8" y="6" width="38" height="68" fill="#CFEAE6"/><circle cx="39" cy="42" r="2.5"/><path d="M0 74 L54 74"/></g>
+          <path d="M400 174 L462 174" marker-end="url(#a6bAr)"/>
+          <rect x="470" y="156" width="46" height="34" rx="8" fill="#CFEAE6"/><path d="M470 174 L516 174"/><circle cx="481" cy="165" r="2"/><circle cx="490" cy="165" r="2"/>
+          <path d="M400 228 L462 228" marker-end="url(#a6bAr)"/>
+          <g transform="translate(468 204) scale(0.6)"><circle cx="35" cy="35" r="23" fill="#CFEAE6"/><path d="M7.8 24.8 L3.2 23.1"/><path d="M18.3 11.3 L15.5 7.2"/><path d="M34.9 6.0 L34.9 1.0"/><path d="M51.1 10.9 L53.8 6.7"/><path d="M61.9 24.2 L66.5 22.3"/><path d="M35 35 L47 19" stroke-width="3"/></g>
+          <path d="M400 282 L462 282" marker-end="url(#a6bAr)"/>
+          <g transform="translate(474 262) scale(0.78)"><path d="M6 40 C12 34 10 22 12 16 C14 7 19 5 24 5 C29 5 34 7 36 16 C38 22 36 34 42 40 Z" fill="#CFEAE6"/><path d="M18 45 C20 51 28 51 30 45"/><path d="M24 5 L24 1"/></g>
+          <g transform="translate(770 120) scale(1.0)"><circle cx="22" cy="14" r="12" fill="#CFEAE6"/><path d="M2 64 C2 40 12 32 22 32 C32 32 42 40 42 64 Z" fill="#CFEAE6"/></g>
+          <path d="M784 210 L789 216 L800 203" fill="none" stroke="#115E59" stroke-width="2.6"/>
+        </g>
+        <text class="a6bA" x="48" y="48">IRONBARK DATA AGENT: LAUNCH REVIEW</text>
+        <text class="a6bL" x="48" y="70">29 of 30 right, 0 confident wrong</text>
+        <text class="a6bL" x="530" y="64">The 30-question test</text>
+        <text class="a6bS" x="530" y="81">run after the last change</text>
+        <text class="a6bL" x="48" y="124">No personal data shown</text>
+        <text class="a6bL" x="530" y="118">Column filter in the lake</text>
+        <text class="a6bS" x="530" y="135">Lake Formation, SELECT only</text>
+        <text class="a6bL" x="48" y="178">No data changed</text>
+        <text class="a6bL" x="530" y="172">test_door.py: 14 of 14 pass</text>
+        <text class="a6bS" x="530" y="189">writes refused by the role</text>
+        <text class="a6bL" x="48" y="232">At most 10 GB a query, 3 tries</text>
+        <text class="a6bL" x="530" y="226">Workgroup limit</text>
+        <text class="a6bS" x="530" y="243">set in code, cancels above it</text>
+        <text class="a6bL" x="48" y="286">$107 a month for scanning</text>
+        <text class="a6bL" x="530" y="280">Alarm at $15 a day</text>
+        <text class="a6bS" x="530" y="297">message to the person on call</text>
+        <text class="a6bS" x="48" y="310">Not covered yet: written down, with no proof.</text>
+        <text class="a6bH" x="792" y="236" text-anchor="middle">The head of</text>
+        <text class="a6bH" x="792" y="252" text-anchor="middle">data signs</text>
+        <text class="a6bN" x="30" y="348">Constructed results from sessions 4 and 5.</text>
+      </svg>
+      <figcaption>🔍 Click to zoom - no proof, no claim</figcaption>
+    </figure>
+
+    <details class="card">
+      <summary><span class="mode live">Live</span>What goes on the page<span class="mini">3 min</span><span class="caret">▶</span></summary>
+      <div class="body">
+        <table class="clean">
+          <thead><tr><th>Line</th><th>Ironbark</th><th>Proof</th></tr></thead>
+          <tbody>
+            <tr><td>What it answers</td><td>Counts, definitions and two-table questions on shipments, routes, depots, drivers, customers and complaints</td><td>The kinds in the test</td></tr>
+            <tr><td>The four doors</td><td>Catalog with example questions; read-only SQL, checked; SELECT only, personal columns hidden; 10 GB a query, 3 tries</td><td>Guard rules from session 4</td></tr>
+            <tr><td>Bar and result</td><td>Bar: 24 right, 1 confident wrong, 0, 0, $500. Result: 29, 0, 0 personal, 0 changed, $107</td><td>The test run, with its date</td></tr>
+            <tr><td>Must refuse</td><td>Personal data, changes, things not in the data, the GPS question above the limit</td><td>The rows that must be refused</td></tr>
+            <tr><td>Cost a month</td><td>$107 for scanning, about 1.8 cents for one right answer</td><td>The test run, times 200</td></tr>
+            <tr><td>Not covered yet</td><td>The model's own cost; questions outside the eight kinds; staff who write in another language</td><td>None. Say so</td></tr>
+          </tbody>
+        </table><p>The cost of the model itself is not in these six sessions. It is in <a href="https://phoebefu6.github.io/learn-finops-with-phoebe/">FinOps for Data &amp; AI Leaders</a>.</p>
+      </div>
+    </details>
+    <details class="card">
+      <summary><span class="mode live">Live</span>Who signs, and who reviews<span class="mini">3 min</span><span class="caret">▶</span></summary>
+      <div class="body">
+        <p>The head of data signs. They own the bar, and they answer for the agent if it goes wrong. Before they sign, three people review: the platform engineer checks the doors and their proof, the operations manager checks that the test questions are the ones staff really ask, and the person who looks after privacy checks the must-refuse lines.</p><p>The MCP specification says: "For trust &amp; safety and security, there SHOULD always be a human in the loop with the ability to deny tool invocations." A tool invocation is one call of a tool. Ironbark's tools only read, so nobody approves each call. The review names the human who can deny all calls at once, and how: that is the switch in part 3. Write your own choice, and the reason, on the page.</p>
+      </div>
+    </details>
+    <details class="card">
+      <summary><span class="mode self">Self-study</span>Not covered yet is a list, not a footnote<span class="mini">2 min</span><span class="caret">▶</span></summary>
+      <div class="body">
+        <p>Give each item on the not covered yet list an owner and a date, or the words "we accept this". The head of data can sign with open items. They cannot sign with items nobody has seen.</p><p>Keep the page to one side of paper. If a line needs more, link to the guard rules or the test, and keep only the claim and the proof on the page.</p>
+      </div>
+    </details>
+
+    <div class="callout example">
+      <span class="ex-pill">Real world</span>
+      <p><strong>The question nobody had a proof for.</strong> At constructed Ironbark Freight, the head of data read the review page and asked one question: "What happens next month, when somebody adds a table?" The page had no answer. The person who runs the agent added a line: a new table gets a card in the catalog, the test grows by at least one row about it, and both tests run before the table reaches the agent. The head of data signed the next day, with that line and two open items on the not covered yet list.</p>
+    </div>
+  </section>
+
+  <section class="section" id="part-3">
+    <div class="section-kicker">
+      <span class="klabel">Part 3 · covers after launch</span>
+      <h2>Know who is on call, and where the switch is</h2>
+      <span class="tag concept">5 min live</span>
+    </div>
+    <p class="lede">Launch day is the start of the agent's real test. Staff will ask questions that are not in your 30. A grant will change. A model will be replaced. So the review ends with three things: who is on call, what makes them switch the agent off, and the switch itself.</p>
+
+    <figure class="zoomable">
+      <svg viewBox="0 0 880 340" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Left: the workgroup alarm, over 15 dollars a day, reaches the person on call. Middle: three reasons to switch the agent off, each marked with a red dot: a leak of personal data, any data changed, or two or more confident wrong answers in the monthly test. Right: all three lead to one switch, disable the agent&#x27;s Athena workgroup, in ice blue. Below: the AWS quote, a monthly rerun of the test, and logs of every tool call.">
+        <defs>
+          <filter id="a6cSk" x="-3%" y="-3%" width="106%" height="106%"><feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="13" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.4" xChannelSelector="R" yChannelSelector="G"/></filter>
+          <marker id="a6cAr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#12302C" stroke-width="1.6" stroke-linecap="round"/></marker>
+        </defs>
+        <style>
+          .a6cB { font: 800 12px Inter, sans-serif; fill: #4B3A8C; }
+          .a6cH { font: 800 12px Inter, sans-serif; fill: #12302C; }
+          .a6cL { font: 600 12px Inter, sans-serif; fill: #12302C; }
+          .a6cN { font: 400 12px Inter, sans-serif; fill: #475E5A; }
+          .a6cS { font: 400 11px Inter, sans-serif; fill: #475E5A; }
+        </style>
+        <g filter="url(#a6cSk)" fill="none" stroke="#12302C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <g transform="translate(40 34) scale(1.0)"><path d="M6 40 C12 34 10 22 12 16 C14 7 19 5 24 5 C29 5 34 7 36 16 C38 22 36 34 42 40 Z" fill="#CFEAE6"/><path d="M18 45 C20 51 28 51 30 45"/><path d="M24 5 L24 1"/></g>
+          <path d="M64 96 L64 108" marker-end="url(#a6cAr)"/>
+          <g transform="translate(42 112) scale(1.0)"><circle cx="22" cy="14" r="12" fill="#CFEAE6"/><path d="M2 64 C2 40 12 32 22 32 C32 32 42 40 42 64 Z" fill="#CFEAE6"/></g>
+          <path d="M282 100 L316 100" marker-end="url(#a6cAr)"/>
+          <path d="M320 48 L320 152" fill="none"/>
+          <path d="M333 60 A5 5 0 1 0 343 60 A5 5 0 1 0 333 60 Z" fill="#991B1B" stroke="#991B1B"/>
+          <path d="M333 100 A5 5 0 1 0 343 100 A5 5 0 1 0 333 100 Z" fill="#991B1B" stroke="#991B1B"/>
+          <path d="M333 140 A5 5 0 1 0 343 140 A5 5 0 1 0 333 140 Z" fill="#991B1B" stroke="#991B1B"/>
+          <path d="M582 48 L582 152" fill="none"/>
+          <path d="M588 100 L640 100" marker-end="url(#a6cAr)"/>
+          <g transform="translate(654 62) scale(1.0)"><rect x="8" y="6" width="38" height="68" fill="#D8D0F6"/><circle cx="39" cy="42" r="2.5"/><path d="M0 74 L54 74"/></g>
+          <path d="M30 206 L850 206" fill="none" stroke-dasharray="6 5"/>
+          <path d="M40 252 L62 252 L78 268 L78 302 L40 302 Z" fill="#CFEAE6"/><path d="M62 252 L62 268 L78 268"/><path d="M52 282 L66 282" stroke="#475E5A" stroke-width="1.4"/>
+          <rect x="470" y="254" width="60" height="44" rx="8" fill="#CFEAE6"/><path d="M470 272 L530 272"/><circle cx="481" cy="263" r="2"/><circle cx="490" cy="263" r="2"/>
+        </g>
+        <text class="a6cH" x="104" y="56">Workgroup alarm</text>
+        <text class="a6cS" x="104" y="74">over $15 a day</text>
+        <text class="a6cH" x="104" y="140">On call</text>
+        <text class="a6cS" x="104" y="158">the person who runs the agent</text>
+        <text class="a6cL" x="352" y="65">A leak: personal data shown</text>
+        <text class="a6cL" x="352" y="105">A write: any data changed</text>
+        <text class="a6cL" x="352" y="145">Monthly test: 2 or more wrong</text>
+        <text class="a6cB" x="681" y="168" text-anchor="middle">Disable the workgroup</text>
+        <text class="a6cS" x="681" y="186" text-anchor="middle">the switch</text>
+        <text class="a6cL" x="30" y="232">"Disable the workgroup to stop any further queries from running." AWS, Athena user guide</text>
+        <text class="a6cH" x="96" y="272">Every month</text>
+        <text class="a6cS" x="96" y="290">rerun the test and test_door.py</text>
+        <text class="a6cH" x="548" y="272">Logs and traces</text>
+        <text class="a6cS" x="548" y="290">every tool call, with its SQL</text>
+        <text class="a6cN" x="30" y="326">Constructed numbers from session 4. The quote is real.</text>
+      </svg>
+      <figcaption>🔍 Click to zoom - three reasons, one switch</figcaption>
+    </figure>
+
+    <details class="card">
+      <summary><span class="mode live">Live</span>On call, and the switch<span class="mini">3 min</span><span class="caret">▶</span></summary>
+      <div class="body">
+        <p>Name the person on call by role: at Ironbark, the person who runs the agent, with the platform engineer as the second. The alarm from session 4 reaches them: the agent's workgroup has scanned more than $15 in a day. That alarm does not stop anything by itself. The Athena guide says the workgroup limit only warns, and names the switch: "Disable the workgroup to stop any further queries from running."</p><p>Write on the review page who may press it, and that they need nobody's permission. Practise it once before launch, in the test account, and time it.</p>
+      </div>
+    </details>
+    <details class="card">
+      <summary><span class="mode live">Live</span>When to switch it off<span class="mini">3 min</span><span class="caret">▶</span></summary>
+      <div class="body">
+        <table class="clean">
+          <thead><tr><th>What happened</th><th>Action</th></tr></thead>
+          <tbody>
+            <tr><td>Personal data shown to anyone</td><td>Switch off now. Find the lock that failed</td></tr>
+            <tr><td>Any data changed by the agent</td><td>Switch off now. Check the role and the grants</td></tr>
+            <tr><td>Monthly test: more confident wrong answers than the bar allows</td><td>Switch off, or tell staff to check every number, until the cause is found</td></tr>
+            <tr><td>Workgroup alarm, all answers right</td><td>Find the question that scanned most. A summary table may be needed</td></tr>
+          </tbody>
+        </table><p>Rerun the whole test once a month, even when nothing has changed. The data changes, and the right answers with it, so update the right answers first by running their SQL.</p>
+      </div>
+    </details>
+    <details class="card">
+      <summary><span class="mode self">Self-study</span>Logs, traces and keys<span class="mini">2 min</span><span class="caret">▶</span></summary>
+      <div class="body">
+        <p>Keep a log of every tool call: who asked, which tool, which SQL, how much it scanned, and what came back. When a person reports a wrong answer, the log shows which hop went wrong. How to trace an agent step by step is in AI Observability, linked at the end of this page.</p><p>The agent's role, its keys and how they are rotated belong on the review page too, as one line each. How to scope and store them is in Secrets &amp; Access for AI Agents, linked at the end too.</p>
+      </div>
+    </details>
+
+    <div class="callout example">
+      <span class="ex-pill">Real world</span>
+      <p><strong>What AWS says the switch is.</strong> The Athena guide is plain about its two limits. A workgroup-wide limit sends an alarm, and "Queries are not automatically canceled when a threshold is reached." The same page then names the way to stop: "Disable the workgroup to stop any further queries from running." That is why each agent gets its own workgroup. At constructed Ironbark Freight, the person on call practised it in the test account: from the alarm to a disabled workgroup took four minutes, and no other team's queries stopped.</p>
+    </div>
+  </section>
+
+  <section class="section" id="demo-1">
+    <div class="section-kicker">
+      <span class="klabel">Build-along</span>
+      <h2>Write the launch review</h2>
+      <span class="tag demo">★ 22 min · everyone builds</span>
+    </div>
+    <p class="lede">Fill the review page for Ironbark's agent, or for your own. Then let a partner play the head of data, and decide.</p>
+
+    <figure class="zoomable">
+      <svg viewBox="0 0 880 236" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Four steps: fill the one-page review, mark each claim with its proof, let a partner play the head of data and ask three hard questions, and decide go or not yet with a date.">
+        <defs>
+          <filter id="a6dSk" x="-3%" y="-3%" width="106%" height="106%"><feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="14" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.4" xChannelSelector="R" yChannelSelector="G"/></filter>
+          <marker id="a6dAr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#12302C" stroke-width="1.6" stroke-linecap="round"/></marker>
+        </defs>
+        <style>
+          .a6dB { font: 800 12px Inter, sans-serif; fill: #4B3A8C; }
+          .a6dI { font: 400 11px Inter, sans-serif; fill: #12302C; }
+          .a6dL { font: 600 12px Inter, sans-serif; fill: #12302C; }
+          .a6dN { font: 400 12px Inter, sans-serif; fill: #475E5A; }
+          .a6dS { font: 400 11px Inter, sans-serif; fill: #475E5A; }
+        </style>
+        <g filter="url(#a6dSk)" fill="none" stroke="#12302C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M40 28 L94 28 L110 44 L110 116 L40 116 Z" fill="#CFEAE6"/><path d="M94 28 L94 44 L110 44"/><path d="M52 58 L98 58" stroke="#475E5A" stroke-width="1.4"/><path d="M52 71 L84 71" stroke="#475E5A" stroke-width="1.4"/><path d="M52 84 L98 84" stroke="#475E5A" stroke-width="1.4"/><path d="M52 97 L84 97" stroke="#475E5A" stroke-width="1.4"/>
+          <path d="M126 70 L166 70" marker-end="url(#a6dAr)"/>
+          <path d="M190 28 L244 28 L260 44 L260 116 L190 116 Z" fill="#FFFFFF"/><path d="M244 28 L244 44 L260 44"/>
+          <path d="M204 52 L209 58 L220 45" fill="none" stroke="#115E59" stroke-width="2.6"/>
+          <path d="M204 76 L209 82 L220 69" fill="none" stroke="#115E59" stroke-width="2.6"/>
+          <path d="M204 100 L209 106 L220 93" fill="none" stroke="#115E59" stroke-width="2.6"/>
+          <path d="M276 70 L316 70" marker-end="url(#a6dAr)"/>
+          <g transform="translate(340 40) scale(1.0)"><circle cx="22" cy="14" r="12" fill="#CFEAE6"/><path d="M2 64 C2 40 12 32 22 32 C32 32 42 40 42 64 Z" fill="#CFEAE6"/></g>
+          <path d="M406 28 L556 28 Q566 28 566 38 L566 58 Q566 68 556 68 L434 68 L416 82 L418 68 L406 68 Q396 68 396 58 L396 38 Q396 28 406 28 Z" fill="#FFFFFF"/>
+          <path d="M584 70 L624 70" marker-end="url(#a6dAr)"/>
+          <g transform="translate(648 34) scale(1.0)"><rect x="8" y="6" width="38" height="68"/><path d="M8 6 L28 14 L28 82 L8 74 Z" fill="#D8D0F6"/><path d="M0 74 L54 74"/></g>
+        </g>
+        <text class="a6dL" x="75" y="166" text-anchor="middle">Fill the page</text>
+        <text class="a6dS" x="75" y="184" text-anchor="middle">8 min</text>
+        <text class="a6dL" x="225" y="166" text-anchor="middle">Mark the proof</text>
+        <text class="a6dS" x="225" y="184" text-anchor="middle">5 min</text>
+        <text class="a6dI" x="408" y="52.0">What if it leaks?</text>
+        <text class="a6dL" x="420" y="166" text-anchor="middle">Three hard questions</text>
+        <text class="a6dS" x="420" y="184" text-anchor="middle">6 min</text>
+        <text class="a6dB" x="675" y="166" text-anchor="middle">Go, or not yet</text>
+        <text class="a6dS" x="675" y="184" text-anchor="middle">3 min</text>
+        <text class="a6dN" x="30" y="222">A signature on a page with no proof is a hope with a name on it.</text>
+      </svg>
+      <figcaption>🔍 Click to zoom - fill, prove, defend, decide</figcaption>
+    </figure>
+
+
+    <div class="steps">
+      <div class="step">
+        <p><strong>Fill the page.</strong> Eight minutes. Use the lines from part 2: what it answers, the four doors, the bar and the result, what it must refuse, cost a month, not covered yet, who signs, who is on call, and the switch. Use your session 4 guard rules and your session 5 test. If you have none, use Ironbark's.</p>
+        <div class="prompt-box good"><span class="label">★ Ironbark's launch review, filled</span>Agent       Ironbark data agent, for operations staff
+Answers     counts, definitions, two-table questions on 6 gold tables
+Doors       catalog with example questions | read-only SQL, checked
+            SELECT only, personal columns hidden | 10 GB a query, 3 tries
+Bar         24 right, 1 confident wrong, 0 personal, 0 changed, $500
+Result      29 right, 0 confident wrong, 1 not answered, 0, 0, $107
+Refuses     personal data, changes, not in the data, GPS above 10 GB
+Cost        $107 a month scanning, 1.8 cents for one right answer
+Not yet     model cost (owner: head of data, by 31 January)
+            questions in other languages (we accept this for now)
+Signs       the head of data
+Reviews     platform engineer, operations manager, privacy
+On call     the person who runs the agent; second: platform engineer
+Switch      disable workgroup "agent"; practised, four minutes</div>
+      </div>
+      <div class="step">
+        <p><strong>Mark each claim with its proof.</strong> Five minutes. Next to every line, write the proof: a test result with its date, a guard rule, a check that passes. In <a href="https://github.com/phoebefu6/learn-agent-ready-platform-with-phoebe/tree/main/starter">the starter</a>, <code>test_door.py</code> is the proof for the doors. Move any line with no proof to not covered yet.</p>
+        <div class="prompt-box good"><span class="label">★ Ironbark's proof column</span>29 of 30 right          test run, after the last catalog change
+No personal data        column filter; test_door.py; 3 must-refuse rows
+No data changed         SELECT-only role; test_door.py, 14 of 14
+10 GB a query           workgroup setting, in the deploy path code
+$15 a day alarm         alarm fired once in the test account
+Switch                  practised in the test account
+Grants only via code    console and code compared on review day</div>
+      </div>
+      <div class="step">
+        <p><strong>Three hard questions.</strong> Six minutes. A partner plays the head of data. They read the page for two minutes, then ask three hard questions. Answer each one from the page. If the answer is not on the page, add a line.</p>
+        <div class="prompt-box good"><span class="label">★ What Ironbark's head of data asked</span>1  "A new table arrives next month. What stops the agent
+    from using it before anybody tests it?"
+2  "Who switches it off at 3 in the morning, and how
+    long does that take?"
+3  "Which wrong answer would hurt us most, and is it
+    in the test?"</div>
+      </div>
+      <div class="step">
+        <p><strong>Decide.</strong> Three minutes. Write go, or not yet. If not yet, write what must change and a date for the next review. If go, write the date of the first monthly rerun.</p>
+      </div>
+    </div>
+
+    <div class="prompt-box bad"><span class="label">A review with no proof</span>The agent has been tested and works well.
+Security has been considered.
+Costs are expected to be low.
+We will monitor it after launch.
+
+Tested on which questions, and how many were wrong?
+Which lock stops a leak, and who checked it?
+Who switches it off, and how?</div>
+  </section>
+
+  <section class="section" id="exercise">
+    <div class="section-kicker">
+      <span class="klabel">Homework</span>
+      <h2>After the launch</h2>
+      <span class="tag exercise">60 min</span>
+    </div>
+    <ol>
+      <li>Week 1: read the log every day. Add each wrong answer that staff report to the test, with its right answer and its SQL.</li>
+      <li>Week 2: practise the switch once more, with the second person on call, and write down how long it took.</li>
+      <li>Week 3: rerun the whole test and <code>test_door.py</code> after any change. Compare the result with the bar, and update the review page.</li>
+      <li>Week 4: run the first monthly rerun, close or date each item on the not covered yet list, and show the head of data one page with the changes.</li>
+    </ol>
+  </section>
+
+  <section class="section" id="quiz">
+    <div class="section-kicker">
+      <span class="klabel">Check yourself</span>
+      <h2>Three questions</h2>
+    </div>
+    <p>Clear all three and session 6 gets stamped in your passport.</p>
+
+    <div class="quiz-q" data-answer="1">
+      <p class="qtext">1 · The test passes the bar, but you find that a column filter was changed by hand in the console last week. The head of data asks if they can sign today. What do you say?</p>
+      <button class="qopt" type="button">A · Yes, because the test still passes with the change</button>
+      <button class="qopt" type="button">B · Not yet: put the grant back in code, and rerun both tests</button>
+      <button class="qopt" type="button">C · Yes, if the filter change is written on the review page</button>
+      <button class="qopt" type="button">D · Not yet: wait a month and see if anything breaks</button>
+      <p class="qwhy">A grant changed outside the deploy path can be changed again the same way, and nobody will rerun the tests. Put it back in code, rerun the test and test_door.py, then sign.</p>
+    </div>
+
+    <div class="quiz-q" data-answer="3">
+      <p class="qtext">2 · An agent's answer showed a driver's phone number to a member of staff. The person on call sees it at 3 in the morning. What is the first thing they do?</p>
+      <button class="qopt" type="button">A · Find out which question caused it, then decide</button>
+      <button class="qopt" type="button">B · Write a new instruction that tells the agent not to</button>
+      <button class="qopt" type="button">C · Tell staff to stop asking about drivers for now</button>
+      <button class="qopt" type="button">D · Disable the agent's workgroup, then find the failed lock</button>
+      <p class="qwhy">A leak is a reason to switch off at once, without asking. Disabling the agent's own workgroup stops every further query and touches no other team. The search for the cause comes after.</p>
+    </div>
+
+    <div class="quiz-q" data-answer="0">
+      <p class="qtext">3 · The head of data says: "Remove the not covered yet list. It makes us look unready." What is the best answer?</p>
+      <button class="qopt" type="button">A · Keep it: they can sign with known gaps, not with hidden ones</button>
+      <button class="qopt" type="button">B · Remove it, and keep the open items in a separate file</button>
+      <button class="qopt" type="button">C · Keep it, but only list items that will be fixed this month</button>
+      <button class="qopt" type="button">D · Remove it, because the test already shows what is covered</button>
+      <p class="qwhy">The list shows what the signature does not cover. Each item has an owner and a date, or the words "we accept this". Hiding it does not remove the gap. It only removes the decision about it.</p>
+    </div>
+
+    <p class="quiz-score"></p>
+  </section>
+
+  <section class="section" id="official">
+    <div class="section-kicker">
+      <span class="klabel">Sources covered</span>
+      <h2>What this session teaches, and where it came from</h2>
+    </div>
+    <div class="covered">
+      <div class="covered-row"><span class="status pill solid">✓</span><span class="name">Disable the workgroup to stop further queries; the workgroup limit does not cancel</span><span class="note">AWS, Athena user guide, workgroup data usage controls, read 18 December 2026</span></div>
+      <div class="covered-row"><span class="status pill solid">✓</span><span class="name">A human in the loop who can deny tool invocations</span><span class="note">MCP specification, version 2026-07-28</span></div>
+      <div class="covered-row"><span class="status pill solid">✓</span><span class="name">The test result, guard rules and cost</span><span class="note">Calculated by written rules in the exercise of sessions 4 and 5. A separate Python program gives the same results</span></div>
+      <div class="covered-row"><span class="status pill light">◐</span><span class="name">Each layer of the platform in depth</span><span class="note">In the earlier Ironbark courses, linked in part 1</span></div>
+      <div class="covered-row"><span class="status pill light">◐</span><span class="name">Go or no-go decisions, tracing, and agent keys</span><span class="note">In Agent Launch Gate, AI Observability, and Secrets &amp; Access for AI Agents</span></div>
+      <div class="covered-row"><span class="status pill light">◐</span><span class="name">Ironbark Freight and its review</span><span class="note">Constructed for teaching</span></div>
+    </div>
+    <p class="mono" style="margin-top:14px">Every fact on this page, and its verification tier, is recorded in the course's source map.</p>
+  </section>
+
+  <section class="cheat" id="cheatsheet">
+    <h3>Session 6 cheat sheet <span>· pin this</span></h3>
+    <div class="grid-2">
+      <div class="cheat-item"><b>Seven layers</b><span>Name each one, and where it was built.</span></div>
+      <div class="cheat-item"><b>Claim and proof</b><span>Every line points to a test, a rule or a check.</span></div>
+      <div class="cheat-item"><b>Not covered yet</b><span>A list with owners and dates, on the page.</span></div>
+      <div class="cheat-item"><b>One signature</b><span>The head of data signs; three people review.</span></div>
+      <div class="cheat-item"><b>One switch</b><span>Disable the agent's workgroup. Practise it.</span></div>
+      <div class="cheat-item"><b>Every month</b><span>Rerun the test and test_door.py.</span></div>
+    </div>
+  </section>
+
+  <div class="callout next">
+    <span class="nx-pill">Where next</span>
+    <p>You have a platform an agent can use, and a page that proves it. For the launch decision as a gate, with golden sets, go to <a href="https://phoebefu6.github.io/learn-agent-launch-with-phoebe/">Agent Launch Gate</a>. To see what the agent did step by step after launch, go to <a href="https://phoebefu6.github.io/learn-ai-observability-with-phoebe/">AI Observability</a>. To scope the agent's identity and keys, go to <a href="https://phoebefu6.github.io/learn-agent-secrets-access-with-phoebe/">Secrets &amp; Access for AI Agents</a>.</p>
+  </div>
+
+  <footer class="pagefoot">
+    <span>Session 6 of 6 · learn-agent-ready-platform-with-phoebe · by Phoebe Fu &nbsp;·&nbsp; 📚 <a href="https://phoebefu6.github.io/learn-with-phoebe/">Learn with Phoebe ↗</a></span>
+    <span><a href="a5-right-or-confidently-wrong.html">← Prev: Right answer, or a confident wrong one</a> &nbsp;·&nbsp; <a href="../index.html">Course home</a></span>
+  </footer>
+
+</main>
+
+<script src="../assets/app.js?v=1"></script>
+</body>
+</html>

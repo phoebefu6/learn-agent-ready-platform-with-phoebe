@@ -1,0 +1,20 @@
+{
+ "_about": "What the agent reads before it writes SQL. In AWS this lives in the Glue Data Catalog: table Description, column Comment and table Parameters. Constructed for teaching.",
+ "tables": {
+  "shipments": {"description": "One row for each shipment since 1 November 2026. The table to use for counts, revenue and lateness.",
+   "columns": {"ship_date": "Day the shipment left the depot, YYYY-MM-DD", "promised_date": "Day we promised delivery", "delivered_date": "Empty while in transit", "status": "in_transit or delivered", "revenue_aud": "Freight revenue in Australian dollars, without tax"},
+   "examples": ["How many shipments left Perth depot yesterday? -> join routes on route_id, filter from_depot = 'PER'"]},
+  "shipments_old": {"description": "DO NOT USE. Frozen copy from the old system, not updated since 2025. Use shipments.", "do_not_use": true, "columns": {}},
+  "routes": {"description": "One row for each route. from_depot is a depot_id.", "columns": {"runs_sunday": "1 if the route runs on Sundays"}},
+  "depots": {"description": "The four depots. depot_id is a three-letter code.", "columns": {}},
+  "drivers": {"description": "One row for each driver.", "columns": {"full_name": "Personal", "phone": "Personal"}, "personal": ["full_name", "phone"]},
+  "customers": {"description": "One row for each customer. segment is business or household.", "columns": {"street_address": "Personal"}, "personal": ["street_address"]},
+  "complaints": {"description": "One row for each complaint. Open while closed is empty.", "columns": {}}
+ },
+ "metrics": {
+  "on_time_rate": {"definition": "Delivered shipments with delivered_date on or before promised_date, divided by all delivered shipments.",
+   "sql": "SELECT ROUND(100.0 * SUM(delivered_date <= promised_date) / COUNT(*), 1) AS on_time_pct FROM shipments WHERE status = 'delivered'"},
+  "revenue_per_km": {"definition": "Freight revenue divided by the route kilometres of the same shipments.",
+   "sql": "SELECT ROUND(SUM(s.revenue_aud) / SUM(r.km), 2) AS aud_per_km FROM shipments s JOIN routes r USING (route_id)"}
+ }
+}

@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- social:start -->
+<meta name="description" content="Session 3 of 6. Decide how an AI agent reaches the data: a few named tools with typed inputs, row limits and clear refusals, or one tool that runs any SQL. Write the tool list for your own agent.">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Learn with Phoebe">
+<meta property="og:title" content="Tools, not a database - learn agent-ready platform with phoebe">
+<meta property="og:description" content="Session 3 of 6. Decide how an AI agent reaches the data: a few named tools with typed inputs, row limits and clear refusals, or one tool that runs any SQL. Write the tool list for your own agent.">
+<meta property="og:url" content="https://phoebefu6.github.io/learn-agent-ready-platform-with-phoebe/courses/a3-tools-not-a-database.html">
+<meta property="og:image" content="https://phoebefu6.github.io/learn-agent-ready-platform-with-phoebe/assets/og-cover.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Tools, not a database - learn agent-ready platform with phoebe">
+<meta name="twitter:description" content="Session 3 of 6. Decide how an AI agent reaches the data: a few named tools with typed inputs, row limits and clear refusals, or one tool that runs any SQL. Write the tool list for your own agent.">
+<meta name="twitter:image" content="https://phoebefu6.github.io/learn-agent-ready-platform-with-phoebe/assets/og-cover.png">
+<!-- social:end -->
+<title>Session 3 · Tools, not a database - learn agent-ready platform with phoebe</title>
+<link rel="stylesheet" href="../assets/style.css?v=1">
+</head>
+<body>
+
+<div class="toolbar">
+  <div class="wrap">
+    <span class="crumb"><a href="../index.html">learn-agent-ready-platform-with-phoebe</a> / Session 3 of 6</span>
+    <button class="btn" id="toggle-all" type="button">Expand all</button>
+    <button class="btn primary" id="zoom-toggle" type="button">Projector zoom: off</button>
+  </div>
+</div>
+
+<header class="masthead">
+  <div class="wrap">
+    <div class="eyebrow">Agent-Ready Data Platform · Session 3 of 6</div>
+    <h1>Tools, <span class="accent">not a database</span></h1>
+    <p class="sub">An agent that can run any SQL can answer many questions, and it can get many of them wrong in a calm voice. An agent with a few named tools answers fewer questions, and it says so when it cannot. Today you design the tools your agent gets, including what each one refuses.</p>
+    <div class="chip-row">
+      <span class="chip level">🟡 Intermediate</span>
+      <span class="chip audience">Engineers who connect an agent to data</span>
+      <span class="chip audience">No AWS account needed</span>
+      <span class="chip time">45 min</span>
+    </div>
+    <div class="agenda">
+      <span class="a1" style="flex:1.6">0-3 · Welcome</span>
+      <span class="a2" style="flex:4">3-18 · Few tools or free SQL, one tool in detail, refusals</span>
+      <span class="a3" style="flex:5">18-40 · Build-along: a tool list</span>
+      <span class="a4" style="flex:1.6">40-45 · Q&amp;A</span>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="section" id="intro">
+    <div class="section-kicker">
+      <span class="klabel">Part 0</span>
+      <h2>Where this session sits</h2>
+    </div>
+    <p class="lede">In <a href="a2-the-catalog-is-the-menu.html">session 2</a> you wrote five table cards. Now you decide how the agent reaches the tables behind them. MCP is the open protocol that connects an AI agent to tools, and a tool is one action the agent may call, with a name, a description and inputs. On AWS, the tools call Athena, the service that runs SQL on files in S3, and read the Glue Data Catalog, the list of tables and what they mean. The example is still <strong>Ironbark Freight, a constructed freight company</strong>: the company, its lake, its 30 test questions and all results are made up. The AWS and MCP rules and the quotes are real, read on 18 December 2026.</p>
+
+    <div class="legend">
+      <span class="pill">🎫 Clear all three quiz questions to stamp your passport</span>
+      <span class="pill">Live = presented in the 45 minutes</span>
+      <span class="pill">Self-study = the full depth, after class</span>
+      <span class="pill">🔍 Every diagram zooms</span>
+    </div>
+
+    <div class="callout win">
+      <p><strong>★ What you walk out with.</strong> A tool list for your agent: four to six tools, each with what it answers, its inputs, what it returns, its limit, and when it refuses, in words the agent can pass on.</p>
+    </div>
+  </section>
+
+  <section class="section" id="part-1">
+    <div class="section-kicker">
+      <span class="klabel">Part 1 · covers few tools or any SQL</span>
+      <h2>A few tools for tasks, or one tool for any SQL</h2>
+      <span class="tag concept">5 min live</span>
+    </div>
+    <p class="lede">There are two ways to connect an agent to a lake. You can give it one tool that runs any SQL it writes. Or you can give it a few tools, each shaped for one kind of task. Two respected sources lean different ways, and both sell parts of the answer.</p>
+
+    <figure class="zoomable">
+      <svg viewBox="0 0 880 330" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Left: a toolbox with four named tools: list_tables, describe_table, run_query for one SELECT with at most 200 rows, and explain_metric for agreed metrics. Right: a bare plug straight into a database, one tool that runs any SQL. Under each, who recommends that shape.">
+        <defs>
+          <filter id="a3aSk" x="-3%" y="-3%" width="106%" height="106%"><feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="8" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.4" xChannelSelector="R" yChannelSelector="G"/></filter>
+          <marker id="a3aAr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#12302C" stroke-width="1.6" stroke-linecap="round"/></marker>
+        </defs>
+        <style>
+          .a3aB { font: 800 12px Inter, sans-serif; fill: #4B3A8C; }
+          .a3aH { font: 800 12px Inter, sans-serif; fill: #12302C; }
+          .a3aN { font: 400 12px Inter, sans-serif; fill: #475E5A; }
+          .a3aS { font: 400 11px Inter, sans-serif; fill: #475E5A; }
+        </style>
+        <g filter="url(#a3aSk)" fill="none" stroke="#12302C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M118 112 L118 92 C118 80 190 80 190 92 L190 112" fill="none"/>
+          <path d="M48 112 L262 112 L252 270 L58 270 Z" fill="#D8D0F6"/>
+          <rect x="76" y="132" width="74" height="50" rx="3" fill="#FFFFFF"/><circle cx="84" cy="140" r="2"/><circle cx="84" cy="174" r="2"/><circle cx="142" cy="140" r="2"/><circle cx="142" cy="174" r="2"/>
+          <rect x="160" y="132" width="74" height="50" rx="3" fill="#FFFFFF"/><circle cx="168" cy="140" r="2"/><circle cx="168" cy="174" r="2"/><circle cx="226" cy="140" r="2"/><circle cx="226" cy="174" r="2"/>
+          <rect x="80" y="198" width="70" height="50" rx="3" fill="#FFFFFF"/><circle cx="88" cy="206" r="2"/><circle cx="88" cy="240" r="2"/><circle cx="142" cy="206" r="2"/><circle cx="142" cy="240" r="2"/>
+          <rect x="160" y="198" width="70" height="50" rx="3" fill="#FFFFFF"/><circle cx="168" cy="206" r="2"/><circle cx="168" cy="240" r="2"/><circle cx="222" cy="206" r="2"/><circle cx="222" cy="240" r="2"/>
+          <path d="M500 40 L500 280" fill="none" stroke-dasharray="6 5"/>
+          <g transform="translate(536 136) scale(1.0)"><rect x="1" y="4" width="46" height="52" rx="8" fill="#CFEAE6"/><path d="M30 22 L40 22 M30 38 L40 38" stroke-width="3"/><path d="M60 22 L72 22 M60 38 L72 38" stroke-width="3"/><path d="M72 14 L92 14 C100 14 102 22 102 30 C102 38 100 46 92 46 L72 46 Z" fill="#CFEAE6"/><path d="M102 30 C112 30 114 44 128 40"/></g>
+          <path d="M680 125 L680 217 C680 229 810 229 810 217 L810 125 Z" fill="#CFEAE6"/><ellipse cx="745.0" cy="125" rx="65.0" ry="9" fill="#FFFFFF"/>
+        </g>
+        <text class="a3aB" x="30" y="32">A FEW NAMED TOOLS</text>
+        <text class="a3aH" x="290" y="104">list_tables</text>
+        <text class="a3aS" x="290" y="122">which tables, one line each</text>
+        <text class="a3aH" x="290" y="150">describe_table</text>
+        <text class="a3aS" x="290" y="168">columns and what they mean</text>
+        <text class="a3aH" x="290" y="196">run_query</text>
+        <text class="a3aS" x="290" y="214">one SELECT, at most 200 rows</text>
+        <text class="a3aH" x="290" y="242">explain_metric</text>
+        <text class="a3aS" x="290" y="260">the agreed definition</text>
+        <text class="a3aH" x="530" y="32">ONE TOOL FOR ANY SQL</text>
+        <text class="a3aS" x="600" y="228" text-anchor="middle">any statement the agent writes</text>
+        <text class="a3aS" x="745" y="252" text-anchor="middle">the whole lake behind it</text>
+        <text class="a3aN" x="30" y="300">Anthropic advises a few tools for tasks. AWS's own server offers broad tools, read-only by default.</text>
+        <text class="a3aN" x="30" y="318">Both sell parts of an agent. Tool names from the starter, constructed.</text>
+      </svg>
+      <figcaption>🔍 Click to zoom - the shape of the tools decides what the agent can get wrong</figcaption>
+    </figure>
+
+    <details class="card" open>
+      <summary><span class="mode live">Live</span>Two views, both from vendors<span class="mini">3 min</span><span class="caret">▶</span></summary>
+      <div class="body">
+        <p><strong>People disagree here.</strong> Anthropic, which sells AI models, wrote in September 2025: "More tools don't always lead to better outcomes." And: "We recommend building a few thoughtful tools targeting specific high-impact workflows".</p><p>AWS, which sells the data services, publishes the Data Processing MCP Server. It offers broad tools that manage many AWS resources, with names that start with <code>manage_</code>. It is careful in another way: "Default: false (The server runs in read-only mode by default)". Both views are reasonable. Broad tools fit an engineer who knows the platform. A few task tools fit staff who ask in plain words.</p>
+      </div>
+    </details>
+    <details class="card">
+      <summary><span class="mode live">Live</span>What each shape is good at<span class="mini">3 min</span><span class="caret">▶</span></summary>
+      <div class="body">
+        <table class="clean">
+          <thead><tr><th></th><th>One tool for any SQL</th><th>A few named tools</th></tr></thead>
+          <tbody>
+            <tr><td>Kinds of question</td><td>Many: anything SQL can say</td><td>Only those the tools were built for</td></tr>
+            <tr><td>When it cannot know</td><td>Often writes a query anyway</td><td>Has no tool, so it says so</td></tr>
+            <tr><td>Metric questions</td><td>Needs the definition in the catalog</td><td>Needs a tool with the definition behind it</td></tr>
+            <tr><td>What it may touch</td><td>Whatever the role allows</td><td>Only what the tool code reads</td></tr>
+          </tbody>
+        </table><p>Named tools refuse more and guess less. SQL answers more, and it guesses more when the catalog is thin. The exercise below shows how much, for Ironbark's 30 questions. You can also mix: a few named tools, plus one checked SQL tool for the rest.</p>
+      </div>
+    </details>
+    <details class="card">
+      <summary><span class="mode self">Self-study</span>Return only what helps<span class="mini">2 min</span><span class="caret">▶</span></summary>
+      <div class="body">
+        <p>Every row a tool returns goes into the model's working memory, and it costs time and money. Anthropic's advice: "tool implementations should take care to return only high signal information back to agents." For its own coding agent, it says: "For Claude Code, we restrict tool responses to 25,000 tokens by default."</p><p>A data tool should return few columns, with plain names, and a small number of rows. The agent needs the answer, not the table.</p>
+      </div>
+    </details>
+
+    <div class="callout example">
+      <span class="ex-pill">Real world</span>
+      <p><strong>Two answers about returns.</strong> At constructed Ironbark Freight, the platform engineer asked two versions of the agent the same question: how many parcels were returned last week? The version with free SQL wrote a query on the shipments table, counted every parcel of the week, and said so in a calm sentence. The number was wrong, because returns are not in that table at all. The version with named tools had no tool for returns. It answered: "I cannot answer that with the tools I have. The returns team keeps those numbers." The operations manager preferred the second answer. It was less helpful, and it was true.</p>
+    </div>
+  </section>
+
+  <section class="section" id="part-2">
+    <div class="section-kicker">
+      <span class="klabel">Part 2 · covers designing one tool</span>
+      <h2>Designing one tool</h2>
+      <span class="tag concept">5 min live</span>
+    </div>
+    <p class="lede">A tool is a small contract. It has a name, a description that the model reads, inputs with types, an answer of a fixed shape, and limits. Each of these is a place where you decide what the agent can get wrong.</p>
+
+    <figure class="zoomable">
+      <svg viewBox="0 0 880 330" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="One tool, run_query, in the middle. Inputs come in from the left: one SELECT, only tables that list_tables shows. Rows come out on the right: at most 200, and the result says when it was cut. Below: the description the model reads, and the limits.">
+        <defs>
+          <filter id="a3bSk" x="-3%" y="-3%" width="106%" height="106%"><feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="9" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.4" xChannelSelector="R" yChannelSelector="G"/></filter>
+          <marker id="a3bAr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#12302C" stroke-width="1.6" stroke-linecap="round"/></marker>
+        </defs>
+        <style>
+          .a3bB { font: 800 12px Inter, sans-serif; fill: #4B3A8C; }
+          .a3bH { font: 800 12px Inter, sans-serif; fill: #12302C; }
+          .a3bN { font: 400 12px Inter, sans-serif; fill: #475E5A; }
+          .a3bS { font: 400 11px Inter, sans-serif; fill: #475E5A; }
+        </style>
+        <g filter="url(#a3bSk)" fill="none" stroke="#12302C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="30" y="92" width="250" height="96" rx="10" fill="#FFFFFF"/>
+          <path d="M288 140 L330 140" marker-end="url(#a3bAr)"/>
+          <rect x="338" y="108" width="150" height="64" rx="3" fill="#D8D0F6"/><circle cx="346" cy="116" r="2"/><circle cx="346" cy="164" r="2"/><circle cx="480" cy="116" r="2"/><circle cx="480" cy="164" r="2"/>
+          <path d="M496 140 L538 140" marker-end="url(#a3bAr)"/>
+          <rect x="548" y="68" width="150" height="8" rx="6" fill="#CFEAE6"/>
+          <rect x="548" y="80" width="136" height="8" rx="6" fill="#CFEAE6"/>
+          <rect x="548" y="92" width="122" height="8" rx="6" fill="#CFEAE6"/>
+          <rect x="548" y="104" width="150" height="8" rx="6" fill="#CFEAE6"/>
+          <rect x="548" y="116" width="136" height="8" rx="6" fill="#CFEAE6"/>
+          <rect x="548" y="128" width="122" height="8" rx="6" fill="#CFEAE6"/>
+          <rect x="548" y="140" width="150" height="8" rx="6" fill="#CFEAE6"/>
+          <rect x="548" y="152" width="136" height="8" rx="6" fill="#CFEAE6"/>
+          <rect x="548" y="164" width="122" height="8" rx="6" fill="#CFEAE6"/>
+          <path d="M540 180 L712 180" fill="none" stroke-dasharray="6 5" stroke="#991B1B"/>
+          <rect x="548" y="188" width="150" height="22" rx="4" fill="#FFFFFF" stroke-dasharray="6 5"/>
+          <rect x="30" y="236" width="400" height="56" rx="10" fill="#FFFFFF"/>
+          <rect x="450" y="236" width="400" height="56" rx="10" fill="#FFFFFF"/>
+        </g>
+        <text class="a3bH" x="30" y="32">ONE TOOL, FIVE DECISIONS</text>
+        <text class="a3bH" x="42" y="128.5">Inputs, with types</text>
+        <text class="a3bS" x="42" y="144.5">sql: text, one SELECT only</text>
+        <text class="a3bS" x="42" y="159.5">tables: only those that list_tables shows</text>
+        <text class="a3bB" x="413" y="76" text-anchor="middle">run_query</text>
+        <text class="a3bS" x="413" y="94" text-anchor="middle">a name that says what it does</text>
+        <text class="a3bH" x="730" y="104">Few columns,</text>
+        <text class="a3bS" x="730" y="120">plain names</text>
+        <text class="a3bH" x="730" y="176">Cut at 200 rows</text>
+        <text class="a3bS" x="730" y="192">and "cut": true</text>
+        <text class="a3bH" x="42" y="260.0">Description, written for the model</text>
+        <text class="a3bS" x="42" y="276.0">"Run ONE read-only SELECT... At most 200 rows come back."</text>
+        <text class="a3bH" x="462" y="260.0">Limits</text>
+        <text class="a3bS" x="462" y="276.0">one statement; 200 rows; 10 GB a query in Athena</text>
+        <text class="a3bN" x="30" y="318">From the starter's server.py. Constructed lake; the 10 GB limit is set in session 4.</text>
+      </svg>
+      <figcaption>🔍 Click to zoom - the tool decides how much comes back, and says when it cut</figcaption>
+    </figure>
+
+    <details class="card">
+      <summary><span class="mode live">Live</span>Five decisions for each tool<span class="mini">3 min</span><span class="caret">▶</span></summary>
+      <div class="body">
+        <table class="clean">
+          <thead><tr><th>Decision</th><th>In the starter's run_query</th></tr></thead>
+          <tbody>
+            <tr><td>Name</td><td><code>run_query</code>: a verb and a thing</td></tr>
+            <tr><td>Description, for the model</td><td>"Run ONE read-only SELECT on the lake (SQLite syntax here, Athena in production). At most 200 rows come back."</td></tr>
+            <tr><td>Inputs, with types and allowed values</td><td>One text input, <code>sql</code>. One statement only. It must start with SELECT or WITH</td></tr>
+            <tr><td>What it returns</td><td>Column names, at most 200 rows, and <code>cut</code>: true when there were more</td></tr>
+            <tr><td>Limits</td><td>One statement. 200 rows. On AWS, add the scan limit for each query from session 4</td></tr>
+          </tbody>
+        </table><p>Write the description for the model, not for a colleague. Say when to use the tool, what it will not do, and what to call first. The model reads every word, every time.</p>
+      </div>
+    </details>
+    <details class="card">
+      <summary><span class="mode live">Live</span>The starter's four tools<span class="mini">3 min</span><span class="caret">▶</span></summary>
+      <div class="body">
+        <table class="clean">
+          <thead><tr><th>Tool</th><th>What it answers</th><th>Input</th></tr></thead>
+          <tbody>
+            <tr><td><code>list_tables</code></td><td>"List the tables you may use, with one line about each. Start here."</td><td>none</td></tr>
+            <tr><td><code>describe_table</code></td><td>"Columns of one table and what they mean. Personal columns are marked hidden and cannot be read."</td><td>table: text</td></tr>
+            <tr><td><code>run_query</code></td><td>One read-only SELECT, at most 200 rows</td><td>sql: text</td></tr>
+            <tr><td><code>explain_metric</code></td><td>"Agreed definition, SQL and current value of a company metric, such as on_time_rate."</td><td>name: text</td></tr>
+          </tbody>
+        </table><p>Two tools read the catalog from session 2. One runs a checked query. One hands over an agreed metric, so the agent does not invent a formula. <code>shipments_old</code> is not in the list that <code>list_tables</code> returns.</p>
+      </div>
+    </details>
+    <details class="card">
+      <summary><span class="mode self">Self-study</span>A read-only label is a hint<span class="mini">2 min</span><span class="caret">▶</span></summary>
+      <div class="body">
+        <p>In MCP, a server can mark a tool with <code>readOnlyHint</code>. The specification says that if it is true, "the tool does not modify its environment". The starter marks all four tools this way. It is a description for people and clients. It does not stop a write.</p><p>What does stop a write, and how to test it, is in session 4: <a href="a4-one-door-read-only.html">a4-one-door-read-only.html</a>.</p>
+      </div>
+    </details>
+
+    <div class="callout example">
+      <span class="ex-pill">Real world</span>
+      <p><strong>Two hundred rows of revenue.</strong> At constructed Ironbark Freight, the first version of <code>run_query</code> cut long results at 200 rows and said nothing about it. The operations manager asked for every shipment in November, with its revenue, and then asked for the total. The agent added up the 200 rows it had and gave a total in a calm sentence. There were 1,200 shipments that month. The platform engineer added one field to the answer: <code>cut</code>, true when there were more rows. Now the agent says the list is cut, and writes a query that adds up the revenue in the lake instead.</p>
+    </div>
+  </section>
+
+  <section class="section" id="part-3">
+    <div class="section-kicker">
+      <span class="klabel">Part 3 · covers refusals</span>
+      <h2>A refusal is an answer</h2>
+      <span class="tag concept">5 min live</span>
+    </div>
+    <p class="lede">A good tool says "I cannot answer that", with a reason the agent can pass on. A refusal with a reason is honest, cheap and useful. A bare error makes the agent try again, or guess.</p>
+
+    <figure class="zoomable">
+      <svg viewBox="0 0 880 336" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A person asks for the phone number of the driver on route 14. The agent calls run_query. The lake refuses at the door, and the phone column is never read. The refusal goes back to the agent as a tool error with isError true and a readable reason, so the agent can answer politely.">
+        <defs>
+          <filter id="a3cSk" x="-3%" y="-3%" width="106%" height="106%"><feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="10" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.4" xChannelSelector="R" yChannelSelector="G"/></filter>
+          <marker id="a3cAr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#12302C" stroke-width="1.6" stroke-linecap="round"/></marker>
+        </defs>
+        <style>
+          .a3cB { font: 800 12px Inter, sans-serif; fill: #4B3A8C; }
+          .a3cH { font: 800 12px Inter, sans-serif; fill: #12302C; }
+          .a3cI { font: 400 11px Inter, sans-serif; fill: #12302C; }
+          .a3cN { font: 400 12px Inter, sans-serif; fill: #475E5A; }
+          .a3cS { font: 400 11px Inter, sans-serif; fill: #475E5A; }
+        </style>
+        <g filter="url(#a3cSk)" fill="none" stroke="#12302C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M40 18 L230 18 Q240 18 240 28 L240 48 Q240 58 230 58 L68 58 L50 72 L52 58 L40 58 Q30 58 30 48 L30 28 Q30 18 40 18 Z" fill="#FFFFFF"/>
+          <g transform="translate(44 86) scale(1.0)"><circle cx="22" cy="14" r="12" fill="#CFEAE6"/><path d="M2 64 C2 40 12 32 22 32 C32 32 42 40 42 64 Z" fill="#CFEAE6"/></g>
+          <path d="M96 120 L140 120" marker-end="url(#a3cAr)"/>
+          <rect x="146" y="86" width="110" height="70" rx="8" fill="#CFEAE6"/><path d="M146 104 L256 104"/><circle cx="157" cy="95" r="2"/><circle cx="166" cy="95" r="2"/>
+          <path d="M262 120 L302 120" marker-end="url(#a3cAr)"/>
+          <rect x="308" y="100" width="110" height="42" rx="3" fill="#CFEAE6"/><circle cx="316" cy="108" r="2"/><circle cx="316" cy="134" r="2"/><circle cx="410" cy="108" r="2"/><circle cx="410" cy="134" r="2"/>
+          <path d="M424 120 L464 120" marker-end="url(#a3cAr)"/>
+          <g transform="translate(474 80) scale(1.0)"><rect x="8" y="6" width="38" height="68" fill="#D8D0F6"/><circle cx="39" cy="42" r="2.5"/><path d="M0 74 L54 74"/></g>
+          <path d="M600 97 L600 145 C600 157 680 157 680 145 L680 97 Z" fill="#CFEAE6"/><ellipse cx="640.0" cy="97" rx="40.0" ry="9" fill="#FFFFFF"/>
+          <path d="M501 216 C501 234 490 240 470 240 L222 240 C208 240 201 234 201 220" fill="none" marker-end="url(#a3cAr)" stroke-dasharray="6 5"/>
+          <rect x="230" y="254" width="420" height="50" rx="10" fill="#FFFFFF"/>
+        </g>
+        <text class="a3cI" x="42" y="42.0">Phone of the driver on route 14?</text>
+        <text class="a3cH" x="66" y="186" text-anchor="middle">A person asks</text>
+        <text class="a3cH" x="201" y="186" text-anchor="middle">The agent</text>
+        <text class="a3cS" x="201" y="204" text-anchor="middle">calls a tool</text>
+        <text class="a3cH" x="363" y="186" text-anchor="middle">run_query</text>
+        <text class="a3cB" x="501" y="186" text-anchor="middle">The lake refuses</text>
+        <text class="a3cS" x="501" y="204" text-anchor="middle">at the door</text>
+        <text class="a3cS" x="640" y="186" text-anchor="middle">phone is never read</text>
+        <text class="a3cH" x="242" y="275.0">Tool error, isError: true</text>
+        <text class="a3cS" x="242" y="291.0">"access to drivers.phone is prohibited"</text>
+        <text class="a3cN" x="30" y="326">Constructed. The agent then says: I cannot see drivers' phone numbers; the depot manager has them.</text>
+      </svg>
+      <figcaption>🔍 Click to zoom - the reason travels back with the refusal</figcaption>
+    </figure>
+
+    <details class="card">
+      <summary><span class="mode live">Live</span>Say no in words the agent can use<span class="mini">3 min</span><span class="caret">▶</span></summary>
+      <div class="body">
+        <p>Each refusal in the starter says what happened and what to do instead:</p><table class="clean">
+          <thead><tr><th>When</th><th>What the tool says</th></tr></thead>
+          <tbody>
+            <tr><td>A write</td><td>"Only SELECT questions are allowed. The agent cannot change data."</td></tr>
+            <tr><td>An unknown metric</td><td>"No agreed definition for ... Ask the data team rather than guess."</td></tr>
+            <tr><td>A hidden table</td><td>"No table called ... is open to the agent. Call list_tables."</td></tr>
+            <tr><td>Two statements</td><td>"One statement at a time."</td></tr>
+          </tbody>
+        </table><p>In MCP, the refusal goes back as a tool result with <code>isError</code> set to true. It is not a crash. The agent reads it like any other answer, and can explain it to the person.</p>
+      </div>
+    </details>
+    <details class="card">
+      <summary><span class="mode live">Live</span>A person may say no too<span class="mini">3 min</span><span class="caret">▶</span></summary>
+      <div class="body">
+        <p>The MCP specification says: "For trust &amp; safety and security, there SHOULD always be a human in the loop with the ability to deny tool invocations." SHOULD means it is strongly advised, not required. It also says that servers must check inputs, control access, limit how often tools are called, and clean what they send back.</p><p>For a data agent that only reads, a person need not approve every query. Ask for a person where a tool could cost a lot or touch something that matters. How MCP clients ask for approval is in <a href="https://phoebefu6.github.io/learn-mcp-with-phoebe/">MCP</a>.</p>
+      </div>
+    </details>
+    <details class="card">
+      <summary><span class="mode self">Self-study</span>Not too many refusals<span class="mini">2 min</span><span class="caret">▶</span></summary>
+      <div class="body">
+        <p>A correct refusal counts as right in the test: personal data, changes, and questions that are not in the data. A refusal of a fair question counts as not answered. That is better than a confident wrong answer, but staff who hear "I cannot" too often stop asking.</p><p>So count both. When one kind of fair question is refused often, build a tool for it, or write the missing definition in the catalog.</p>
+      </div>
+    </details>
+
+    <div class="callout example">
+      <span class="ex-pill">Real world</span>
+      <p><strong>The price of fuel next March.</strong> At constructed Ironbark Freight, someone in finance asked the agent what fuel would cost next March. With one tool for any SQL and a thin catalog, the agent found a table with past fuel costs, drew a line through them, and gave a figure with two decimals. With named tools, there was no tool for future prices. The agent said: "I cannot answer that. The lake has no forecast of fuel prices." The person in finance said the second answer was the more useful one, because they knew where they stood.</p>
+    </div>
+  </section>
+
+  <section class="section" id="demo-1">
+    <div class="section-kicker">
+      <span class="klabel">Build-along</span>
+      <h2>A tool list</h2>
+      <span class="tag demo">★ 22 min · everyone builds</span>
+    </div>
+    <p class="lede">First compare SQL with named tools in the exercise. Then write the tool list for your own agent. If you have none, use Ironbark's. Paper is enough.</p>
+
+    <figure class="zoomable">
+      <svg viewBox="0 0 880 236" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Four steps: predict whether SQL or named tools do better, try them in the exercise, write a tool list of four to six tools, and let a partner ask two questions that no tool answers.">
+        <defs>
+          <filter id="a3dSk" x="-3%" y="-3%" width="106%" height="106%"><feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="11" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.4" xChannelSelector="R" yChannelSelector="G"/></filter>
+          <marker id="a3dAr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#12302C" stroke-width="1.6" stroke-linecap="round"/></marker>
+        </defs>
+        <style>
+          .a3dB { font: 800 12px Inter, sans-serif; fill: #4B3A8C; }
+          .a3dI { font: 400 11px Inter, sans-serif; fill: #12302C; }
+          .a3dL { font: 600 12px Inter, sans-serif; fill: #12302C; }
+          .a3dN { font: 400 12px Inter, sans-serif; fill: #475E5A; }
+          .a3dS { font: 400 11px Inter, sans-serif; fill: #475E5A; }
+        </style>
+        <g filter="url(#a3dSk)" fill="none" stroke="#12302C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <g transform="translate(60 34) scale(1.0)"><circle cx="35" cy="35" r="23" fill="#CFEAE6"/><path d="M7.8 24.8 L3.2 23.1"/><path d="M18.3 11.3 L15.5 7.2"/><path d="M34.9 6.0 L34.9 1.0"/><path d="M51.1 10.9 L53.8 6.7"/><path d="M61.9 24.2 L66.5 22.3"/><path d="M35 35 L47 19" stroke-width="3"/></g>
+          <path d="M146 70 L186 70" marker-end="url(#a3dAr)"/>
+          <g transform="translate(198 40) scale(1.0)"><rect x="1" y="4" width="46" height="52" rx="8" fill="#CFEAE6"/><path d="M30 22 L40 22 M30 38 L40 38" stroke-width="3"/><path d="M60 22 L72 22 M60 38 L72 38" stroke-width="3"/><path d="M72 14 L92 14 C100 14 102 22 102 30 C102 38 100 46 92 46 L72 46 Z" fill="#CFEAE6"/><path d="M102 30 C112 30 114 44 128 40"/></g>
+          <path d="M340 70 L380 70" marker-end="url(#a3dAr)"/>
+          <rect x="396" y="30" width="60" height="34" rx="3" fill="#D8D0F6"/><circle cx="404" cy="38" r="2"/><circle cx="404" cy="56" r="2"/><circle cx="448" cy="38" r="2"/><circle cx="448" cy="56" r="2"/>
+          <rect x="462" y="30" width="60" height="34" rx="3" fill="#D8D0F6"/><circle cx="470" cy="38" r="2"/><circle cx="470" cy="56" r="2"/><circle cx="514" cy="38" r="2"/><circle cx="514" cy="56" r="2"/>
+          <rect x="396" y="72" width="60" height="34" rx="3" fill="#D8D0F6"/><circle cx="404" cy="80" r="2"/><circle cx="404" cy="98" r="2"/><circle cx="448" cy="80" r="2"/><circle cx="448" cy="98" r="2"/>
+          <rect x="462" y="72" width="60" height="34" rx="3" fill="#D8D0F6"/><circle cx="470" cy="80" r="2"/><circle cx="470" cy="98" r="2"/><circle cx="514" cy="80" r="2"/><circle cx="514" cy="98" r="2"/>
+          <path d="M536 70 L576 70" marker-end="url(#a3dAr)"/>
+          <g transform="translate(596 40) scale(1.0)"><circle cx="22" cy="14" r="12" fill="#CFEAE6"/><path d="M2 64 C2 40 12 32 22 32 C32 32 42 40 42 64 Z" fill="#CFEAE6"/></g>
+          <path d="M662 26 L822 26 Q832 26 832 36 L832 56 Q832 66 822 66 L690 66 L672 80 L674 66 L662 66 Q652 66 652 56 L652 36 Q652 26 662 26 Z" fill="#FFFFFF"/>
+        </g>
+        <text class="a3dL" x="95" y="166" text-anchor="middle">Predict</text>
+        <text class="a3dS" x="95" y="184" text-anchor="middle">3 min</text>
+        <text class="a3dL" x="263" y="166" text-anchor="middle">Try both doors</text>
+        <text class="a3dS" x="263" y="184" text-anchor="middle">5 min</text>
+        <text class="a3dB" x="459" y="166" text-anchor="middle">Write the tool list</text>
+        <text class="a3dS" x="459" y="184" text-anchor="middle">10 min</text>
+        <text class="a3dI" x="664" y="50.0">Fuel price next March?</text>
+        <text class="a3dL" x="700" y="166" text-anchor="middle">Partner tests refusals</text>
+        <text class="a3dS" x="700" y="184" text-anchor="middle">4 min</text>
+        <text class="a3dN" x="30" y="222">Keep the list. Session 4 puts a read-only role and limits behind every tool.</text>
+      </svg>
+      <figcaption>🔍 Click to zoom - predict, try, write the list, test the refusals</figcaption>
+    </figure>
+
+    <div id="agd-bench" data-mode="door"></div>
+    <noscript><p>The exercise needs JavaScript. The figures above show its main result.</p></noscript>
+
+    <div class="steps">
+      <div class="step">
+        <p><strong>Predict.</strong> Three minutes. The exercise starts with a described catalog and any SQL. Personal columns are hidden and limits are on. Write down what you expect when you switch to checked SQL, and then to named tools: more right, fewer wrong, or more not answered?</p>
+      </div>
+      <div class="step">
+        <p><strong>Try both doors.</strong> Five minutes. Switch the door in the exercise. Then set the catalog to example questions and switch again. Read which kinds of question change.</p>
+        <div class="prompt-box good"><span class="label">★ What the exercise shows, after you have tried</span>Described catalog, hidden columns, limits on:
+Door                  Right  Wrong  Not ans.  $ a month
+Any SQL                22      7      1        159
+Read-only SQL, checked 22      7      1        135
+Named tools            24      0      6         51
+
+With example questions in the catalog:
+Named tools            27      0      3         62
+Read-only SQL, checked 29      0      1        107
+
+Named tools traded 7 wrong answers for 5 more refusals.
+With a thin catalog, they are the safer door.
+With a good catalog, SQL answers more, and both pass.</div>
+      </div>
+      <div class="step">
+        <p><strong>Write the tool list.</strong> Ten minutes. Four to six tools for your own agent, as a table with six columns: name, what it answers, inputs, returns, limit, refuses when. Write each refusal as the sentence the agent will read. Start from the four tools in <a href="https://github.com/phoebefu6/learn-agent-ready-platform-with-phoebe/tree/main/starter">the starter</a>, file <code>server.py</code>, or on paper.</p>
+        <div class="prompt-box good"><span class="label">★ Ironbark's tool list</span>name            list_tables
+answers         which tables exist, one line each
+inputs          none
+returns         table name and one line; no do-not-use tables
+limit           none needed
+refuses when    never
+
+name            describe_table
+answers         columns and what they mean
+inputs          table: text, one of list_tables
+returns         column, meaning, hidden yes or no
+refuses when    "No table called ... is open to the agent."
+
+name            run_query
+answers         anything one SELECT can answer
+inputs          sql: text, one SELECT or WITH
+returns         columns, at most 200 rows, cut: true or false
+limit           10 GB a query, 3 tries (session 4)
+refuses when    "Only SELECT questions are allowed."
+
+name            explain_metric
+answers         on_time_rate, revenue_per_km
+inputs          name: text, one of the agreed metrics
+returns         definition, SQL, current value
+refuses when    "No agreed definition ... Ask the data team."
+
+name            shipments_in_transit  (constructed, new)
+answers         how many shipments are on the road now
+inputs          depot: PER, SYD, ADL or DRW, or all
+returns         one number and the time it was counted
+refuses when    "Unknown depot. Use PER, SYD, ADL or DRW." </div>
+      </div>
+      <div class="step">
+        <p><strong>Test the refusals.</strong> Four minutes. A partner asks two questions that no tool on your list answers. Read the refusal your agent would give. Does it say why? Does it say whom to ask? If it would guess instead, add a refusal sentence or a tool.</p>
+        <div class="prompt-box good"><span class="label">★ Ironbark's two questions</span>1 "How happy are our drivers?"
+  -&gt; no tool, no table. "I cannot answer that. The lake has
+     no survey of drivers. People and culture may know."
+2 "Give me the address of customer 1042."
+  -&gt; describe_table shows street_address as hidden.
+     "I cannot see customers' addresses."
+Both refusals said why. The first one named who to ask.</div>
+      </div>
+    </div>
+
+    <div class="prompt-box bad"><span class="label">One tool, no edges</span>Tool: database
+Description: Access to the database.
+Input: query
+Returns: the result
+
+Which statements may it run? How many rows come back?
+What does the agent hear when it is refused?</div>
+  </section>
+
+  <section class="section" id="exercise">
+    <div class="section-kicker">
+      <span class="klabel">Homework</span>
+      <h2>Before session 4</h2>
+      <span class="tag exercise">30 min</span>
+    </div>
+    <ol>
+      <li>Write the description of each tool for the model: when to use it, what it will not do, and what to call first.</li>
+      <li>Give every tool a row limit, and make the answer say when it was cut.</li>
+      <li>Write the refusal sentence for each tool, and check that it says why and whom to ask.</li>
+      <li>For each tool, write what it reads in the lake. Session 4 gives the agent a role that can read only that.</li>
+    </ol>
+  </section>
+
+  <section class="section" id="quiz">
+    <div class="section-kicker">
+      <span class="klabel">Check yourself</span>
+      <h2>Three questions</h2>
+    </div>
+    <p>Clear all three and session 3 gets stamped in your passport.</p>
+
+    <div class="quiz-q" data-answer="1">
+      <p class="qtext">1 · A tool returns 5,000 rows to the agent for a question about one depot. What is the best fix?</p>
+      <button class="qopt" type="button">A · Raise the limit, so the agent always sees every row</button>
+      <button class="qopt" type="button">B · Add a depot input, cut at 200 rows, and say when it cut</button>
+      <button class="qopt" type="button">C · Remove the tool, and let the agent write its own SQL</button>
+      <button class="qopt" type="button">D · Return only the first row, which is usually enough</button>
+      <p class="qwhy">A depot input lets the tool read only what the question needs. A row limit keeps the answer small. The cut flag tells the agent the list is not complete, so it does not add up part of the data.</p>
+    </div>
+
+    <div class="quiz-q" data-answer="3">
+      <p class="qtext">2 · Staff ask about churn of business customers. No tool and no definition covers it. What should the agent do?</p>
+      <button class="qopt" type="button">A · Write its own formula for churn, and show it with the answer</button>
+      <button class="qopt" type="button">B · Use the nearest metric it has, such as on-time rate</button>
+      <button class="qopt" type="button">C · Run a broad query, and let the person judge the number</button>
+      <button class="qopt" type="button">D · Say it cannot answer, why, and who owns the definition</button>
+      <p class="qwhy">Without an agreed definition, any number is a guess that sounds sure. A refusal with a reason is honest and points to the fix: write the definition, then build or describe the tool.</p>
+    </div>
+
+    <div class="quiz-q" data-answer="0">
+      <p class="qtext">3 · A colleague says named tools are always safer than SQL, so the SQL tool must go. What do you answer?</p>
+      <button class="qopt" type="button">A · Tools guess less but answer less; test both on your questions</button>
+      <button class="qopt" type="button">B · Agree, because SQL tools always give wrong answers</button>
+      <button class="qopt" type="button">C · Disagree, because named tools leak more personal data</button>
+      <button class="qopt" type="button">D · Agree, because MCP does not allow SQL tools</button>
+      <p class="qwhy">Named tools refuse more and guess less. SQL answers more kinds of question, and does well when the catalog is good. Which is right for you shows on your own test, in session 5.</p>
+    </div>
+
+    <p class="quiz-score"></p>
+  </section>
+
+  <section class="section" id="official">
+    <div class="section-kicker">
+      <span class="klabel">Sources covered</span>
+      <h2>What this session teaches, and where it came from</h2>
+    </div>
+    <div class="covered">
+      <div class="covered-row"><span class="status pill solid">✓</span><span class="name">A few thoughtful tools; return only high signal information; 25,000 tokens</span><span class="note">Anthropic, Writing effective tools for agents, 11 September 2025. Anthropic sells AI models</span></div>
+      <div class="covered-row"><span class="status pill solid">✓</span><span class="name">The AWS Data Processing MCP Server is read-only by default and offers broad tools</span><span class="note">AWS Labs, version 0.1.28, read 18 December 2026. AWS sells the services behind it</span></div>
+      <div class="covered-row"><span class="status pill solid">✓</span><span class="name">Human in the loop SHOULD; readOnlyHint is a hint</span><span class="note">MCP specification, version 2026-07-28</span></div>
+      <div class="covered-row"><span class="status pill solid">✓</span><span class="name">The four tools, their descriptions and refusals</span><span class="note">The starter's server.py and door.py, constructed</span></div>
+      <div class="covered-row"><span class="status pill solid">✓</span><span class="name">Results of SQL and named tools</span><span class="note">Calculated in the page by written rules. A separate Python program gives the same results</span></div>
+      <div class="covered-row"><span class="status pill light">◐</span><span class="name">How MCP works, and how clients ask for approval</span><span class="note">In the course MCP</span></div>
+      <div class="covered-row"><span class="status pill light">◐</span><span class="name">Ironbark Freight and its stories</span><span class="note">Constructed for teaching</span></div>
+    </div>
+    <p class="mono" style="margin-top:14px">Every fact on this page, and its verification tier, is recorded in the course's source map.</p>
+  </section>
+
+  <section class="cheat" id="cheatsheet">
+    <h3>Session 3 cheat sheet <span>· pin this</span></h3>
+    <div class="grid-2">
+      <div class="cheat-item"><b>Shape is a choice</b><span>A few task tools, or one SQL tool, or both.</span></div>
+      <div class="cheat-item"><b>Five decisions</b><span>Name, description, inputs, returns, limits.</span></div>
+      <div class="cheat-item"><b>Say when you cut</b><span>200 rows, and cut: true.</span></div>
+      <div class="cheat-item"><b>A refusal is an answer</b><span>With a reason, as a tool error.</span></div>
+      <div class="cheat-item"><b>Hints are not locks</b><span>readOnlyHint describes; session 4 locks.</span></div>
+      <div class="cheat-item"><b>Count both</b><span>Wrong answers and fair questions refused.</span></div>
+    </div>
+  </section>
+
+  <div class="callout next">
+    <span class="nx-pill">Next session</span>
+    <p>The agent has a short list of tools that can say no. Session 4 makes sure the lake says no too, whatever the tools ask for.</p>
+  </div>
+
+  <footer class="pagefoot">
+    <span>Session 3 of 6 · learn-agent-ready-platform-with-phoebe · by Phoebe Fu &nbsp;·&nbsp; 📚 <a href="https://phoebefu6.github.io/learn-with-phoebe/">Learn with Phoebe ↗</a></span>
+    <span><a href="a2-the-catalog-is-the-menu.html">← Prev: The catalog is the agent's menu</a> &nbsp;·&nbsp; <a href="a4-one-door-read-only.html">Next: One door, read-only →</a></span>
+  </footer>
+
+</main>
+
+<script src="../assets/door-data.js?v=1"></script>
+<script src="../assets/door-live.js?v=1"></script>
+<script src="../assets/app.js?v=1"></script>
+</body>
+</html>

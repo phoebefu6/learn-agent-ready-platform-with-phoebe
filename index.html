@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- social:start -->
+<meta name="description" content="Six hands-on sessions: let an AI agent answer staff questions from an AWS data lake, with the right answers, no personal data, no writes and a capped bill. Free, by Phoebe Fu.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Learn with Phoebe">
+<meta property="og:title" content="Learn Agent-Ready Data Platform with Phoebe">
+<meta property="og:description" content="Let an AI agent use your data lake safely: catalog, tools, read-only grants, limits and a test. Six hands-on sessions.">
+<meta property="og:url" content="https://phoebefu6.github.io/learn-agent-ready-platform-with-phoebe/">
+<meta property="og:image" content="https://phoebefu6.github.io/learn-agent-ready-platform-with-phoebe/assets/og-cover.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Learn Agent-Ready Data Platform with Phoebe">
+<meta name="twitter:description" content="Let an AI agent use your data lake safely: catalog, tools, read-only grants, limits and a test. Six hands-on sessions.">
+<meta name="twitter:image" content="https://phoebefu6.github.io/learn-agent-ready-platform-with-phoebe/assets/og-cover.png">
+<!-- social:end -->
+<title>Learn Agent-Ready Data Platform with Phoebe</title>
+<link rel="stylesheet" href="assets/style.css?v=1">
+<style>
+
+  .stats-row { display: flex; gap: 2.4rem; margin-top: 1.5rem; flex-wrap: wrap; }
+  .stat b { display: block; font-size: 2.1rem; font-weight: 800; line-height: 1.05; font-variant-numeric: tabular-nums; }
+  .stat span { font-size: .72rem; opacity: 1; text-transform: uppercase; letter-spacing: .09em; font-weight: 600; }
+
+  .course-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr)); gap: 1rem; margin-top: 1.5rem; }
+  .course-card {
+    border: 1px solid var(--hairline);
+    border-top: 4px solid var(--diff, var(--indigo));
+    border-radius: var(--radius);
+    padding: 1.2rem 1.3rem 1.1rem;
+    display: flex;
+    flex-direction: column;
+    gap: .5rem;
+    text-decoration: none;
+    color: var(--ink);
+    background: #fff;
+    transition: box-shadow .15s ease, border-color .15s ease, transform .15s ease;
+    position: relative;
+  }
+  .course-card:hover { border-color: var(--indigo-soft); border-top-color: var(--diff, var(--indigo)); box-shadow: 0 8px 28px rgba(var(--shadow-rgb),.16); transform: translateY(-3px); }
+  .course-card .cicon { font-size: 1.7rem; line-height: 1; }
+  .course-card .cnum { font-size: .72rem; font-weight: 700; color: var(--indigo-deep); text-transform: uppercase; letter-spacing: .1em; }
+  .course-card h3 { font-size: 1.05rem; font-weight: 800; line-height: 1.3; }
+  .course-card p { font-size: .85rem; color: var(--muted); flex: 1; }
+  .course-card .meta { display: flex; gap: .4rem; flex-wrap: wrap; }
+
+  .diff-legend { display: flex; gap: 1rem; margin-top: 1.6rem; font-size: .74rem; color: var(--muted); font-weight: 600; flex-wrap: wrap; }
+  .diff-legend i { display: inline-block; width: .85rem; height: .35rem; border-radius: 999px; margin-right: .35rem; vertical-align: middle; }
+
+  .paths { margin-top: 2.6rem; }
+  .paths h2 { font-size: 1.3rem; font-weight: 800; margin-bottom: .3rem; }
+  .paths .plede { color: var(--muted); font-size: .92rem; margin-bottom: .8rem; }
+  .path { display: flex; gap: .55rem; align-items: center; padding: .75rem 0; border-bottom: .5px solid var(--hairline); flex-wrap: wrap; }
+  .path:last-child { border-bottom: none; }
+  .path b { min-width: 15.5rem; font-size: .9rem; }
+  .path .pstep { background: var(--indigo-50); color: var(--indigo-deep); border-radius: 999px; padding: .16rem .68rem; font-weight: 700; font-size: .8rem; text-decoration: none; transition: all .12s ease; }
+  .path .pstep:hover { background: var(--indigo-deep); color: #fff; }
+  .path .parr { color: var(--muted); font-weight: 700; }
+
+  .mm-section { margin-top: 1.6rem; }
+  .mm-section h2 { font-size: 1.3rem; font-weight: 800; margin-bottom: .2rem; }
+  .mm-section .mm-lede { color: var(--muted); font-size: .92rem; margin-bottom: .4rem; }
+  .mm-wrap { border: 1px solid var(--hairline); border-radius: var(--radius); background: linear-gradient(180deg, #fff, var(--indigo-50)); padding: .6rem; overflow-x: auto; }
+  .mm-svg { width: 100%; height: auto; display: block; max-width: 60rem; margin: 0 auto; min-width: 34rem; }
+  .mm-link { cursor: pointer; text-decoration: none; }
+  .mm-node rect { transition: opacity .15s ease, filter .15s ease; }
+  .mm-node text { pointer-events: none; }
+  .mm-link:hover .mm-node rect { filter: brightness(1.06); }
+  .mm-edge { transition: opacity .15s ease; }
+  main.wrap { padding-top: 2rem; }
+  main .section table a { color: #0F766E; font-weight: 700; }
+</style>
+</head>
+<body>
+
+<header class="masthead">
+  <div class="wrap">
+    <div class="eyebrow">Learn with Phoebe · AI &amp; LLMs</div>
+    <h1>Agent-Ready <span class="accent">Data Platform</span></h1>
+    <p class="sub">For data and platform engineers and their leads. Staff want to ask the data lake a question in plain words. An AI agent can answer, and it can also show personal data, change a table or give a wrong number that sounds sure. Learn to build the doors around it on AWS, and to test it before anybody relies on it. No AWS account needed.</p>
+    <div class="stats-row">
+      <div class="stat"><b data-count="6">6</b><span>sessions</span></div>
+      <div class="stat"><b data-count="36">36</b><span>designs of one agent</span></div>
+      <div class="stat"><b data-count="10">10</b><span>of them pass the launch bar</span></div>
+      <div class="stat"><b data-count="45">45</b><span>min per session</span></div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="section">
+    <div class="paths" style="margin-top:0">
+      <h2>The six sessions 🧾</h2>
+      <p class="plede">Each session ends with one page for your own platform. The worked example is a freight company whose staff want to ask its data lake questions in plain words.</p>
+    </div>
+
+    <div class="course-grid">
+      <a class="course-card" href="courses/a1-what-an-agent-needs.html" style="--diff:#34D399">
+        <span class="cicon">🧭</span>
+        <span class="cnum">Session 1</span>
+        <h3>What an agent needs from a platform</h3>
+        <p>Follow one staff question through seven hops, and mark the four doors that decide what happens.</p>
+      </a>
+      <a class="course-card" href="courses/a2-the-catalog-is-the-menu.html" style="--diff:#34D399">
+        <span class="cicon">📇</span>
+        <span class="cnum">Session 2</span>
+        <h3>The catalog is the agent&#x27;s menu</h3>
+        <p>Write the catalog for the agent: what each table is for, which to avoid, and example questions.</p>
+      </a>
+      <a class="course-card" href="courses/a3-tools-not-a-database.html" style="--diff:#FBBF24">
+        <span class="cicon">🔌</span>
+        <span class="cnum">Session 3</span>
+        <h3>Tools, not a database</h3>
+        <p>Give the agent a few narrow tools instead of the whole database, and let it say no.</p>
+      </a>
+      <a class="course-card" href="courses/a4-one-door-read-only.html" style="--diff:#FBBF24">
+        <span class="cicon">🚪</span>
+        <span class="cnum">Session 4</span>
+        <h3>One door, read-only</h3>
+        <p>Read-only by the grant, personal columns hidden in the lake, and a price on every question.</p>
+        <span class="meta"><span class="pill amber">the main exercise</span></span>
+      </a>
+      <a class="course-card" href="courses/a5-right-or-confidently-wrong.html" style="--diff:#FB923C">
+        <span class="cicon">🎯</span>
+        <span class="cnum">Session 5</span>
+        <h3>Right answer, or a confident wrong one</h3>
+        <p>Test 30 questions with known answers, and decide how often wrong is too often.</p>
+      </a>
+      <a class="course-card" href="courses/a6-one-launch-review.html" style="--diff:#FB923C">
+        <span class="cicon">🚀</span>
+        <span class="cnum">Session 6</span>
+        <h3>The whole platform, one launch review</h3>
+        <p>Put the whole Ironbark platform on one page, and decide who signs and who is on call.</p>
+        <span class="meta"><span class="pill amber">final demo</span></span>
+      </a>
+    </div>
+
+    <div class="diff-legend">
+      <span><i style="background:#34D399"></i>start here</span>
+      <span><i style="background:#FBBF24"></i>building</span>
+      <span><i style="background:#FB923C"></i>safe and tested</span>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="paths">
+      <h2>Choose your path 🗺️</h2>
+      <p class="plede">Bring an agent you run or plan, and ten questions your staff really ask. If you have none, use Ironbark's.</p>
+      <div class="path"><b>🌱 I am new to data agents</b>
+        <a class="pstep" href="courses/a1-what-an-agent-needs.html">S1</a>
+        <span class="parr">→</span>
+        <a class="pstep" href="courses/a2-the-catalog-is-the-menu.html">S2</a>
+        <span class="parr">→</span>
+        <a class="pstep" href="courses/a3-tools-not-a-database.html">S3</a>
+        <span class="parr">→</span>
+        <a class="pstep" href="courses/a4-one-door-read-only.html">S4</a>
+        <span class="parr">→</span>
+        <a class="pstep" href="courses/a5-right-or-confidently-wrong.html">S5</a>
+        <span class="parr">→</span>
+        <a class="pstep" href="courses/a6-one-launch-review.html">S6</a>
+        <span style="font-size:.82rem;color:var(--muted)">in order, one or two a week</span>
+      </div>
+      <div class="path"><b>🔒 I must make one safe now</b>
+        <a class="pstep" href="courses/a1-what-an-agent-needs.html">S1</a>
+        <span class="parr">→</span>
+        <a class="pstep" href="courses/a4-one-door-read-only.html">S4</a>
+        <span class="parr">→</span>
+        <a class="pstep" href="courses/a5-right-or-confidently-wrong.html">S5</a>
+        <span style="font-size:.82rem;color:var(--muted)">locks first, then the test</span>
+      </div>
+      <div class="path"><b>🎯 It answers, but wrongly</b>
+        <a class="pstep" href="courses/a2-the-catalog-is-the-menu.html">S2</a>
+        <span class="parr">→</span>
+        <a class="pstep" href="courses/a3-tools-not-a-database.html">S3</a>
+        <span class="parr">→</span>
+        <a class="pstep" href="courses/a5-right-or-confidently-wrong.html">S5</a>
+        <span style="font-size:.82rem;color:var(--muted)">the catalog, the tools, the test</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="paths" style="margin-top:0">
+      <h2>Your passport 🎫</h2>
+      <p class="plede">Clear all three quiz questions in a session and it gets stamped. Six stamps, and they live in this browser only.</p>
+    </div>
+    <div class="pp-strip"></div>
+  </section>
+
+  <section class="section">
+    <div class="paths" style="margin-top:0">
+      <h2>What is real here 🧾</h2>
+      <p class="plede">The company is made up, and the AWS and MCP rules are real. Here is which is which.</p>
+    </div>
+    <table class="clean">
+      <tr><th>What you will see</th><th>Status</th></tr>
+      <tr><td>Ironbark Freight, its lake, its 30 questions and the results</td><td>Constructed for teaching, and labelled on the pages</td></tr>
+      <tr><td>The starter MCP server and its local lake</td><td>Yours to keep and change. It runs on a laptop with SQLite in place of Athena. <a href="https://github.com/phoebefu6/learn-agent-ready-platform-with-phoebe/tree/main/starter">Read the starter</a></td></tr>
+      <tr><td>Results of the exercises</td><td>Calculated in your browser by written rules, and matched by a separate program. They show how the doors work, not how your agent will score</td></tr>
+      <tr><td>AWS rules, the MCP specification and quotes</td><td>Read at the original source on 18 December 2026. They change, so check them again before you build</td></tr>
+    </table>
+  </section>
+
+  <section class="section mm-section">
+    <h2>The knowledge map 🧠</h2>
+    <p class="mm-lede">All six sessions at a glance - hover a session to spotlight its concepts, click any node to jump in.</p>
+    <div class="mm-wrap"><div id="mindmap"></div></div>
+  </section>
+
+  <footer class="pagefoot">
+    <span>learn-agent-ready-platform-with-phoebe · by Phoebe Fu &nbsp;·&nbsp; 📚 <a href="https://phoebefu6.github.io/learn-with-phoebe/">Learn with Phoebe ↗</a></span>
+    <span>Next: <a href="https://phoebefu6.github.io/learn-agent-launch-with-phoebe/">Agent Launch Gate ↗</a></span>
+  </footer>
+
+</main>
+
+<script>
+window.MINDMAP_DATA = {
+  "title": "Agent-Ready\nPlatform",
+  "centerColor": "#0B3F3B",
+  "sessions": [
+    {
+      "label": "The path",
+      "href": "courses/a1-what-an-agent-needs.html",
+      "color": "#34D399",
+      "concepts": [
+        {
+          "label": "Seven hops",
+          "href": "courses/a1-what-an-agent-needs.html"
+        },
+        {
+          "label": "Four doors",
+          "href": "courses/a1-what-an-agent-needs.html"
+        },
+        {
+          "label": "Confident and wrong",
+          "href": "courses/a1-what-an-agent-needs.html"
+        }
+      ]
+    },
+    {
+      "label": "The catalog",
+      "href": "courses/a2-the-catalog-is-the-menu.html",
+      "color": "#34D399",
+      "concepts": [
+        {
+          "label": "Descriptions",
+          "href": "courses/a2-the-catalog-is-the-menu.html"
+        },
+        {
+          "label": "Do not use",
+          "href": "courses/a2-the-catalog-is-the-menu.html"
+        },
+        {
+          "label": "Examples",
+          "href": "courses/a2-the-catalog-is-the-menu.html"
+        }
+      ]
+    },
+    {
+      "label": "Tools",
+      "href": "courses/a3-tools-not-a-database.html",
+      "color": "#FBBF24",
+      "concepts": [
+        {
+          "label": "Few tools",
+          "href": "courses/a3-tools-not-a-database.html"
+        },
+        {
+          "label": "Inputs and limits",
+          "href": "courses/a3-tools-not-a-database.html"
+        },
+        {
+          "label": "Refusals",
+          "href": "courses/a3-tools-not-a-database.html"
+        }
+      ]
+    },
+    {
+      "label": "One door",
+      "href": "courses/a4-one-door-read-only.html",
+      "color": "#FBBF24",
+      "concepts": [
+        {
+          "label": "Read-only",
+          "href": "courses/a4-one-door-read-only.html"
+        },
+        {
+          "label": "Hidden columns",
+          "href": "courses/a4-one-door-read-only.html"
+        },
+        {
+          "label": "Limits",
+          "href": "courses/a4-one-door-read-only.html"
+        }
+      ]
+    },
+    {
+      "label": "The test",
+      "href": "courses/a5-right-or-confidently-wrong.html",
+      "color": "#FB923C",
+      "concepts": [
+        {
+          "label": "Known answers",
+          "href": "courses/a5-right-or-confidently-wrong.html"
+        },
+        {
+          "label": "The bar",
+          "href": "courses/a5-right-or-confidently-wrong.html"
+        },
+        {
+          "label": "Cost of a right answer",
+          "href": "courses/a5-right-or-confidently-wrong.html"
+        }
+      ]
+    },
+    {
+      "label": "Launch",
+      "href": "courses/a6-one-launch-review.html",
+      "color": "#FB923C",
+      "concepts": [
+        {
+          "label": "The whole path",
+          "href": "courses/a6-one-launch-review.html"
+        },
+        {
+          "label": "The review",
+          "href": "courses/a6-one-launch-review.html"
+        },
+        {
+          "label": "On call",
+          "href": "courses/a6-one-launch-review.html"
+        }
+      ]
+    }
+  ]
+};
+</script>
+<script src="assets/mindmap.js?v=1"></script>
+<script src="assets/app.js?v=1"></script>
+</body>
+</html>

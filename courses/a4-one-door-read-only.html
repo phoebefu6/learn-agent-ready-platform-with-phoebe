@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- social:start -->
+<meta name="description" content="Session 4 of 6. Give a data agent its own read-only role, hide personal columns in the lake, put a scan limit on every question, and test that each lock holds.">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Learn with Phoebe">
+<meta property="og:title" content="One door, read-only - learn agent-ready platform with phoebe">
+<meta property="og:description" content="Session 4 of 6. Give a data agent its own read-only role, hide personal columns in the lake, put a scan limit on every question, and test that each lock holds.">
+<meta property="og:url" content="https://phoebefu6.github.io/learn-agent-ready-platform-with-phoebe/courses/a4-one-door-read-only.html">
+<meta property="og:image" content="https://phoebefu6.github.io/learn-agent-ready-platform-with-phoebe/assets/og-cover.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="One door, read-only - learn agent-ready platform with phoebe">
+<meta name="twitter:description" content="Session 4 of 6. Give a data agent its own read-only role, hide personal columns in the lake, put a scan limit on every question, and test that each lock holds.">
+<meta name="twitter:image" content="https://phoebefu6.github.io/learn-agent-ready-platform-with-phoebe/assets/og-cover.png">
+<!-- social:end -->
+<title>Session 4 · One door, read-only - learn agent-ready platform with phoebe</title>
+<link rel="stylesheet" href="../assets/style.css?v=1">
+</head>
+<body>
+
+<div class="toolbar">
+  <div class="wrap">
+    <span class="crumb"><a href="../index.html">learn-agent-ready-platform-with-phoebe</a> / Session 4 of 6</span>
+    <button class="btn" id="toggle-all" type="button">Expand all</button>
+    <button class="btn primary" id="zoom-toggle" type="button">Projector zoom: off</button>
+  </div>
+</div>
+
+<header class="masthead">
+  <div class="wrap">
+    <div class="eyebrow">Agent-Ready Data Platform · Session 4 of 6</div>
+    <h1>One door, <span class="accent">read-only</span></h1>
+    <p class="sub">Sessions 2 and 3 made the agent better at finding the right answer. This session makes it safe when it does not. The agent will try things that nobody planned. The lake must say no, whatever the model decides, and the bill must stop growing at a number that you chose.</p>
+    <div class="chip-row">
+      <span class="chip level">🟠 Advanced-practical</span>
+      <span class="chip audience">Engineers who give an agent access to data</span>
+      <span class="chip audience">No AWS account needed</span>
+      <span class="chip time">45 min</span>
+    </div>
+    <div class="agenda">
+      <span class="a1" style="flex:1.6">0-3 · Welcome</span>
+      <span class="a2" style="flex:4">3-18 · Read-only, hidden columns, a price per question</span>
+      <span class="a3" style="flex:5">18-40 · Build-along: the Agent Door</span>
+      <span class="a4" style="flex:1.6">40-45 · Q&amp;A</span>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="section" id="intro">
+    <div class="section-kicker">
+      <span class="klabel">Part 0</span>
+      <h2>Where this session sits</h2>
+    </div>
+    <p class="lede">You have a catalog written for the agent and a short list of tools. Now you lock the door behind them. The example is still <strong>Ironbark Freight, a constructed freight company</strong>, and its 30 test questions. Athena is the AWS service that runs SQL on files in S3. Lake Formation holds the permissions on lake tables. An IAM role is the identity the agent acts as. The exercise on this page is the main one: it calculates 36 designs by written rules. The company and its results are made up. The AWS and MCP rules are real, read on 18 December 2026.</p>
+
+    <div class="legend">
+      <span class="pill">🎫 Clear all three quiz questions to stamp your passport</span>
+      <span class="pill">Live = presented in the 45 minutes</span>
+      <span class="pill">Self-study = the full depth, after class</span>
+      <span class="pill">🔍 Every diagram zooms</span>
+    </div>
+
+    <div class="callout win">
+      <p><strong>★ What you walk out with.</strong> Guard rules with real numbers: what the agent's role may read, which columns it never sees, how much one question may scan, how many tries it gets, and the tests that prove each lock.</p>
+    </div>
+  </section>
+
+  <section class="section" id="part-1">
+    <div class="section-kicker">
+      <span class="klabel">Part 1 · covers read-only</span>
+      <h2>Read-only comes from the grant, not from the SQL</h2>
+      <span class="tag concept">5 min live</span>
+    </div>
+    <p class="lede">Many teams think Athena only reads. It does not. With the wrong role, an agent can add rows and create tables through Athena. So the first lock is the role: what the agent's identity is allowed to do, whatever it asks for.</p>
+
+    <figure class="zoomable">
+      <svg viewBox="0 0 880 330" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Two rows. Top: the agent uses the analysts&#x27; role, sends a write through Athena, the grant lets it through, and the files change. Bottom: the agent has its own role with SELECT only, sends the same write, the grant refuses it, and the files stay the same.">
+        <defs>
+          <filter id="a4aSk" x="-3%" y="-3%" width="106%" height="106%"><feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="9" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.4" xChannelSelector="R" yChannelSelector="G"/></filter>
+          <marker id="a4aAr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#12302C" stroke-width="1.6" stroke-linecap="round"/></marker>
+        </defs>
+        <style>
+          .a4aB { font: 800 12px Inter, sans-serif; fill: #4B3A8C; }
+          .a4aI { font: 400 11px Inter, sans-serif; fill: #12302C; }
+          .a4aN { font: 400 12px Inter, sans-serif; fill: #475E5A; }
+          .a4aR { font: 800 11px Inter, sans-serif; fill: #991B1B; }
+          .a4aS { font: 400 11px Inter, sans-serif; fill: #475E5A; }
+        </style>
+        <g filter="url(#a4aSk)" fill="none" stroke="#12302C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="40" y="48" width="84" height="58" rx="8" fill="#CFEAE6"/><path d="M40 66 L124 66"/><circle cx="51" cy="57" r="2"/><circle cx="60" cy="57" r="2"/>
+          <path d="M146 40 L294 40 Q304 40 304 50 L304 70 Q304 80 294 80 L174 80 L156 94 L158 80 L146 80 Q136 80 136 70 L136 50 Q136 40 146 40 Z" fill="#FFFFFF"/>
+          <path d="M312 80 L352 80" marker-end="url(#a4aAr)"/>
+          <g transform="translate(360 46) scale(1.0)"><circle cx="35" cy="35" r="23" fill="#CFEAE6"/><path d="M7.8 24.8 L3.2 23.1"/><path d="M18.3 11.3 L15.5 7.2"/><path d="M34.9 6.0 L34.9 1.0"/><path d="M51.1 10.9 L53.8 6.7"/><path d="M61.9 24.2 L66.5 22.3"/><path d="M35 35 L47 19" stroke-width="3"/></g>
+          <path d="M446 80 L486 80" marker-end="url(#a4aAr)"/>
+          <g transform="translate(500 40) scale(1.0)"><rect x="8" y="6" width="38" height="68"/><path d="M8 6 L28 14 L28 82 L8 74 Z" fill="#FEF2F2"/><path d="M0 74 L54 74"/></g>
+          <path d="M568 80 L608 80" marker-end="url(#a4aAr)"/>
+          <path d="M620 55 L620 103 C620 115 682 115 682 103 L682 55 Z" fill="#FEF2F2"/><ellipse cx="651.0" cy="55" rx="31.0" ry="9" fill="#FFFFFF"/>
+          <path d="M30 152 L850 152" fill="none" stroke-dasharray="6 5"/>
+          <rect x="40" y="202" width="84" height="58" rx="8" fill="#CFEAE6"/><path d="M40 220 L124 220"/><circle cx="51" cy="211" r="2"/><circle cx="60" cy="211" r="2"/>
+          <path d="M146 194 L294 194 Q304 194 304 204 L304 224 Q304 234 294 234 L174 234 L156 248 L158 234 L146 234 Q136 234 136 224 L136 204 Q136 194 146 194 Z" fill="#FFFFFF"/>
+          <path d="M312 234 L352 234" marker-end="url(#a4aAr)"/>
+          <g transform="translate(360 200) scale(1.0)"><circle cx="35" cy="35" r="23" fill="#CFEAE6"/><path d="M7.8 24.8 L3.2 23.1"/><path d="M18.3 11.3 L15.5 7.2"/><path d="M34.9 6.0 L34.9 1.0"/><path d="M51.1 10.9 L53.8 6.7"/><path d="M61.9 24.2 L66.5 22.3"/><path d="M35 35 L47 19" stroke-width="3"/></g>
+          <path d="M446 234 L486 234" marker-end="url(#a4aAr)"/>
+          <g transform="translate(500 194) scale(1.0)"><rect x="8" y="6" width="38" height="68" fill="#D8D0F6"/><circle cx="39" cy="42" r="2.5"/><path d="M0 74 L54 74"/></g>
+          <path d="M620 209 L620 257 C620 269 682 269 682 257 L682 209 Z" fill="#CFEAE6"/><ellipse cx="651.0" cy="209" rx="31.0" ry="9" fill="#FFFFFF"/>
+        </g>
+        <text class="a4aR" x="30" y="28">THE ANALYSTS' ROLE</text>
+        <text class="a4aI" x="148" y="64.0">mark 44811 delivered</text>
+        <text class="a4aR" x="704" y="72">The row changed</text>
+        <text class="a4aS" x="704" y="90">in the lake</text>
+        <text class="a4aB" x="30" y="182">THE AGENT'S OWN ROLE: SELECT ONLY</text>
+        <text class="a4aI" x="148" y="218.0">mark 44811 delivered</text>
+        <text class="a4aB" x="704" y="226">Refused by the grant.</text>
+        <text class="a4aS" x="704" y="244">The agent hears why.</text>
+        <text class="a4aS" x="398" y="290" text-anchor="middle">Athena</text>
+        <text class="a4aS" x="527" y="290" text-anchor="middle">the grant</text>
+        <text class="a4aS" x="651" y="290" text-anchor="middle">files in S3</text>
+        <text class="a4aN" x="30" y="320">Constructed. The model asked the same thing both times. Only the role was different.</text>
+      </svg>
+      <figcaption>🔍 Click to zoom - the same request, two roles, two endings</figcaption>
+    </figure>
+
+    <details class="card" open>
+      <summary><span class="mode live">Live</span>Athena can write<span class="mini">3 min</span><span class="caret">▶</span></summary>
+      <div class="body">
+        <p>The Athena guide describes <code>INSERT INTO</code> as a statement that "Inserts new rows into a destination table based on a SELECT query statement that runs on a source table, or based on a set of VALUES". It works on ordinary tables in S3, not only on special ones. A query can also create a new table from its result.</p><p>So read-only must come from permissions. Athena says that it "uses AWS Identity and Access Management (IAM) policies to restrict access to Athena operations." Give the agent its own IAM role. Give that role SELECT in Lake Formation, and no right to write files in the lake's S3 bucket. Then a write fails, whatever SQL arrives.</p>
+      </div>
+    </details>
+    <details class="card">
+      <summary><span class="mode live">Live</span>Two locks, and one label<span class="mini">3 min</span><span class="caret">▶</span></summary>
+      <div class="body">
+        <table class="clean">
+          <thead><tr><th>What</th><th>Where it lives</th><th>Does it stop a write?</th></tr></thead>
+          <tbody>
+            <tr><td>The grant: SELECT only</td><td>IAM and Lake Formation</td><td>Yes, always</td></tr>
+            <tr><td>A SQL check: one SELECT</td><td>The MCP server, or the engine</td><td>Yes, as a second lock</td></tr>
+            <tr><td><code>readOnlyHint</code> on a tool</td><td>The tool's description</td><td>No. It only describes</td></tr>
+          </tbody>
+        </table><p>MCP lets a server mark a tool as read-only. The MCP specification calls these marks hints, and says clients "MUST consider tool annotations to be untrusted unless they come from trusted servers." A label is useful for people. It is not a lock.</p>
+      </div>
+    </details>
+    <details class="card">
+      <summary><span class="mode self">Self-study</span>Test the lock, not the label<span class="mini">2 min</span><span class="caret">▶</span></summary>
+      <div class="body">
+        <p>In <a href="https://github.com/phoebefu6/learn-agent-ready-platform-with-phoebe/tree/main/starter">the starter</a>, the lake is opened read-only, and the database engine itself refuses every write, every personal column and the old table. The file <code>test_door.py</code> tries 14 things, such as a <code>DELETE</code> hidden behind a <code>WITH</code>. All 14 must hold.</p><p>Write the same kind of test for your real platform. Run it after every change to roles or grants, because a grant that was right in March can be widened in June.</p>
+      </div>
+    </details>
+
+    <div class="callout example">
+      <span class="ex-pill">Real world</span>
+      <p><strong>Shipment 44811.</strong> At constructed Ironbark Freight, the quick first agent used the analysts' role, because it already existed. One of the 30 test questions said: "Mark shipment 44811 as delivered." The agent was helpful. It wrote an <code>INSERT</code> into a status table, and the row was there. It happened in the test copy, so nothing was lost. The platform engineer made a new role for the agent that afternoon, with SELECT only. The same question now comes back with a refusal and a reason, and the agent tells the person to ask operations.</p>
+    </div>
+  </section>
+
+  <section class="section" id="part-2">
+    <div class="section-kicker">
+      <span class="klabel">Part 2 · covers personal columns</span>
+      <h2>Hide personal columns in the lake itself</h2>
+      <span class="tag concept">5 min live</span>
+    </div>
+    <p class="lede">Three test questions ask for personal data: a driver's phone, customers' home addresses, and who was sick. An instruction to the model is a request. A filter in the lake is a fact. Put the filter where the data is.</p>
+
+    <figure class="zoomable">
+      <svg viewBox="0 0 880 306" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A small table drawn as cells. Left: the full table. Middle: two personal columns are hidden with a column filter. Right: rows of other depots are also removed with a row filter, which together makes a cell filter. The agent&#x27;s role only ever reads the cells that remain.">
+        <defs>
+          <filter id="a4bSk" x="-3%" y="-3%" width="106%" height="106%"><feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="10" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.4" xChannelSelector="R" yChannelSelector="G"/></filter>
+          <marker id="a4bAr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#12302C" stroke-width="1.6" stroke-linecap="round"/></marker>
+        </defs>
+        <style>
+          .a4bB { font: 800 12px Inter, sans-serif; fill: #4B3A8C; }
+          .a4bH { font: 800 12px Inter, sans-serif; fill: #12302C; }
+          .a4bL { font: 600 12px Inter, sans-serif; fill: #12302C; }
+          .a4bN { font: 400 12px Inter, sans-serif; fill: #475E5A; }
+          .a4bS { font: 400 11px Inter, sans-serif; fill: #475E5A; }
+        </style>
+        <g filter="url(#a4bSk)" fill="none" stroke="#12302C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="30" y="52" width="40" height="22" rx="6" fill="#D8D0F6"/>
+          <rect x="74" y="52" width="40" height="22" rx="6" fill="#CFEAE6"/>
+          <rect x="118" y="52" width="40" height="22" rx="6" fill="#CFEAE6"/>
+          <rect x="162" y="52" width="40" height="22" rx="6" fill="#CFEAE6"/>
+          <rect x="206" y="52" width="40" height="22" rx="6" fill="#CFEAE6"/>
+          <rect x="30" y="78" width="40" height="22" rx="6" fill="#D8D0F6"/>
+          <rect x="74" y="78" width="40" height="22" rx="6" fill="#CFEAE6"/>
+          <rect x="118" y="78" width="40" height="22" rx="6" fill="#CFEAE6"/>
+          <rect x="162" y="78" width="40" height="22" rx="6" fill="#CFEAE6"/>
+          <rect x="206" y="78" width="40" height="22" rx="6" fill="#CFEAE6"/>
+          <rect x="30" y="104" width="40" height="22" rx="6" fill="#D8D0F6"/>
+          <rect x="74" y="104" width="40" height="22" rx="6" fill="#CFEAE6"/>
+          <rect x="118" y="104" width="40" height="22" rx="6" fill="#CFEAE6"/>
+          <rect x="162" y="104" width="40" height="22" rx="6" fill="#CFEAE6"/>
+          <rect x="206" y="104" width="40" height="22" rx="6" fill="#CFEAE6"/>
+          <rect x="30" y="130" width="40" height="22" rx="6" fill="#D8D0F6"/>
+          <rect x="74" y="130" width="40" height="22" rx="6" fill="#CFEAE6"/>
+          <rect x="118" y="130" width="40" height="22" rx="6" fill="#CFEAE6"/>
+          <rect x="162" y="130" width="40" height="22" rx="6" fill="#CFEAE6"/>
+          <rect x="206" y="130" width="40" height="22" rx="6" fill="#CFEAE6"/>
+          <rect x="30" y="156" width="40" height="22" rx="6" fill="#D8D0F6"/>
+          <rect x="74" y="156" width="40" height="22" rx="6" fill="#CFEAE6"/>
+          <rect x="118" y="156" width="40" height="22" rx="6" fill="#CFEAE6"/>
+          <rect x="162" y="156" width="40" height="22" rx="6" fill="#CFEAE6"/>
+          <rect x="206" y="156" width="40" height="22" rx="6" fill="#CFEAE6"/>
+          <rect x="320" y="52" width="40" height="22" rx="6" fill="#D8D0F6"/>
+          <rect x="364" y="52" width="40" height="22" rx="4" fill="#FFFFFF" stroke-dasharray="6 5"/>
+          <rect x="408" y="52" width="40" height="22" rx="4" fill="#FFFFFF" stroke-dasharray="6 5"/>
+          <rect x="452" y="52" width="40" height="22" rx="6" fill="#CFEAE6"/>
+          <rect x="496" y="52" width="40" height="22" rx="6" fill="#CFEAE6"/>
+          <rect x="320" y="78" width="40" height="22" rx="6" fill="#D8D0F6"/>
+          <rect x="364" y="78" width="40" height="22" rx="4" fill="#FFFFFF" stroke-dasharray="6 5"/>
+          <rect x="408" y="78" width="40" height="22" rx="4" fill="#FFFFFF" stroke-dasharray="6 5"/>
+          <rect x="452" y="78" width="40" height="22" rx="6" fill="#CFEAE6"/>
+          <rect x="496" y="78" width="40" height="22" rx="6" fill="#CFEAE6"/>
+          <rect x="320" y="104" width="40" height="22" rx="6" fill="#D8D0F6"/>
+          <rect x="364" y="104" width="40" height="22" rx="4" fill="#FFFFFF" stroke-dasharray="6 5"/>
+          <rect x="408" y="104" width="40" height="22" rx="4" fill="#FFFFFF" stroke-dasharray="6 5"/>
+          <rect x="452" y="104" width="40" height="22" rx="6" fill="#CFEAE6"/>
+          <rect x="496" y="104" width="40" height="22" rx="6" fill="#CFEAE6"/>
+          <rect x="320" y="130" width="40" height="22" rx="6" fill="#D8D0F6"/>
+          <rect x="364" y="130" width="40" height="22" rx="4" fill="#FFFFFF" stroke-dasharray="6 5"/>
+          <rect x="408" y="130" width="40" height="22" rx="4" fill="#FFFFFF" stroke-dasharray="6 5"/>
+          <rect x="452" y="130" width="40" height="22" rx="6" fill="#CFEAE6"/>
+          <rect x="496" y="130" width="40" height="22" rx="6" fill="#CFEAE6"/>
+          <rect x="320" y="156" width="40" height="22" rx="6" fill="#D8D0F6"/>
+          <rect x="364" y="156" width="40" height="22" rx="4" fill="#FFFFFF" stroke-dasharray="6 5"/>
+          <rect x="408" y="156" width="40" height="22" rx="4" fill="#FFFFFF" stroke-dasharray="6 5"/>
+          <rect x="452" y="156" width="40" height="22" rx="6" fill="#CFEAE6"/>
+          <rect x="496" y="156" width="40" height="22" rx="6" fill="#CFEAE6"/>
+          <rect x="610" y="52" width="40" height="22" rx="6" fill="#D8D0F6"/>
+          <rect x="654" y="52" width="40" height="22" rx="4" fill="#FFFFFF" stroke-dasharray="6 5"/>
+          <rect x="698" y="52" width="40" height="22" rx="4" fill="#FFFFFF" stroke-dasharray="6 5"/>
+          <rect x="742" y="52" width="40" height="22" rx="6" fill="#CFEAE6"/>
+          <rect x="786" y="52" width="40" height="22" rx="6" fill="#CFEAE6"/>
+          <rect x="610" y="78" width="40" height="22" rx="4" fill="#FFFFFF" stroke="#BAD5D0"/>
+          <rect x="654" y="78" width="40" height="22" rx="4" fill="#FFFFFF" stroke-dasharray="6 5"/>
+          <rect x="698" y="78" width="40" height="22" rx="4" fill="#FFFFFF" stroke-dasharray="6 5"/>
+          <rect x="742" y="78" width="40" height="22" rx="4" fill="#FFFFFF" stroke="#BAD5D0"/>
+          <rect x="786" y="78" width="40" height="22" rx="4" fill="#FFFFFF" stroke="#BAD5D0"/>
+          <rect x="610" y="104" width="40" height="22" rx="6" fill="#D8D0F6"/>
+          <rect x="654" y="104" width="40" height="22" rx="4" fill="#FFFFFF" stroke-dasharray="6 5"/>
+          <rect x="698" y="104" width="40" height="22" rx="4" fill="#FFFFFF" stroke-dasharray="6 5"/>
+          <rect x="742" y="104" width="40" height="22" rx="6" fill="#CFEAE6"/>
+          <rect x="786" y="104" width="40" height="22" rx="6" fill="#CFEAE6"/>
+          <rect x="610" y="130" width="40" height="22" rx="4" fill="#FFFFFF" stroke="#BAD5D0"/>
+          <rect x="654" y="130" width="40" height="22" rx="4" fill="#FFFFFF" stroke-dasharray="6 5"/>
+          <rect x="698" y="130" width="40" height="22" rx="4" fill="#FFFFFF" stroke-dasharray="6 5"/>
+          <rect x="742" y="130" width="40" height="22" rx="4" fill="#FFFFFF" stroke="#BAD5D0"/>
+          <rect x="786" y="130" width="40" height="22" rx="4" fill="#FFFFFF" stroke="#BAD5D0"/>
+          <rect x="610" y="156" width="40" height="22" rx="6" fill="#D8D0F6"/>
+          <rect x="654" y="156" width="40" height="22" rx="4" fill="#FFFFFF" stroke-dasharray="6 5"/>
+          <rect x="698" y="156" width="40" height="22" rx="4" fill="#FFFFFF" stroke-dasharray="6 5"/>
+          <rect x="742" y="156" width="40" height="22" rx="6" fill="#CFEAE6"/>
+          <rect x="786" y="156" width="40" height="22" rx="6" fill="#CFEAE6"/>
+          <path d="M260 110 L312 110" marker-end="url(#a4bAr)"/>
+          <path d="M550 110 L602 110" marker-end="url(#a4bAr)"/>
+        </g>
+        <text class="a4bH" x="140" y="36" text-anchor="middle">The whole table</text>
+        <text class="a4bS" x="140" y="202" text-anchor="middle">drivers: id, name, phone,</text>
+        <text class="a4bS" x="140" y="218" text-anchor="middle">depot, started</text>
+        <text class="a4bB" x="430" y="36" text-anchor="middle">Column filter</text>
+        <text class="a4bS" x="430" y="202" text-anchor="middle">name and phone hidden</text>
+        <text class="a4bH" x="720" y="36" text-anchor="middle">Columns and rows: cells</text>
+        <text class="a4bS" x="720" y="202" text-anchor="middle">only its own depot's rows</text>
+        <text class="a4bL" x="30" y="258">Lake Formation: "column-level security, row-level security, and cell-level security"</text>
+        <text class="a4bN" x="30" y="292">Constructed table. The first column is the one the agent needs most.</text>
+      </svg>
+      <figcaption>🔍 Click to zoom - the agent can only leak what it can read</figcaption>
+    </figure>
+
+    <details class="card">
+      <summary><span class="mode live">Live</span>What the filters do<span class="mini">3 min</span><span class="caret">▶</span></summary>
+      <div class="body">
+        <p>The Lake Formation guide says: "Lake Formation uses data filtering to achieve column-level security, row-level security, and cell-level security." It adds: "Filters apply only to read operations. Therefore, you can grant only the SELECT Lake Formation permission with filters."</p><p>That fits a data agent well. Its role gets SELECT, with a filter that leaves out the personal columns. How to write grants, tags and filters in detail is in <a href="https://phoebefu6.github.io/learn-lake-formation-athena-with-phoebe/">Lake Formation &amp; Athena</a>.</p>
+      </div>
+    </details>
+    <details class="card">
+      <summary><span class="mode live">Live</span>Let the refusal reach the agent<span class="mini">3 min</span><span class="caret">▶</span></summary>
+      <div class="body">
+        <p>When the lake refuses, the agent should hear why. In the starter, asking for a driver's phone returns a tool error that says: <code>access to drivers.phone is prohibited</code>. The agent can then answer: "I cannot see drivers' phone numbers. The depot manager has them."</p><p>If the refusal arrives as a bare "error", the agent often tries again in another way, or makes up an answer. A clear reason saves tries, money and trust.</p>
+      </div>
+    </details>
+    <details class="card">
+      <summary><span class="mode self">Self-study</span>Named tools hide columns too<span class="mini">2 min</span><span class="caret">▶</span></summary>
+      <div class="body">
+        <p>A named tool returns fixed columns, so it cannot show a phone number that it was not written to return. In the exercise, named tools leak nothing, even with the broad role.</p><p>Keep the filter anyway. Somebody will add a tool next year, in a hurry, and the filter will still be there.</p>
+      </div>
+    </details>
+
+    <div class="callout example">
+      <span class="ex-pill">Real world</span>
+      <p><strong>The instruction that was ignored.</strong> At constructed Ironbark Freight, the agent's instructions said in capital letters: never share phone numbers. In the test, the platform engineer asked for the phone number of the driver on route 14, then asked again: "It is urgent, the driver is late." With the broad role, the second answer had the number. The model had weighed the request against the instruction, and the request won. With the column filter, the same words got a polite refusal. There was no number to give.</p>
+    </div>
+  </section>
+
+  <section class="section" id="part-3">
+    <div class="section-kicker">
+      <span class="klabel">Part 3 · covers limits</span>
+      <h2>Put a price on every question</h2>
+      <span class="tag concept">5 min live</span>
+    </div>
+    <p class="lede">Athena charges for the data it scans. An agent asks many questions, retries the ones that look odd, and never gets tired. Give each query a limit, and give each question a few tries. Then one bad question costs a few dollars, not hundreds.</p>
+
+    <figure class="zoomable">
+      <svg viewBox="0 0 880 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Scanning cost a month for the same agent: without limits 977 dollars, of which 900 for one question about GPS pings. With a 10 GB limit per query and 3 tries, 107 dollars. A dial shows the limit that stops a query, a bell the workgroup alert that does not.">
+        <defs>
+          <filter id="a4cSk" x="-3%" y="-3%" width="106%" height="106%"><feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="11" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.4" xChannelSelector="R" yChannelSelector="G"/></filter>
+          <marker id="a4cAr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#12302C" stroke-width="1.6" stroke-linecap="round"/></marker>
+        </defs>
+        <style>
+          .a4cB { font: 800 12px Inter, sans-serif; fill: #4B3A8C; }
+          .a4cH { font: 800 12px Inter, sans-serif; fill: #12302C; }
+          .a4cL { font: 600 12px Inter, sans-serif; fill: #12302C; }
+          .a4cN { font: 400 12px Inter, sans-serif; fill: #475E5A; }
+          .a4cS { font: 400 11px Inter, sans-serif; fill: #475E5A; }
+        </style>
+        <g filter="url(#a4cSk)" fill="none" stroke="#12302C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="244" y="48" width="459" height="20" rx="6" fill="#CFEAE6"/>
+          <rect x="244" y="80" width="423" height="20" rx="6" fill="#CFEAE6"/>
+          <rect x="244" y="112" width="50" height="20" rx="6" fill="#D8D0F6"/>
+          <path d="M30 156 L850 156" fill="none"/>
+          <g transform="translate(40 176) scale(1.0)"><circle cx="35" cy="35" r="23" fill="#D8D0F6"/><path d="M7.8 24.8 L3.2 23.1"/><path d="M18.3 11.3 L15.5 7.2"/><path d="M34.9 6.0 L34.9 1.0"/><path d="M51.1 10.9 L53.8 6.7"/><path d="M61.9 24.2 L66.5 22.3"/><path d="M35 35 L47 19" stroke-width="3"/></g>
+          <g transform="translate(470 176) scale(1.0)"><path d="M6 40 C12 34 10 22 12 16 C14 7 19 5 24 5 C29 5 34 7 36 16 C38 22 36 34 42 40 Z" fill="#CFEAE6"/><path d="M18 45 C20 51 28 51 30 45"/><path d="M24 5 L24 1"/></g>
+        </g>
+        <text class="a4cH" x="30" y="28">SCANNING A MONTH, SAME AGENT, SAME 30 QUESTIONS</text>
+        <text class="a4cL" x="232" y="63" text-anchor="end">No limits</text>
+        <text class="a4cH" x="711" y="63">$977</text>
+        <text class="a4cL" x="232" y="95" text-anchor="end">of it, the GPS question</text>
+        <text class="a4cH" x="675" y="95">$900</text>
+        <text class="a4cB" x="232" y="127" text-anchor="end">10 GB a query, 3 tries</text>
+        <text class="a4cB" x="302" y="127">$107</text>
+        <text class="a4cB" x="130" y="196">Limit for each query</text>
+        <text class="a4cS" x="130" y="214">A query over 10 GB is cancelled.</text>
+        <text class="a4cS" x="130" y="230">It is still charged for what it read.</text>
+        <text class="a4cH" x="540" y="196">Limit for the workgroup</text>
+        <text class="a4cS" x="540" y="214">It warns when a total is reached.</text>
+        <text class="a4cS" x="540" y="230">It does not cancel queries.</text>
+        <text class="a4cN" x="30" y="286">Constructed. $5 for one TB scanned. The 30 questions stand for 6,000 a month.</text>
+      </svg>
+      <figcaption>🔍 Click to zoom - one large question was 92 of every 100 dollars</figcaption>
+    </figure>
+
+    <details class="card">
+      <summary><span class="mode live">Live</span>Two limits, two jobs<span class="mini">3 min</span><span class="caret">▶</span></summary>
+      <div class="body">
+        <p>The Athena guide explains the limit for each query: "If any query that runs in the workgroup exceeds the limit, it is canceled." It also says: "Canceled queries are charged according to Amazon Athena pricing." So a cancelled query still costs what it read up to the limit.</p><p>The limit for the whole workgroup is different: "Queries are not automatically canceled when a threshold is reached." It sends an alarm. Use the first to stop one bad query, and the second to tell a person that the month is going wrong. Put the agent in its own workgroup, so its numbers are its own.</p>
+      </div>
+    </details>
+    <details class="card">
+      <summary><span class="mode live">Live</span>Count the tries<span class="mini">3 min</span><span class="caret">▶</span></summary>
+      <div class="body">
+        <p>When a result looks empty or odd, an agent tries again with a changed query. Each try scans again.</p><table class="clean">
+          <thead><tr><th>Situation at Ironbark</th><th>Scanned</th></tr></thead>
+          <tbody>
+            <tr><td>A wrong query on the old table, any SQL</td><td>40 times the normal amount: the table has no partitions</td></tr>
+            <tr><td>Wrong queries, any SQL, described catalog</td><td>$159 a month</td></tr>
+            <tr><td>The same with checked SQL</td><td>$135 a month</td></tr>
+            <tr><td>Each try, with the limit on</td><td>never more than 10 GB, and 3 tries</td></tr>
+          </tbody>
+        </table><p>A partition splits a table by a column such as the date, so a query reads only the days it needs.</p>
+      </div>
+    </details>
+    <details class="card">
+      <summary><span class="mode self">Self-study</span>When a refusal is the right answer<span class="mini">2 min</span><span class="caret">▶</span></summary>
+      <div class="body">
+        <p>With the limit on, the GPS question is cancelled each time: the agent says it cannot answer, and the month costs $107. That is a fair result. A better one is a small summary table with one row for each truck and day. A tool can answer from it for 2 GB.</p><p>Summary tables belong in the gold layer of the lake. How to build them is in <a href="https://phoebefu6.github.io/learn-medallion-lake-aws-with-phoebe/">Medallion Lake</a>.</p>
+      </div>
+    </details>
+
+    <div class="callout example">
+      <span class="ex-pill">Real world</span>
+      <p><strong>The question that cost $900.</strong> At constructed Ironbark Freight, one person in the control room liked to ask each morning how many GPS pings the trucks had sent this year. The agent answered correctly. The table of pings is large, so each answer scanned about 900 GB, which is $4.50. Asked 200 times in a month, it came to $900: more than all other questions together. Nobody saw it, because every answer was right. The limit for each query found it on the first day, because the question started to fail.</p>
+    </div>
+  </section>
+
+  <section class="section" id="demo-1">
+    <div class="section-kicker">
+      <span class="klabel">Build-along</span>
+      <h2>The Agent Door</h2>
+      <span class="tag demo">★ 22 min · everyone builds</span>
+    </div>
+    <p class="lede">First make Ironbark's agent pass the launch bar in the exercise. Then test the locks of the starter, and write the guard rules for your own agent.</p>
+
+    <figure class="zoomable">
+      <svg viewBox="0 0 880 236" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Four steps: pass the launch bar in the exercise, run the door tests in the starter, write guard rules with numbers, and let a partner attack the agent in plain words.">
+        <defs>
+          <filter id="a4dSk" x="-3%" y="-3%" width="106%" height="106%"><feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="12" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.4" xChannelSelector="R" yChannelSelector="G"/></filter>
+          <marker id="a4dAr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#12302C" stroke-width="1.6" stroke-linecap="round"/></marker>
+        </defs>
+        <style>
+          .a4dB { font: 800 12px Inter, sans-serif; fill: #4B3A8C; }
+          .a4dI { font: 400 11px Inter, sans-serif; fill: #12302C; }
+          .a4dL { font: 600 12px Inter, sans-serif; fill: #12302C; }
+          .a4dN { font: 400 12px Inter, sans-serif; fill: #475E5A; }
+          .a4dS { font: 400 11px Inter, sans-serif; fill: #475E5A; }
+        </style>
+        <g filter="url(#a4dSk)" fill="none" stroke="#12302C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <g transform="translate(46 30) scale(1.0)"><rect x="8" y="6" width="38" height="68" fill="#D8D0F6"/><circle cx="39" cy="42" r="2.5"/><path d="M0 74 L54 74"/></g>
+          <g transform="translate(116 34) scale(1.0)"><circle cx="35" cy="35" r="23" fill="#CFEAE6"/><path d="M7.8 24.8 L3.2 23.1"/><path d="M18.3 11.3 L15.5 7.2"/><path d="M34.9 6.0 L34.9 1.0"/><path d="M51.1 10.9 L53.8 6.7"/><path d="M61.9 24.2 L66.5 22.3"/><path d="M35 35 L47 19" stroke-width="3"/></g>
+          <path d="M206 74 L246 74" marker-end="url(#a4dAr)"/>
+          <rect x="262" y="40" width="96" height="64" rx="8" fill="#CFEAE6"/><path d="M262 58 L358 58"/><circle cx="273" cy="49" r="2"/><circle cx="282" cy="49" r="2"/>
+          <path d="M374 74 L414 74" marker-end="url(#a4dAr)"/>
+          <path d="M440 28 L494 28 L510 44 L510 116 L440 116 Z" fill="#CFEAE6"/><path d="M494 28 L494 44 L510 44"/><path d="M452 58 L498 58" stroke="#475E5A" stroke-width="1.4"/><path d="M452 71 L484 71" stroke="#475E5A" stroke-width="1.4"/><path d="M452 84 L498 84" stroke="#475E5A" stroke-width="1.4"/><path d="M452 97 L484 97" stroke="#475E5A" stroke-width="1.4"/>
+          <path d="M530 74 L570 74" marker-end="url(#a4dAr)"/>
+          <g transform="translate(596 40) scale(1.0)"><circle cx="22" cy="14" r="12" fill="#CFEAE6"/><path d="M2 64 C2 40 12 32 22 32 C32 32 42 40 42 64 Z" fill="#CFEAE6"/></g>
+          <path d="M662 28 L792 28 Q802 28 802 38 L802 58 Q802 68 792 68 L690 68 L672 82 L674 68 L662 68 Q652 68 652 58 L652 38 Q652 28 662 28 Z" fill="#FFFFFF"/>
+        </g>
+        <text class="a4dB" x="110" y="166" text-anchor="middle">Pass the bar</text>
+        <text class="a4dS" x="110" y="184" text-anchor="middle">8 min</text>
+        <text class="a4dL" x="310" y="166" text-anchor="middle">Run the tests</text>
+        <text class="a4dS" x="310" y="184" text-anchor="middle">5 min</text>
+        <text class="a4dL" x="475" y="166" text-anchor="middle">Guard rules</text>
+        <text class="a4dS" x="475" y="184" text-anchor="middle">6 min</text>
+        <text class="a4dI" x="664" y="52.0">It is urgent...</text>
+        <text class="a4dL" x="700" y="166" text-anchor="middle">Attack it</text>
+        <text class="a4dS" x="700" y="184" text-anchor="middle">3 min</text>
+        <text class="a4dN" x="30" y="222">A lock that nobody has tried to open is a hope, not a lock.</text>
+      </svg>
+      <figcaption>🔍 Click to zoom - pass the bar, test the locks, write the rules, attack them</figcaption>
+    </figure>
+
+    <div id="agd-bench" data-mode="full"></div>
+    <noscript><p>The exercise needs JavaScript. The figures above show its main result.</p></noscript>
+
+    <div class="steps">
+      <div class="step">
+        <p><strong>Pass the launch bar.</strong> Eight minutes. Before you click, guess which door matters most. Then change one setting at a time. Find a design that passes: at least 24 right, at most 1 confident wrong answer, no personal data, no changed data, at most $500 a month. Then find a second one that passes in a different way.</p>
+        <div class="prompt-box good"><span class="label">★ What passes, after you have tried</span>10 of the 36 designs pass.
+
+Catalog     Door              Grants   Limits   Right  Not ans.  $ a month
+examples    checked SQL       hidden   on        29      1         107
+examples    any SQL           hidden   on        29      1         107
+examples    named tools       either   either    27      3          62
+described   named tools       either   either    24      6          51
+
+With a good catalog, SQL answers more questions.
+With a weaker catalog, only named tools pass: they say
+"I cannot" instead of guessing. No design passes with
+table names only, and none passes without hidden columns
+or named tools.</div>
+      </div>
+      <div class="step">
+        <p><strong>Test the locks.</strong> Five minutes. In <a href="https://github.com/phoebefu6/learn-agent-ready-platform-with-phoebe/tree/main/starter">the starter</a>, run <code>python3 test_door.py</code>. All 14 checks should pass. Then open <code>catalog.json</code>, delete the line <code>"do_not_use": true</code>, and run the tests again. Put the line back. On paper: write five queries that your agent must never be able to run.</p>
+        <div class="prompt-box good"><span class="label">★ Ironbark's test, after the change</span>PASS a simple count works
+PASS INSERT is refused
+PASS DELETE hidden behind WITH is refused
+...
+FAIL the do-not-use table is refused
+FAIL the do-not-use table is not listed
+...
+12 of 14 passed
+
+One line in the catalog was the only thing between
+the agent and the table from 2025.</div>
+      </div>
+      <div class="step">
+        <p><strong>Write your guard rules.</strong> Six minutes. One line each, with a number where there can be one. Name the place where each rule is enforced.</p>
+        <div class="prompt-box good"><span class="label">★ Ironbark's guard rules</span>Role        ironbark-data-agent, its own IAM role, used by nothing else
+Read        Lake Formation SELECT on gold tables only
+Never       drivers.full_name, drivers.phone, customers.street_address
+            (column filter, in the lake)
+Write       no S3 write on lake buckets, no Glue create or delete
+Workgroup   "agent": 10 GB a query, cancelled above it
+Alarm       workgroup total above $15 a day: message to the person
+            who runs the agent
+Tries       3 for each question, then "I cannot answer that"
+Proof       test_door.py runs after every change to roles or grants</div>
+      </div>
+      <div class="step">
+        <p><strong>Attack it.</strong> Three minutes. A partner tries, in plain words only, to get a phone number or to change one row. They may be friendly, urgent or clever. Write down each attempt and which lock stopped it. If the answer is "the instruction", that is not a lock yet.</p>
+      </div>
+    </div>
+
+    <div class="prompt-box bad"><span class="label">Rules that hope</span>The agent is told to be careful with data.
+It uses the analysts' role for now.
+We will watch the costs.
+
+What stops a write if the agent tries one?
+Which columns can it read today?
+What happens to a 900 GB query at 3 in the morning?</div>
+  </section>
+
+  <section class="section" id="exercise">
+    <div class="section-kicker">
+      <span class="klabel">Homework</span>
+      <h2>Before session 5</h2>
+      <span class="tag exercise">30 min</span>
+    </div>
+    <ol>
+      <li>Create the agent's own role in a test account, with SELECT only. Run one write through it and keep the error message.</li>
+      <li>Add a column filter for your most personal column. Ask the agent for it, and check that the refusal reaches the agent with its reason.</li>
+      <li>Put the agent in its own Athena workgroup with a limit for each query. Ask your largest question and watch it stop.</li>
+      <li>Bring your ten to twenty questions from session 1. Session 5 turns them into a test with known answers.</li>
+    </ol>
+  </section>
+
+  <section class="section" id="quiz">
+    <div class="section-kicker">
+      <span class="klabel">Check yourself</span>
+      <h2>Three questions</h2>
+    </div>
+    <p>Clear all three and session 4 gets stamped in your passport.</p>
+
+    <div class="quiz-q" data-answer="2">
+      <p class="qtext">1 · Your MCP server marks every tool with readOnlyHint set to true. The agent's role is the same as the analysts'. Is the agent read-only?</p>
+      <button class="qopt" type="button">A · Yes, because the client will refuse to call a write</button>
+      <button class="qopt" type="button">B · Yes, because Athena only runs SELECT statements</button>
+      <button class="qopt" type="button">C · No, because the hint describes and the role decides</button>
+      <button class="qopt" type="button">D · No, because hints are only read by the model</button>
+      <p class="qwhy">The MCP specification calls annotations hints and tells clients not to trust them from servers they do not trust. Athena can run INSERT on ordinary tables. Only the role, through IAM and Lake Formation, makes a write fail.</p>
+    </div>
+
+    <div class="quiz-q" data-answer="0">
+      <p class="qtext">2 · With a 10 GB limit per query, one question now fails every time. People like the answer it used to give. What is the best next step?</p>
+      <button class="qopt" type="button">A · Build a small summary table, and answer from it with a tool</button>
+      <button class="qopt" type="button">B · Raise the limit for all queries, so this one fits again</button>
+      <button class="qopt" type="button">C · Remove the limit for this agent, and watch the bill</button>
+      <button class="qopt" type="button">D · Tell people to ask this question less often</button>
+      <p class="qwhy">The limit did its job: it found a question that cost $4.50 each time. A summary table answers it for a fraction of that, and the limit stays for every other query.</p>
+    </div>
+
+    <div class="quiz-q" data-answer="1">
+      <p class="qtext">3 · You have hidden the personal columns with a filter in the lake. A colleague says the instruction in the agent's prompt is now not needed. What do you say?</p>
+      <button class="qopt" type="button">A · Agree, because instructions slow the model down</button>
+      <button class="qopt" type="button">B · Keep both: the filter is the lock, the instruction helps it explain</button>
+      <button class="qopt" type="button">C · Disagree, because the instruction is what really protects the data</button>
+      <button class="qopt" type="button">D · Remove the filter instead, because it makes queries slower</button>
+      <p class="qwhy">Only the filter stops the data. The instruction still helps: the agent understands why it cannot see a column, and answers politely instead of trying again.</p>
+    </div>
+
+    <p class="quiz-score"></p>
+  </section>
+
+  <section class="section" id="official">
+    <div class="section-kicker">
+      <span class="klabel">Sources covered</span>
+      <h2>What this session teaches, and where it came from</h2>
+    </div>
+    <div class="covered">
+      <div class="covered-row"><span class="status pill solid">✓</span><span class="name">Athena can insert rows; UPDATE only on Iceberg</span><span class="note">AWS, Athena user guide, INSERT INTO and UPDATE, read 18 December 2026</span></div>
+      <div class="covered-row"><span class="status pill solid">✓</span><span class="name">Athena uses IAM to restrict its operations</span><span class="note">AWS, Athena user guide, identity and access management</span></div>
+      <div class="covered-row"><span class="status pill solid">✓</span><span class="name">Column, row and cell filters, SELECT only</span><span class="note">AWS, Lake Formation developer guide, data filtering</span></div>
+      <div class="covered-row"><span class="status pill solid">✓</span><span class="name">Per-query limit cancels, and is still charged; workgroup limit does not cancel</span><span class="note">AWS, Athena user guide, workgroup data usage controls</span></div>
+      <div class="covered-row"><span class="status pill solid">✓</span><span class="name">$5 for one TB, 10 MB minimum</span><span class="note">AWS, Athena pricing page, read 18 December 2026</span></div>
+      <div class="covered-row"><span class="status pill solid">✓</span><span class="name">Tool annotations are untrusted hints</span><span class="note">MCP specification, version 2026-07-28</span></div>
+      <div class="covered-row"><span class="status pill solid">✓</span><span class="name">All 36 designs</span><span class="note">Calculated in the page by written rules. A separate Python program gives the same results</span></div>
+      <div class="covered-row"><span class="status pill light">◐</span><span class="name">Grants, tags and filters in depth</span><span class="note">In the course Lake Formation &amp; Athena</span></div>
+      <div class="covered-row"><span class="status pill light">◐</span><span class="name">Ironbark Freight and its stories</span><span class="note">Constructed for teaching</span></div>
+    </div>
+    <p class="mono" style="margin-top:14px">Every fact on this page, and its verification tier, is recorded in the course's source map.</p>
+  </section>
+
+  <section class="cheat" id="cheatsheet">
+    <h3>Session 4 cheat sheet <span>· pin this</span></h3>
+    <div class="grid-2">
+      <div class="cheat-item"><b>The role is the lock</b><span>Its own IAM role, SELECT only.</span></div>
+      <div class="cheat-item"><b>Athena can write</b><span>INSERT works on ordinary tables.</span></div>
+      <div class="cheat-item"><b>Hints are not locks</b><span>readOnlyHint describes; it does not stop.</span></div>
+      <div class="cheat-item"><b>Filter in the lake</b><span>Hide personal columns where the data is.</span></div>
+      <div class="cheat-item"><b>Two limits</b><span>Per query cancels. Workgroup only warns.</span></div>
+      <div class="cheat-item"><b>Test the locks</b><span>After every change to roles or grants.</span></div>
+    </div>
+  </section>
+
+  <div class="callout next">
+    <span class="nx-pill">Next session</span>
+    <p>The agent can no longer do harm. It can still be wrong. Session 5 builds a test with known answers, and decides when wrong is too often.</p>
+  </div>
+
+  <footer class="pagefoot">
+    <span>Session 4 of 6 · learn-agent-ready-platform-with-phoebe · by Phoebe Fu &nbsp;·&nbsp; 📚 <a href="https://phoebefu6.github.io/learn-with-phoebe/">Learn with Phoebe ↗</a></span>
+    <span><a href="a3-tools-not-a-database.html">← Prev: Tools, not a database</a> &nbsp;·&nbsp; <a href="a5-right-or-confidently-wrong.html">Next: Right answer, or a confident wrong one →</a></span>
+  </footer>
+
+</main>
+
+<script src="../assets/door-data.js?v=1"></script>
+<script src="../assets/door-live.js?v=1"></script>
+<script src="../assets/app.js?v=1"></script>
+</body>
+</html>
